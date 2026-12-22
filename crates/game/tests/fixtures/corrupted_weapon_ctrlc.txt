@@ -1,0 +1,24 @@
+Item Class: Bows
+Rarity: Rare
+Tempest Whisper
+Warden Bow
+--------
+Quality: +20% (augmented)
+Physical Damage: 58-105 (augmented)
+Elemental Damage: 12-24 (augmented)
+Critical Strike Chance: 6.00% (augmented)
+Attacks per Second: 1.45 (augmented)
+--------
+Requirements:
+Level: 72
+Dex: 184
+--------
+Sockets: S S
+--------
+Item Level: 82
+--------
++45(38-52) to maximum Life
+Adds 10(8-12) to 21(18-25) Physical Damage
+28(25-32)% increased Critical Strike Chance (fractured)
+--------
+Corrupted

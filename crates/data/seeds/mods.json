@@ -1,0 +1,5081 @@
+[
+  {
+    "stat": "base_maximum_life",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 160.0,
+        "max": 179.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Fecund"
+      },
+      {
+        "tier": 2,
+        "min": 140.0,
+        "max": 159.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Athlete's"
+      },
+      {
+        "tier": 3,
+        "min": 120.0,
+        "max": 139.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Virile"
+      },
+      {
+        "tier": 4,
+        "min": 100.0,
+        "max": 119.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Rotund"
+      },
+      {
+        "tier": 5,
+        "min": 80.0,
+        "max": 99.0,
+        "weight": 1000.0,
+        "_ilvl": 38,
+        "_name": "Robust"
+      },
+      {
+        "tier": 6,
+        "min": 60.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Stout"
+      },
+      {
+        "tier": 7,
+        "min": 40.0,
+        "max": 59.0,
+        "weight": 1000.0,
+        "_ilvl": 24,
+        "_name": "Stalwart"
+      },
+      {
+        "tier": 8,
+        "min": 30.0,
+        "max": 39.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Sanguine"
+      },
+      {
+        "tier": 9,
+        "min": 20.0,
+        "max": 29.0,
+        "weight": 1000.0,
+        "_ilvl": 6,
+        "_name": "Healthy"
+      },
+      {
+        "tier": 10,
+        "min": 10.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Hale"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/IncreasedLife",
+      "+# to maximum Life",
+      "life",
+      "resource"
+    ],
+    "_text": "+# to maximum Life",
+    "_family": "IncreasedLife",
+    "_group": "IncreasedLife",
+    "_categories": [
+      "base_maximum_life"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_maximum_mana",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 105.0,
+        "max": 124.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Chalybeous"
+      },
+      {
+        "tier": 2,
+        "min": 90.0,
+        "max": 104.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Gentian"
+      },
+      {
+        "tier": 3,
+        "min": 80.0,
+        "max": 89.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Opalescent"
+      },
+      {
+        "tier": 4,
+        "min": 65.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 38,
+        "_name": "Aqua"
+      },
+      {
+        "tier": 5,
+        "min": 55.0,
+        "max": 64.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Cerulean"
+      },
+      {
+        "tier": 6,
+        "min": 35.0,
+        "max": 54.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Teal"
+      },
+      {
+        "tier": 7,
+        "min": 25.0,
+        "max": 34.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Azure"
+      },
+      {
+        "tier": 8,
+        "min": 15.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 6,
+        "_name": "Cobalt"
+      },
+      {
+        "tier": 9,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Beryl"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/IncreasedMana",
+      "+# to maximum Mana",
+      "mana",
+      "resource"
+    ],
+    "_text": "+# to maximum Mana",
+    "_family": "IncreasedMana",
+    "_group": "IncreasedMana",
+    "_categories": [
+      "base_maximum_mana"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_physical_damage_reduction_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 312.0,
+        "max": 351.0,
+        "weight": 1000.0,
+        "_ilvl": 80,
+        "_name": "Unmoving"
+      },
+      {
+        "tier": 2,
+        "min": 268.0,
+        "max": 311.0,
+        "weight": 1000.0,
+        "_ilvl": 70,
+        "_name": "Abating"
+      },
+      {
+        "tier": 3,
+        "min": 226.0,
+        "max": 267.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Enveloped"
+      },
+      {
+        "tier": 4,
+        "min": 187.0,
+        "max": 225.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Encased"
+      },
+      {
+        "tier": 5,
+        "min": 141.0,
+        "max": 186.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Carapaced"
+      },
+      {
+        "tier": 6,
+        "min": 108.0,
+        "max": 140.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Plated"
+      },
+      {
+        "tier": 7,
+        "min": 69.0,
+        "max": 107.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Fortified"
+      },
+      {
+        "tier": 8,
+        "min": 52.0,
+        "max": 68.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Ribbed"
+      },
+      {
+        "tier": 9,
+        "min": 23.0,
+        "max": 51.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "Studded"
+      },
+      {
+        "tier": 10,
+        "min": 12.0,
+        "max": 22.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Lacquered"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/PhysicalDamageReductionRating",
+      "+# to Armour",
+      "armour",
+      "defences"
+    ],
+    "_text": "+# to Armour",
+    "_family": "IncreasedPhysicalDamageReductionRating",
+    "_group": "PhysicalDamageReductionRating",
+    "_categories": [
+      "base_physical_damage_reduction_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "flask_life_recovery_rate_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 800.0,
+        "_ilvl": 75,
+        "_name": "Regenerating"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 800.0,
+        "_ilvl": 60,
+        "_name": "Rejuvenating"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 800.0,
+        "_ilvl": 46,
+        "_name": "Refreshing"
+      },
+      {
+        "tier": 4,
+        "min": 17.0,
+        "max": 22.0,
+        "weight": 800.0,
+        "_ilvl": 33,
+        "_name": "Renewing"
+      },
+      {
+        "tier": 5,
+        "min": 11.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 16,
+        "_name": "Recovering"
+      },
+      {
+        "tier": 6,
+        "min": 5.0,
+        "max": 10.0,
+        "weight": 800.0,
+        "_ilvl": 1,
+        "_name": "Restoring"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltFlaskLifeRecoveryRate",
+      "#% increased Flask Life Recovery rate",
+      "flask",
+      "life",
+      "resource"
+    ],
+    "_text": "#% increased Flask Life Recovery rate",
+    "_family": "BeltFlaskRecoveryRate",
+    "_group": "BeltFlaskLifeRecoveryRate",
+    "_categories": [
+      "flask_life_recovery_rate_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "flask_mana_recovery_rate_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 800.0,
+        "_ilvl": 63,
+        "_name": "Inspiring"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 800.0,
+        "_ilvl": 54,
+        "_name": "Galvanising"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 800.0,
+        "_ilvl": 36,
+        "_name": "Exciting"
+      },
+      {
+        "tier": 4,
+        "min": 17.0,
+        "max": 22.0,
+        "weight": 800.0,
+        "_ilvl": 26,
+        "_name": "Heartening"
+      },
+      {
+        "tier": 5,
+        "min": 11.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 11,
+        "_name": "Stirring"
+      },
+      {
+        "tier": 6,
+        "min": 5.0,
+        "max": 10.0,
+        "weight": 800.0,
+        "_ilvl": 5,
+        "_name": "Affecting"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltFlaskManaRecoveryRate",
+      "#% increased Flask Mana Recovery rate",
+      "flask",
+      "mana",
+      "resource"
+    ],
+    "_text": "#% increased Flask Mana Recovery rate",
+    "_family": "BeltFlaskRecoveryRate",
+    "_group": "BeltFlaskManaRecoveryRate",
+    "_categories": [
+      "flask_mana_recovery_rate_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "charm_duration_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 28.0,
+        "max": 33.0,
+        "weight": 800.0,
+        "_ilvl": 75,
+        "_name": "Revolutionary"
+      },
+      {
+        "tier": 2,
+        "min": 22.0,
+        "max": 27.0,
+        "weight": 800.0,
+        "_ilvl": 60,
+        "_name": "Innovative"
+      },
+      {
+        "tier": 3,
+        "min": 16.0,
+        "max": 21.0,
+        "weight": 800.0,
+        "_ilvl": 46,
+        "_name": "Progressive"
+      },
+      {
+        "tier": 4,
+        "min": 10.0,
+        "max": 15.0,
+        "weight": 800.0,
+        "_ilvl": 33,
+        "_name": "Transformative"
+      },
+      {
+        "tier": 5,
+        "min": 4.0,
+        "max": 9.0,
+        "weight": 800.0,
+        "_ilvl": 8,
+        "_name": "Conservative"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltIncreasedCharmDuration",
+      "#% increased Charm Effect Duration",
+      "charm"
+    ],
+    "_text": "#% increased Charm Effect Duration",
+    "_family": "BeltCharmDuration",
+    "_group": "BeltIncreasedCharmDuration",
+    "_categories": [
+      "charm_duration_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "charm_charges_gained_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 800.0,
+        "_ilvl": 81,
+        "_name": "of Abundance"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 800.0,
+        "_ilvl": 70,
+        "_name": "of the Harvest"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 800.0,
+        "_ilvl": 48,
+        "_name": "of Bounty"
+      },
+      {
+        "tier": 4,
+        "min": 17.0,
+        "max": 22.0,
+        "weight": 800.0,
+        "_ilvl": 32,
+        "_name": "of Fertility"
+      },
+      {
+        "tier": 5,
+        "min": 11.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 16,
+        "_name": "of Surplus"
+      },
+      {
+        "tier": 6,
+        "min": 5.0,
+        "max": 10.0,
+        "weight": 800.0,
+        "_ilvl": 2,
+        "_name": "of Plenty"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltIncreasedCharmChargesGained",
+      "#% increased Charm Charges gained",
+      "charm"
+    ],
+    "_text": "#% increased Charm Charges gained",
+    "_family": "BeltCharmChargesGained",
+    "_group": "BeltIncreasedCharmChargesGained",
+    "_categories": [
+      "charm_charges_gained_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "flask_charges_gained_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 800.0,
+        "_ilvl": 81,
+        "_name": "of Overflowing"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 800.0,
+        "_ilvl": 70,
+        "_name": "of Brimming"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 800.0,
+        "_ilvl": 48,
+        "_name": "of Pouring"
+      },
+      {
+        "tier": 4,
+        "min": 17.0,
+        "max": 22.0,
+        "weight": 800.0,
+        "_ilvl": 32,
+        "_name": "of Replenishing"
+      },
+      {
+        "tier": 5,
+        "min": 11.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 16,
+        "_name": "of Restocking"
+      },
+      {
+        "tier": 6,
+        "min": 5.0,
+        "max": 10.0,
+        "weight": 800.0,
+        "_ilvl": 2,
+        "_name": "of Refilling"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltIncreasedFlaskChargesGained",
+      "#% increased Flask Charges gained",
+      "flask"
+    ],
+    "_text": "#% increased Flask Charges gained",
+    "_family": "BeltFlaskChargesGained",
+    "_group": "BeltIncreasedFlaskChargesGained",
+    "_categories": [
+      "flask_charges_gained_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "charm_charges_used_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": -25.0,
+        "max": -23.0,
+        "weight": 800.0,
+        "_ilvl": 81,
+        "_name": "of Scarcity"
+      },
+      {
+        "tier": 2,
+        "min": -22.0,
+        "max": -20.0,
+        "weight": 800.0,
+        "_ilvl": 72,
+        "_name": "of Economy"
+      },
+      {
+        "tier": 3,
+        "min": -19.0,
+        "max": -17.0,
+        "weight": 800.0,
+        "_ilvl": 50,
+        "_name": "of Restraint"
+      },
+      {
+        "tier": 4,
+        "min": -16.0,
+        "max": -14.0,
+        "weight": 800.0,
+        "_ilvl": 33,
+        "_name": "of Temperance"
+      },
+      {
+        "tier": 5,
+        "min": -13.0,
+        "max": -11.0,
+        "weight": 800.0,
+        "_ilvl": 18,
+        "_name": "of Frugality"
+      },
+      {
+        "tier": 6,
+        "min": -10.0,
+        "max": -8.0,
+        "weight": 800.0,
+        "_ilvl": 3,
+        "_name": "of Austerity"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltReducedCharmChargesUsed",
+      "#% reduced Charm Charges used",
+      "charm"
+    ],
+    "_text": "#% reduced Charm Charges used",
+    "_family": "BeltCharmChargesUsed",
+    "_group": "BeltReducedCharmChargesUsed",
+    "_categories": [
+      "charm_charges_used_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "flask_charges_used_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": -25.0,
+        "max": -23.0,
+        "weight": 800.0,
+        "_ilvl": 81,
+        "_name": "of Nourishing"
+      },
+      {
+        "tier": 2,
+        "min": -22.0,
+        "max": -20.0,
+        "weight": 800.0,
+        "_ilvl": 72,
+        "_name": "of Reveling"
+      },
+      {
+        "tier": 3,
+        "min": -19.0,
+        "max": -17.0,
+        "weight": 800.0,
+        "_ilvl": 50,
+        "_name": "of Savouring"
+      },
+      {
+        "tier": 4,
+        "min": -16.0,
+        "max": -14.0,
+        "weight": 800.0,
+        "_ilvl": 33,
+        "_name": "of Relishing"
+      },
+      {
+        "tier": 5,
+        "min": -13.0,
+        "max": -11.0,
+        "weight": 800.0,
+        "_ilvl": 18,
+        "_name": "of Imbibing"
+      },
+      {
+        "tier": 6,
+        "min": -10.0,
+        "max": -8.0,
+        "weight": 800.0,
+        "_ilvl": 3,
+        "_name": "of Sipping"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/BeltReducedFlaskChargesUsed",
+      "#% reduced Flask Charges used",
+      "flask"
+    ],
+    "_text": "#% reduced Flask Charges used",
+    "_family": "BeltFlaskChargesUsed",
+    "_group": "BeltReducedFlaskChargesUsed",
+    "_categories": [
+      "flask_charges_used_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "stun_threshold_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 254.0,
+        "max": 304.0,
+        "weight": 800.0,
+        "_ilvl": 72,
+        "_name": "of Obsidian Skin"
+      },
+      {
+        "tier": 2,
+        "min": 207.0,
+        "max": 253.0,
+        "weight": 800.0,
+        "_ilvl": 63,
+        "_name": "of Corundum Skin"
+      },
+      {
+        "tier": 3,
+        "min": 164.0,
+        "max": 206.0,
+        "weight": 800.0,
+        "_ilvl": 54,
+        "_name": "of Adamantite Skin"
+      },
+      {
+        "tier": 4,
+        "min": 125.0,
+        "max": 163.0,
+        "weight": 800.0,
+        "_ilvl": 45,
+        "_name": "of Platinum Skin"
+      },
+      {
+        "tier": 5,
+        "min": 98.0,
+        "max": 124.0,
+        "weight": 800.0,
+        "_ilvl": 36,
+        "_name": "of Granite Skin"
+      },
+      {
+        "tier": 6,
+        "min": 73.0,
+        "max": 97.0,
+        "weight": 800.0,
+        "_ilvl": 29,
+        "_name": "of Steel Skin"
+      },
+      {
+        "tier": 7,
+        "min": 50.0,
+        "max": 72.0,
+        "weight": 800.0,
+        "_ilvl": 22,
+        "_name": "of Iron Skin"
+      },
+      {
+        "tier": 8,
+        "min": 30.0,
+        "max": 49.0,
+        "weight": 800.0,
+        "_ilvl": 15,
+        "_name": "of Stone Skin"
+      },
+      {
+        "tier": 9,
+        "min": 12.0,
+        "max": 29.0,
+        "weight": 800.0,
+        "_ilvl": 8,
+        "_name": "of Reinforced Skin"
+      },
+      {
+        "tier": 10,
+        "min": 6.0,
+        "max": 11.0,
+        "weight": 800.0,
+        "_ilvl": 1,
+        "_name": "of Thick Skin"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/StunThreshold",
+      "+# to Stun Threshold"
+    ],
+    "_text": "+# to Stun Threshold",
+    "_family": "StunThreshold",
+    "_group": "StunThreshold",
+    "_categories": [
+      "stun_threshold_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "additional_strength",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 34.0,
+        "max": 36.0,
+        "weight": 1000.0,
+        "_ilvl": 81,
+        "_name": "of the Gods"
+      },
+      {
+        "tier": 2,
+        "min": 31.0,
+        "max": 33.0,
+        "weight": 1000.0,
+        "_ilvl": 74,
+        "_name": "of the Titan"
+      },
+      {
+        "tier": 3,
+        "min": 28.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 66,
+        "_name": "of the Leviathan"
+      },
+      {
+        "tier": 4,
+        "min": 25.0,
+        "max": 27.0,
+        "weight": 1000.0,
+        "_ilvl": 55,
+        "_name": "of the Goliath"
+      },
+      {
+        "tier": 5,
+        "min": 21.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 44,
+        "_name": "of the Gorilla"
+      },
+      {
+        "tier": 6,
+        "min": 17.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "of the Lion"
+      },
+      {
+        "tier": 7,
+        "min": 13.0,
+        "max": 16.0,
+        "weight": 1000.0,
+        "_ilvl": 22,
+        "_name": "of the Bear"
+      },
+      {
+        "tier": 8,
+        "min": 9.0,
+        "max": 12.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "of the Wrestler"
+      },
+      {
+        "tier": 9,
+        "min": 5.0,
+        "max": 8.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of the Brute"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/Strength",
+      "+# to Strength",
+      "attribute"
+    ],
+    "_text": "+# to Strength",
+    "_family": "Strength",
+    "_group": "Strength",
+    "_categories": [
+      "additional_strength"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_fire_damage_resistance_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 1000.0,
+        "_ilvl": 82,
+        "_name": "of Tzteosh"
+      },
+      {
+        "tier": 2,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 1000.0,
+        "_ilvl": 71,
+        "_name": "of Magma"
+      },
+      {
+        "tier": 3,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "of the Volcano"
+      },
+      {
+        "tier": 4,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 48,
+        "_name": "of the Furnace"
+      },
+      {
+        "tier": 5,
+        "min": 21.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 36,
+        "_name": "of the Kiln"
+      },
+      {
+        "tier": 6,
+        "min": 16.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 24,
+        "_name": "of the Drake"
+      },
+      {
+        "tier": 7,
+        "min": 11.0,
+        "max": 15.0,
+        "weight": 1000.0,
+        "_ilvl": 12,
+        "_name": "of the Salamander"
+      },
+      {
+        "tier": 8,
+        "min": 6.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of the Whelpling"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/FireResistance",
+      "+#% to Fire Resistance",
+      "elemental",
+      "elemental_resistance",
+      "fire",
+      "fire_resistance",
+      "resistance"
+    ],
+    "_text": "+#% to Fire Resistance",
+    "_family": "FireResistance",
+    "_group": "FireResistance",
+    "_categories": [
+      "base_fire_damage_resistance_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_cold_damage_resistance_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 1000.0,
+        "_ilvl": 82,
+        "_name": "of Haast"
+      },
+      {
+        "tier": 2,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 1000.0,
+        "_ilvl": 71,
+        "_name": "of the Ice"
+      },
+      {
+        "tier": 3,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "of the Polar Bear"
+      },
+      {
+        "tier": 4,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 50,
+        "_name": "of the Walrus"
+      },
+      {
+        "tier": 5,
+        "min": 21.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 38,
+        "_name": "of the Yeti"
+      },
+      {
+        "tier": 6,
+        "min": 16.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 26,
+        "_name": "of the Narwhal"
+      },
+      {
+        "tier": 7,
+        "min": 11.0,
+        "max": 15.0,
+        "weight": 1000.0,
+        "_ilvl": 14,
+        "_name": "of the Penguin"
+      },
+      {
+        "tier": 8,
+        "min": 6.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of the Seal"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/ColdResistance",
+      "+#% to Cold Resistance",
+      "cold",
+      "cold_resistance",
+      "elemental",
+      "elemental_resistance",
+      "resistance"
+    ],
+    "_text": "+#% to Cold Resistance",
+    "_family": "ColdResistance",
+    "_group": "ColdResistance",
+    "_categories": [
+      "base_cold_damage_resistance_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_lightning_damage_resistance_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 1000.0,
+        "_ilvl": 82,
+        "_name": "of Ephij"
+      },
+      {
+        "tier": 2,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 1000.0,
+        "_ilvl": 71,
+        "_name": "of the Lightning"
+      },
+      {
+        "tier": 3,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "of the Maelstrom"
+      },
+      {
+        "tier": 4,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 49,
+        "_name": "of the Tempest"
+      },
+      {
+        "tier": 5,
+        "min": 21.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 37,
+        "_name": "of the Thunderhead"
+      },
+      {
+        "tier": 6,
+        "min": 16.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "of the Storm"
+      },
+      {
+        "tier": 7,
+        "min": 11.0,
+        "max": 15.0,
+        "weight": 1000.0,
+        "_ilvl": 13,
+        "_name": "of the Squall"
+      },
+      {
+        "tier": 8,
+        "min": 6.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of the Cloud"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/LightningResistance",
+      "+#% to Lightning Resistance",
+      "elemental",
+      "elemental_resistance",
+      "lightning",
+      "lightning_resistance",
+      "resistance"
+    ],
+    "_text": "+#% to Lightning Resistance",
+    "_family": "LightningResistance",
+    "_group": "LightningResistance",
+    "_categories": [
+      "base_lightning_damage_resistance_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_chaos_damage_resistance_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 24.0,
+        "max": 27.0,
+        "weight": 250.0,
+        "_ilvl": 81,
+        "_name": "of Bameth"
+      },
+      {
+        "tier": 2,
+        "min": 20.0,
+        "max": 23.0,
+        "weight": 250.0,
+        "_ilvl": 68,
+        "_name": "of Exile"
+      },
+      {
+        "tier": 3,
+        "min": 16.0,
+        "max": 19.0,
+        "weight": 250.0,
+        "_ilvl": 56,
+        "_name": "of Expulsion"
+      },
+      {
+        "tier": 4,
+        "min": 12.0,
+        "max": 15.0,
+        "weight": 250.0,
+        "_ilvl": 44,
+        "_name": "of Eviction"
+      },
+      {
+        "tier": 5,
+        "min": 8.0,
+        "max": 11.0,
+        "weight": 250.0,
+        "_ilvl": 30,
+        "_name": "of Banishment"
+      },
+      {
+        "tier": 6,
+        "min": 4.0,
+        "max": 7.0,
+        "weight": 250.0,
+        "_ilvl": 16,
+        "_name": "of the Lost"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/ChaosResistance",
+      "+#% to Chaos Resistance",
+      "chaos",
+      "chaos_resistance",
+      "resistance"
+    ],
+    "_text": "+#% to Chaos Resistance",
+    "_family": "ChaosResistance",
+    "_group": "ChaosResistance",
+    "_categories": [
+      "base_chaos_damage_resistance_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "generate_x_charges_for_any_flask_per_minute",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 0.6,
+        "max": 0.6,
+        "weight": 1.0,
+        "_ilvl": 75,
+        "_name": "Sylvan"
+      },
+      {
+        "tier": 2,
+        "min": 0.5,
+        "max": 0.6,
+        "weight": 1.0,
+        "_ilvl": 55,
+        "_name": "Verdant"
+      },
+      {
+        "tier": 3,
+        "min": 0.4,
+        "max": 0.5,
+        "weight": 1.0,
+        "_ilvl": 32,
+        "_name": "Fecund"
+      },
+      {
+        "tier": 4,
+        "min": 0.4,
+        "max": 0.4,
+        "weight": 1.0,
+        "_ilvl": 16,
+        "_name": "Flourishing"
+      },
+      {
+        "tier": 5,
+        "min": 0.3,
+        "max": 0.4,
+        "weight": 1.0,
+        "_ilvl": 1,
+        "_name": "Lush"
+      }
+    ],
+    "tags": [
+      "pool:Belts",
+      "mod_id:Belts/AllFlaskChargeGeneration",
+      "Flasks gain # charges per Second"
+    ],
+    "_text": "Flasks gain # charges per Second",
+    "_family": "FlaskChargeGeneration",
+    "_group": "AllFlaskChargeGeneration",
+    "_categories": [
+      "generate_x_charges_for_any_flask_per_minute"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "additional_all_attributes",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 23.0,
+        "max": 24.0,
+        "weight": 800.0,
+        "_ilvl": 82,
+        "_name": "of the Infinite"
+      },
+      {
+        "tier": 2,
+        "min": 21.0,
+        "max": 22.0,
+        "weight": 800.0,
+        "_ilvl": 75,
+        "_name": "of the Multiverse"
+      },
+      {
+        "tier": 3,
+        "min": 19.0,
+        "max": 20.0,
+        "weight": 800.0,
+        "_ilvl": 66,
+        "_name": "of the Universe"
+      },
+      {
+        "tier": 4,
+        "min": 17.0,
+        "max": 18.0,
+        "weight": 800.0,
+        "_ilvl": 55,
+        "_name": "of the Galaxy"
+      },
+      {
+        "tier": 5,
+        "min": 14.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 44,
+        "_name": "of the Heavens"
+      },
+      {
+        "tier": 6,
+        "min": 11.0,
+        "max": 13.0,
+        "weight": 800.0,
+        "_ilvl": 33,
+        "_name": "of the Comet"
+      },
+      {
+        "tier": 7,
+        "min": 8.0,
+        "max": 10.0,
+        "weight": 800.0,
+        "_ilvl": 22,
+        "_name": "of the Meteor"
+      },
+      {
+        "tier": 8,
+        "min": 5.0,
+        "max": 7.0,
+        "weight": 800.0,
+        "_ilvl": 11,
+        "_name": "of the Sky"
+      },
+      {
+        "tier": 9,
+        "min": 2.0,
+        "max": 4.0,
+        "weight": 800.0,
+        "_ilvl": 1,
+        "_name": "of the Clouds"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/AllAttributes",
+      "+# to all Attributes",
+      "attribute"
+    ],
+    "_text": "+# to all Attributes",
+    "_family": "AllAttributes",
+    "_group": "AllAttributes",
+    "_categories": [
+      "additional_all_attributes"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_resist_all_elements_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 17.0,
+        "max": 18.0,
+        "weight": 800.0,
+        "_ilvl": 80,
+        "_name": "of the Span"
+      },
+      {
+        "tier": 2,
+        "min": 15.0,
+        "max": 16.0,
+        "weight": 800.0,
+        "_ilvl": 68,
+        "_name": "of the Rainbow"
+      },
+      {
+        "tier": 3,
+        "min": 12.0,
+        "max": 14.0,
+        "weight": 800.0,
+        "_ilvl": 54,
+        "_name": "of Variegation"
+      },
+      {
+        "tier": 4,
+        "min": 9.0,
+        "max": 11.0,
+        "weight": 800.0,
+        "_ilvl": 40,
+        "_name": "of the Kaleidoscope"
+      },
+      {
+        "tier": 5,
+        "min": 6.0,
+        "max": 8.0,
+        "weight": 800.0,
+        "_ilvl": 26,
+        "_name": "of the Prism"
+      },
+      {
+        "tier": 6,
+        "min": 3.0,
+        "max": 5.0,
+        "weight": 800.0,
+        "_ilvl": 12,
+        "_name": "of the Crystal"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/AllResistances",
+      "+#% to all Elemental Resistances",
+      "cold",
+      "cold_resistance",
+      "elemental",
+      "elemental_resistance",
+      "fire",
+      "fire_resistance",
+      "lightning",
+      "lightning_resistance",
+      "resistance"
+    ],
+    "_text": "+#% to all Elemental Resistances",
+    "_family": "AllResistances",
+    "_group": "AllResistances",
+    "_categories": [
+      "base_resist_all_elements_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_spirit_from_equipment",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 47.0,
+        "max": 50.0,
+        "weight": 400.0,
+        "_ilvl": 54,
+        "_name": "Countess'"
+      },
+      {
+        "tier": 2,
+        "min": 43.0,
+        "max": 46.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Marchioness'"
+      },
+      {
+        "tier": 3,
+        "min": 38.0,
+        "max": 42.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Viscountess'"
+      },
+      {
+        "tier": 4,
+        "min": 34.0,
+        "max": 37.0,
+        "weight": 500.0,
+        "_ilvl": 25,
+        "_name": "Baronness'"
+      },
+      {
+        "tier": 5,
+        "min": 30.0,
+        "max": 33.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Lady's"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/BaseSpirit",
+      "+# to Spirit"
+    ],
+    "_text": "+# to Spirit",
+    "_family": "BaseSpirit",
+    "_group": "BaseSpirit",
+    "_categories": [
+      "base_spirit_from_equipment"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "critical_strike_chance_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 125.0,
+        "_ilvl": 72,
+        "_name": "of Unmaking"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 34.0,
+        "weight": 250.0,
+        "_ilvl": 58,
+        "_name": "of Ruin"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 29.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Calamity"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 30,
+        "_name": "of Disaster"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 20,
+        "_name": "of Havoc"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 5,
+        "_name": "of Menace"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/CriticalStrikeChance",
+      "#% increased Critical Hit Chance",
+      "critical"
+    ],
+    "_text": "#% increased Critical Hit Chance",
+    "_family": "CriticalStrikeChanceIncrease",
+    "_group": "CriticalStrikeChance",
+    "_categories": [
+      "critical_strike_chance_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_critical_strike_multiplier_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 39.0,
+        "weight": 125.0,
+        "_ilvl": 74,
+        "_name": "of Destruction"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 34.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ferocity"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 29.0,
+        "weight": 500.0,
+        "_ilvl": 45,
+        "_name": "of Fury"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 31,
+        "_name": "of Rage"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 21,
+        "_name": "of Anger"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "of Ire"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/CriticalStrikeMultiplier",
+      "#% increased Critical Damage Bonus",
+      "critical",
+      "damage"
+    ],
+    "_text": "#% increased Critical Damage Bonus",
+    "_family": "CriticalStrikeMultiplier",
+    "_group": "CriticalStrikeMultiplier",
+    "_categories": [
+      "base_critical_strike_multiplier_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_cast_speed_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 21.0,
+        "max": 24.0,
+        "weight": 1.0,
+        "_ilvl": 66,
+        "_name": "of Prestidigitation"
+      },
+      {
+        "tier": 2,
+        "min": 19.0,
+        "max": 20.0,
+        "weight": 1.0,
+        "_ilvl": 60,
+        "_name": "of Legerdemain"
+      },
+      {
+        "tier": 3,
+        "min": 17.0,
+        "max": 18.0,
+        "weight": 1.0,
+        "_ilvl": 51,
+        "_name": "of Sortilege"
+      },
+      {
+        "tier": 4,
+        "min": 15.0,
+        "max": 16.0,
+        "weight": 1.0,
+        "_ilvl": 35,
+        "_name": "of Expertise"
+      },
+      {
+        "tier": 5,
+        "min": 13.0,
+        "max": 14.0,
+        "weight": 1.0,
+        "_ilvl": 18,
+        "_name": "of Nimbleness"
+      },
+      {
+        "tier": 6,
+        "min": 9.0,
+        "max": 12.0,
+        "weight": 1.0,
+        "_ilvl": 1,
+        "_name": "of Talent"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/IncreasedCastSpeed",
+      "#% increased Cast Speed",
+      "caster",
+      "caster_speed",
+      "speed"
+    ],
+    "_text": "#% increased Cast Speed",
+    "_family": "IncreasedCastSpeed",
+    "_group": "IncreasedCastSpeed",
+    "_categories": [
+      "base_cast_speed_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_maximum_energy_shield",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 80.0,
+        "max": 89.0,
+        "weight": 1000.0,
+        "_ilvl": 80,
+        "_name": "Incandescent"
+      },
+      {
+        "tier": 2,
+        "min": 71.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 70,
+        "_name": "Scintillating"
+      },
+      {
+        "tier": 3,
+        "min": 62.0,
+        "max": 70.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Dazzling"
+      },
+      {
+        "tier": 4,
+        "min": 52.0,
+        "max": 61.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Blazing"
+      },
+      {
+        "tier": 5,
+        "min": 42.0,
+        "max": 51.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Pulsing"
+      },
+      {
+        "tier": 6,
+        "min": 34.0,
+        "max": 41.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Radiating"
+      },
+      {
+        "tier": 7,
+        "min": 25.0,
+        "max": 33.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Glowing"
+      },
+      {
+        "tier": 8,
+        "min": 21.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Glittering"
+      },
+      {
+        "tier": 9,
+        "min": 15.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "Glimmering"
+      },
+      {
+        "tier": 10,
+        "min": 8.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Shining"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/EnergyShield",
+      "+# to maximum Energy Shield",
+      "defences",
+      "energy_shield"
+    ],
+    "_text": "+# to maximum Energy Shield",
+    "_family": "IncreasedEnergyShield",
+    "_group": "EnergyShield",
+    "_categories": [
+      "base_maximum_energy_shield"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "spell_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 39.0,
+        "max": 45.0,
+        "weight": 1000.0,
+        "_ilvl": 75,
+        "_name": "Incanter's"
+      },
+      {
+        "tier": 2,
+        "min": 33.0,
+        "max": 38.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Occultist's"
+      },
+      {
+        "tier": 3,
+        "min": 27.0,
+        "max": 32.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Professor's"
+      },
+      {
+        "tier": 4,
+        "min": 21.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Scholar's"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Adept's"
+      },
+      {
+        "tier": 6,
+        "min": 9.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Apprentice's"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/SpellDamage",
+      "#% increased Spell Damage",
+      "caster",
+      "caster_damage",
+      "damage"
+    ],
+    "_text": "#% increased Spell Damage",
+    "_family": "SpellDamage",
+    "_group": "SpellDamage",
+    "_categories": [
+      "spell_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_item_found_rarity_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 15.0,
+        "max": 18.0,
+        "weight": 1000.0,
+        "_ilvl": 40,
+        "_name": "of Archaeology"
+      },
+      {
+        "tier": 2,
+        "min": 11.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 24,
+        "_name": "of Raiding"
+      },
+      {
+        "tier": 3,
+        "min": 6.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 3,
+        "_name": "of Plunder"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/ItemFoundRarityIncrease",
+      "#% increased Rarity of Items found",
+      "drop"
+    ],
+    "_text": "#% increased Rarity of Items found",
+    "_family": "ItemFoundRarityIncrease",
+    "_group": "ItemFoundRarityIncrease",
+    "_categories": [
+      "base_item_found_rarity_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_life_regeneration_rate_per_minute",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 29.1,
+        "max": 33.0,
+        "weight": 1000.0,
+        "_ilvl": 75,
+        "_name": "of Immortality"
+      },
+      {
+        "tier": 2,
+        "min": 23.1,
+        "max": 29.0,
+        "weight": 1000.0,
+        "_ilvl": 68,
+        "_name": "of Resurgence"
+      },
+      {
+        "tier": 3,
+        "min": 18.1,
+        "max": 23.0,
+        "weight": 1000.0,
+        "_ilvl": 58,
+        "_name": "of Recuperation"
+      },
+      {
+        "tier": 4,
+        "min": 13.1,
+        "max": 18.0,
+        "weight": 1000.0,
+        "_ilvl": 47,
+        "_name": "of Convalescence"
+      },
+      {
+        "tier": 5,
+        "min": 9.1,
+        "max": 13.0,
+        "weight": 1000.0,
+        "_ilvl": 35,
+        "_name": "of the Troll"
+      },
+      {
+        "tier": 6,
+        "min": 6.1,
+        "max": 9.0,
+        "weight": 1000.0,
+        "_ilvl": 26,
+        "_name": "of the Hydra"
+      },
+      {
+        "tier": 7,
+        "min": 4.1,
+        "max": 6.0,
+        "weight": 1000.0,
+        "_ilvl": 17,
+        "_name": "of the Starfish"
+      },
+      {
+        "tier": 8,
+        "min": 3.1,
+        "max": 4.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "of the Flatworm"
+      },
+      {
+        "tier": 9,
+        "min": 2.1,
+        "max": 3.0,
+        "weight": 1000.0,
+        "_ilvl": 5,
+        "_name": "of the Lizard"
+      },
+      {
+        "tier": 10,
+        "min": 1.0,
+        "max": 2.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of the Newt"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/LifeRegeneration",
+      "# Life Regeneration per second",
+      "flat_life_regen",
+      "life",
+      "resource"
+    ],
+    "_text": "# Life Regeneration per second",
+    "_family": "LifeRegeneration",
+    "_group": "LifeRegeneration",
+    "_categories": [
+      "base_life_regeneration_rate_per_minute"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "maximum_life_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 7.0,
+        "max": 8.0,
+        "weight": 300.0,
+        "_ilvl": 75,
+        "_name": "Confident"
+      },
+      {
+        "tier": 2,
+        "min": 5.0,
+        "max": 6.0,
+        "weight": 300.0,
+        "_ilvl": 60,
+        "_name": "Optimistic"
+      },
+      {
+        "tier": 3,
+        "min": 3.0,
+        "max": 4.0,
+        "weight": 300.0,
+        "_ilvl": 33,
+        "_name": "Hopeful"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/MaximumLifeIncreasePercent",
+      "#% increased maximum Life",
+      "life",
+      "resource"
+    ],
+    "_text": "#% increased maximum Life",
+    "_family": "MaximumLifeIncreasePercent",
+    "_group": "MaximumLifeIncreasePercent",
+    "_categories": [
+      "maximum_life_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "spell_skill_gem_level_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 3.0,
+        "max": 3.0,
+        "weight": 100.0,
+        "_ilvl": 75,
+        "_name": "of the Sorcerer"
+      },
+      {
+        "tier": 2,
+        "min": 2.0,
+        "max": 2.0,
+        "weight": 250.0,
+        "_ilvl": 41,
+        "_name": "of the Enchanter"
+      },
+      {
+        "tier": 3,
+        "min": 1.0,
+        "max": 1.0,
+        "weight": 500.0,
+        "_ilvl": 10,
+        "_name": "of the Mage"
+      }
+    ],
+    "tags": [
+      "pool:Amulets",
+      "mod_id:Amulets/GlobalIncreaseSpellSkillGemLevel",
+      "+# to Level of all Spell Skills",
+      "caster",
+      "gem"
+    ],
+    "_text": "+# to Level of all Spell Skills",
+    "_family": "IncreaseSocketedGemLevel",
+    "_group": "GlobalIncreaseSpellSkillGemLevel",
+    "_categories": [
+      "spell_skill_gem_level_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_evasion_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 203.0,
+        "max": 233.0,
+        "weight": 1000.0,
+        "_ilvl": 70,
+        "_name": "Adroit"
+      },
+      {
+        "tier": 2,
+        "min": 175.0,
+        "max": 202.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Elusory"
+      },
+      {
+        "tier": 3,
+        "min": 142.0,
+        "max": 174.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Vaporous"
+      },
+      {
+        "tier": 4,
+        "min": 108.0,
+        "max": 141.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Phased"
+      },
+      {
+        "tier": 5,
+        "min": 80.0,
+        "max": 107.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Blurred"
+      },
+      {
+        "tier": 6,
+        "min": 52.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Fleet"
+      },
+      {
+        "tier": 7,
+        "min": 39.0,
+        "max": 51.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Acrobat's"
+      },
+      {
+        "tier": 8,
+        "min": 18.0,
+        "max": 38.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "Dancer's"
+      },
+      {
+        "tier": 9,
+        "min": 8.0,
+        "max": 17.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Agile"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/EvasionRating",
+      "+# to Evasion Rating",
+      "defences",
+      "evasion"
+    ],
+    "_text": "+# to Evasion Rating",
+    "_family": "IncreasedEvasionRating",
+    "_group": "EvasionRating",
+    "_categories": [
+      "base_evasion_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "fire_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 75,
+        "_name": "Magmatic"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 500.0,
+        "_ilvl": 65,
+        "_name": "Volcanic"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Cauterising"
+      },
+      {
+        "tier": 4,
+        "min": 18.0,
+        "max": 22.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Blistering"
+      },
+      {
+        "tier": 5,
+        "min": 13.0,
+        "max": 17.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Sizzling"
+      },
+      {
+        "tier": 6,
+        "min": 8.0,
+        "max": 12.0,
+        "weight": 500.0,
+        "_ilvl": 8,
+        "_name": "Searing"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/FireDamagePercentage",
+      "#% increased Fire Damage",
+      "damage",
+      "elemental",
+      "elemental_damage",
+      "fire"
+    ],
+    "_text": "#% increased Fire Damage",
+    "_family": "FireDamagePercentage",
+    "_group": "FireDamagePercentage",
+    "_categories": [
+      "fire_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "cold_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 75,
+        "_name": "Crystalline"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 500.0,
+        "_ilvl": 65,
+        "_name": "Hailing"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Snowy"
+      },
+      {
+        "tier": 4,
+        "min": 18.0,
+        "max": 22.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Alpine"
+      },
+      {
+        "tier": 5,
+        "min": 13.0,
+        "max": 17.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Biting"
+      },
+      {
+        "tier": 6,
+        "min": 8.0,
+        "max": 12.0,
+        "weight": 500.0,
+        "_ilvl": 8,
+        "_name": "Bitter"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/ColdDamagePercentage",
+      "#% increased Cold Damage",
+      "cold",
+      "damage",
+      "elemental",
+      "elemental_damage"
+    ],
+    "_text": "#% increased Cold Damage",
+    "_family": "ColdDamagePercentage",
+    "_group": "ColdDamagePercentage",
+    "_categories": [
+      "cold_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "lightning_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 75,
+        "_name": "Smiting"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 500.0,
+        "_ilvl": 65,
+        "_name": "Striking"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Coursing"
+      },
+      {
+        "tier": 4,
+        "min": 18.0,
+        "max": 22.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Bolting"
+      },
+      {
+        "tier": 5,
+        "min": 13.0,
+        "max": 17.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Hissing"
+      },
+      {
+        "tier": 6,
+        "min": 8.0,
+        "max": 12.0,
+        "weight": 500.0,
+        "_ilvl": 8,
+        "_name": "Charged"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/LightningDamagePercentage",
+      "#% increased Lightning Damage",
+      "damage",
+      "elemental",
+      "elemental_damage",
+      "lightning"
+    ],
+    "_text": "#% increased Lightning Damage",
+    "_family": "LightningDamagePercentage",
+    "_group": "LightningDamagePercentage",
+    "_categories": [
+      "lightning_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "chaos_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 75,
+        "_name": "Vile"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 34.0,
+        "weight": 500.0,
+        "_ilvl": 65,
+        "_name": "Malignant"
+      },
+      {
+        "tier": 3,
+        "min": 23.0,
+        "max": 28.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Darkened"
+      },
+      {
+        "tier": 4,
+        "min": 18.0,
+        "max": 22.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Clouded"
+      },
+      {
+        "tier": 5,
+        "min": 13.0,
+        "max": 17.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Tainted"
+      },
+      {
+        "tier": 6,
+        "min": 8.0,
+        "max": 12.0,
+        "weight": 500.0,
+        "_ilvl": 8,
+        "_name": "Impure"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/IncreasedChaosDamage",
+      "#% increased Chaos Damage",
+      "chaos",
+      "chaos_damage",
+      "damage"
+    ],
+    "_text": "#% increased Chaos Damage",
+    "_family": "IncreasedChaosDamage",
+    "_group": "IncreasedChaosDamage",
+    "_categories": [
+      "chaos_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "accuracy_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 347.0,
+        "max": 450.0,
+        "weight": 400.0,
+        "_ilvl": 67,
+        "_name": "Ranger's"
+      },
+      {
+        "tier": 2,
+        "min": 237.0,
+        "max": 346.0,
+        "weight": 800.0,
+        "_ilvl": 58,
+        "_name": "Hunter's"
+      },
+      {
+        "tier": 3,
+        "min": 168.0,
+        "max": 236.0,
+        "weight": 800.0,
+        "_ilvl": 48,
+        "_name": "Steady"
+      },
+      {
+        "tier": 4,
+        "min": 124.0,
+        "max": 167.0,
+        "weight": 800.0,
+        "_ilvl": 36,
+        "_name": "Consistent"
+      },
+      {
+        "tier": 5,
+        "min": 85.0,
+        "max": 123.0,
+        "weight": 800.0,
+        "_ilvl": 26,
+        "_name": "Deliberate"
+      },
+      {
+        "tier": 6,
+        "min": 61.0,
+        "max": 84.0,
+        "weight": 800.0,
+        "_ilvl": 18,
+        "_name": "Focused"
+      },
+      {
+        "tier": 7,
+        "min": 33.0,
+        "max": 60.0,
+        "weight": 800.0,
+        "_ilvl": 11,
+        "_name": "Reliable"
+      },
+      {
+        "tier": 8,
+        "min": 11.0,
+        "max": 32.0,
+        "weight": 800.0,
+        "_ilvl": 1,
+        "_name": "Precise"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/IncreasedAccuracy",
+      "+# to Accuracy Rating",
+      "attack"
+    ],
+    "_text": "+# to Accuracy Rating",
+    "_family": "IncreasedAccuracy",
+    "_group": "IncreasedAccuracy",
+    "_categories": [
+      "accuracy_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "mana_regeneration_rate_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 60.0,
+        "max": 69.0,
+        "weight": 1000.0,
+        "_ilvl": 79,
+        "_name": "of Nirvana"
+      },
+      {
+        "tier": 2,
+        "min": 50.0,
+        "max": 59.0,
+        "weight": 1000.0,
+        "_ilvl": 55,
+        "_name": "of Euphoria"
+      },
+      {
+        "tier": 3,
+        "min": 40.0,
+        "max": 49.0,
+        "weight": 1000.0,
+        "_ilvl": 42,
+        "_name": "of Bliss"
+      },
+      {
+        "tier": 4,
+        "min": 30.0,
+        "max": 39.0,
+        "weight": 1000.0,
+        "_ilvl": 29,
+        "_name": "of Elation"
+      },
+      {
+        "tier": 5,
+        "min": 20.0,
+        "max": 29.0,
+        "weight": 1000.0,
+        "_ilvl": 18,
+        "_name": "of Joy"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of Excitement"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/ManaRegeneration",
+      "#% increased Mana Regeneration Rate",
+      "mana",
+      "resource"
+    ],
+    "_text": "#% increased Mana Regeneration Rate",
+    "_family": "ManaRegeneration",
+    "_group": "ManaRegeneration",
+    "_categories": [
+      "mana_regeneration_rate_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_life_gained_on_enemy_death",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 41.0,
+        "max": 53.0,
+        "weight": 750.0,
+        "_ilvl": 55,
+        "_name": "of Valour"
+      },
+      {
+        "tier": 2,
+        "min": 29.0,
+        "max": 40.0,
+        "weight": 750.0,
+        "_ilvl": 44,
+        "_name": "of Vanquishing"
+      },
+      {
+        "tier": 3,
+        "min": 19.0,
+        "max": 28.0,
+        "weight": 750.0,
+        "_ilvl": 33,
+        "_name": "of Conquest"
+      },
+      {
+        "tier": 4,
+        "min": 10.0,
+        "max": 18.0,
+        "weight": 750.0,
+        "_ilvl": 22,
+        "_name": "of Triumph"
+      },
+      {
+        "tier": 5,
+        "min": 7.0,
+        "max": 9.0,
+        "weight": 750.0,
+        "_ilvl": 11,
+        "_name": "of Victory"
+      },
+      {
+        "tier": 6,
+        "min": 4.0,
+        "max": 6.0,
+        "weight": 750.0,
+        "_ilvl": 1,
+        "_name": "of Success"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/LifeGainedFromEnemyDeath",
+      "Gain # Life per enemy killed",
+      "life",
+      "resource"
+    ],
+    "_text": "Gain # Life per enemy killed",
+    "_family": "LifeGainedFromEnemyDeath",
+    "_group": "LifeGainedFromEnemyDeath",
+    "_categories": [
+      "base_life_gained_on_enemy_death"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_mana_gained_on_enemy_death",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 21.0,
+        "max": 27.0,
+        "weight": 750.0,
+        "_ilvl": 56,
+        "_name": "of Siphoning"
+      },
+      {
+        "tier": 2,
+        "min": 15.0,
+        "max": 20.0,
+        "weight": 750.0,
+        "_ilvl": 45,
+        "_name": "of Consumption"
+      },
+      {
+        "tier": 3,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 750.0,
+        "_ilvl": 34,
+        "_name": "of Enveloping"
+      },
+      {
+        "tier": 4,
+        "min": 6.0,
+        "max": 9.0,
+        "weight": 750.0,
+        "_ilvl": 23,
+        "_name": "of Infusion"
+      },
+      {
+        "tier": 5,
+        "min": 4.0,
+        "max": 5.0,
+        "weight": 750.0,
+        "_ilvl": 12,
+        "_name": "of Osmosis"
+      },
+      {
+        "tier": 6,
+        "min": 2.0,
+        "max": 3.0,
+        "weight": 750.0,
+        "_ilvl": 1,
+        "_name": "of Absorption"
+      }
+    ],
+    "tags": [
+      "pool:Rings",
+      "mod_id:Rings/ManaGainedFromEnemyDeath",
+      "Gain # Mana per enemy killed",
+      "mana",
+      "resource"
+    ],
+    "_text": "Gain # Mana per enemy killed",
+    "_family": "ManaGainedFromEnemyDeath",
+    "_group": "ManaGainedFromEnemyDeath",
+    "_categories": [
+      "base_mana_gained_on_enemy_death"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_movement_velocity_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 82,
+        "_name": "Hellion's"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Cheetah's"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Gazelle's"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 20.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Stallion's"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 15.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Sprinter's"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Runner's"
+      }
+    ],
+    "tags": [
+      "pool:Boots_str",
+      "mod_id:Boots_str/MovementVelocity",
+      "#% increased Movement Speed",
+      "speed"
+    ],
+    "_text": "#% increased Movement Speed",
+    "_family": "MovementVelocity",
+    "_group": "MovementVelocity",
+    "_categories": [
+      "base_movement_velocity_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_base_evasion_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 147.0,
+        "max": 176.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Vaporous"
+      },
+      {
+        "tier": 2,
+        "min": 117.0,
+        "max": 146.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Phased"
+      },
+      {
+        "tier": 3,
+        "min": 88.0,
+        "max": 116.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Blurred"
+      },
+      {
+        "tier": 4,
+        "min": 67.0,
+        "max": 87.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Fleet"
+      },
+      {
+        "tier": 5,
+        "min": 47.0,
+        "max": 66.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Acrobat's"
+      },
+      {
+        "tier": 6,
+        "min": 19.0,
+        "max": 46.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Dancer's"
+      },
+      {
+        "tier": 7,
+        "min": 11.0,
+        "max": 18.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Agile"
+      }
+    ],
+    "tags": [
+      "pool:Boots_dex",
+      "mod_id:Boots_dex/LocalEvasionRating",
+      "+# to Evasion Rating",
+      "defences",
+      "evasion"
+    ],
+    "_text": "+# to Evasion Rating",
+    "_family": "BaseLocalDefences",
+    "_group": "LocalEvasionRating",
+    "_categories": [
+      "local_base_evasion_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_evasion_rating_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 92.0,
+        "max": 100.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Mirage's"
+      },
+      {
+        "tier": 2,
+        "min": 80.0,
+        "max": 91.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Nightmare's"
+      },
+      {
+        "tier": 3,
+        "min": 68.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Phantasm's"
+      },
+      {
+        "tier": 4,
+        "min": 56.0,
+        "max": 67.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Wraith's"
+      },
+      {
+        "tier": 5,
+        "min": 43.0,
+        "max": 55.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Spectre's"
+      },
+      {
+        "tier": 6,
+        "min": 27.0,
+        "max": 42.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Ghost's"
+      },
+      {
+        "tier": 7,
+        "min": 15.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 2,
+        "_name": "Shade's"
+      }
+    ],
+    "tags": [
+      "pool:Boots_dex",
+      "mod_id:Boots_dex/LocalEvasionRatingIncreasePercent",
+      "#% increased Evasion Rating",
+      "defences",
+      "evasion"
+    ],
+    "_text": "#% increased Evasion Rating",
+    "_family": "DefencesPercent",
+    "_group": "LocalEvasionRatingIncreasePercent",
+    "_categories": [
+      "local_evasion_rating_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "armour_%_applies_to_fire_cold_lightning_damage",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 38.0,
+        "max": 43.0,
+        "weight": 1000.0,
+        "_ilvl": 66,
+        "_name": "of Furring"
+      },
+      {
+        "tier": 2,
+        "min": 32.0,
+        "max": 37.0,
+        "weight": 1000.0,
+        "_ilvl": 48,
+        "_name": "of Padding"
+      },
+      {
+        "tier": 3,
+        "min": 26.0,
+        "max": 31.0,
+        "weight": 1000.0,
+        "_ilvl": 36,
+        "_name": "of Lining"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "of Sheathing"
+      },
+      {
+        "tier": 5,
+        "min": 14.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of Covering"
+      }
+    ],
+    "tags": [
+      "pool:Boots_str",
+      "mod_id:Boots_str/ArmourAppliesToElementalDamage",
+      "+#% of Armour also applies to Elemental Damage",
+      "armour",
+      "defences",
+      "elemental"
+    ],
+    "_text": "+#% of Armour also applies to Elemental Damage",
+    "_family": "ArmourAppliesToElementalDamage",
+    "_group": "ArmourAppliesToElementalDamage",
+    "_categories": [
+      "armour_%_applies_to_fire_cold_lightning_damage"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_self_chill_duration_-%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 56.0,
+        "max": 60.0,
+        "weight": 500.0,
+        "_ilvl": 75,
+        "_name": "of the Reversal"
+      },
+      {
+        "tier": 2,
+        "min": 51.0,
+        "max": 55.0,
+        "weight": 500.0,
+        "_ilvl": 63,
+        "_name": "of Dissipation"
+      },
+      {
+        "tier": 3,
+        "min": 46.0,
+        "max": 50.0,
+        "weight": 500.0,
+        "_ilvl": 49,
+        "_name": "of Entropy"
+      },
+      {
+        "tier": 4,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 500.0,
+        "_ilvl": 36,
+        "_name": "of Fluidity"
+      },
+      {
+        "tier": 5,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 20,
+        "_name": "of Convection"
+      }
+    ],
+    "tags": [
+      "pool:Boots_str",
+      "mod_id:Boots_str/ReducedChillDuration",
+      "#% reduced Chill Duration on you",
+      "ailment",
+      "cold",
+      "elemental"
+    ],
+    "_text": "#% reduced Chill Duration on you",
+    "_family": "ReducedAilmentDuration",
+    "_group": "ReducedChillDuration",
+    "_categories": [
+      "base_self_chill_duration_-%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_base_physical_damage_reduction_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 278.0,
+        "max": 310.0,
+        "weight": 1000.0,
+        "_ilvl": 79,
+        "_name": "Impervious"
+      },
+      {
+        "tier": 2,
+        "min": 249.0,
+        "max": 277.0,
+        "weight": 1000.0,
+        "_ilvl": 75,
+        "_name": "Unmoving"
+      },
+      {
+        "tier": 3,
+        "min": 222.0,
+        "max": 248.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Abating"
+      },
+      {
+        "tier": 4,
+        "min": 191.0,
+        "max": 221.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Enveloped"
+      },
+      {
+        "tier": 5,
+        "min": 160.0,
+        "max": 190.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Encased"
+      },
+      {
+        "tier": 6,
+        "min": 128.0,
+        "max": 159.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Carapaced"
+      },
+      {
+        "tier": 7,
+        "min": 99.0,
+        "max": 127.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Plated"
+      },
+      {
+        "tier": 8,
+        "min": 78.0,
+        "max": 98.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Fortified"
+      },
+      {
+        "tier": 9,
+        "min": 57.0,
+        "max": 77.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Ribbed"
+      },
+      {
+        "tier": 10,
+        "min": 28.0,
+        "max": 56.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Studded"
+      },
+      {
+        "tier": 11,
+        "min": 16.0,
+        "max": 27.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Lacquered"
+      }
+    ],
+    "tags": [
+      "pool:Body_Armours_str",
+      "mod_id:Body_Armours_str/LocalPhysicalDamageReductionRating",
+      "+# to Armour",
+      "armour",
+      "defences"
+    ],
+    "_text": "+# to Armour",
+    "_family": "BaseLocalDefences",
+    "_group": "LocalPhysicalDamageReductionRating",
+    "_categories": [
+      "local_base_physical_damage_reduction_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_physical_damage_reduction_rating_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 101.0,
+        "max": 110.0,
+        "weight": 1000.0,
+        "_ilvl": 75,
+        "_name": "Impenetrable"
+      },
+      {
+        "tier": 2,
+        "min": 92.0,
+        "max": 100.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Impregnable"
+      },
+      {
+        "tier": 3,
+        "min": 80.0,
+        "max": 91.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Girded"
+      },
+      {
+        "tier": 4,
+        "min": 68.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Thickened"
+      },
+      {
+        "tier": 5,
+        "min": 56.0,
+        "max": 67.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Buttressed"
+      },
+      {
+        "tier": 6,
+        "min": 43.0,
+        "max": 55.0,
+        "weight": 1000.0,
+        "_ilvl": 35,
+        "_name": "Lobstered"
+      },
+      {
+        "tier": 7,
+        "min": 27.0,
+        "max": 42.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Layered"
+      },
+      {
+        "tier": 8,
+        "min": 15.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 2,
+        "_name": "Reinforced"
+      }
+    ],
+    "tags": [
+      "pool:Body_Armours_str",
+      "mod_id:Body_Armours_str/LocalPhysicalDamageReductionRatingPercent",
+      "#% increased Armour",
+      "armour",
+      "defences"
+    ],
+    "_text": "#% increased Armour",
+    "_family": "DefencesPercent",
+    "_group": "LocalPhysicalDamageReductionRatingPercent",
+    "_categories": [
+      "local_physical_damage_reduction_rating_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_physical_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 170.0,
+        "max": 179.0,
+        "weight": 25.0,
+        "_ilvl": 82,
+        "_name": "Merciless"
+      },
+      {
+        "tier": 2,
+        "min": 155.0,
+        "max": 169.0,
+        "weight": 50.0,
+        "_ilvl": 75,
+        "_name": "Tyrannical"
+      },
+      {
+        "tier": 3,
+        "min": 135.0,
+        "max": 154.0,
+        "weight": 100.0,
+        "_ilvl": 60,
+        "_name": "Cruel"
+      },
+      {
+        "tier": 4,
+        "min": 110.0,
+        "max": 134.0,
+        "weight": 200.0,
+        "_ilvl": 46,
+        "_name": "Bloodthirsty"
+      },
+      {
+        "tier": 5,
+        "min": 85.0,
+        "max": 109.0,
+        "weight": 400.0,
+        "_ilvl": 33,
+        "_name": "Vicious"
+      },
+      {
+        "tier": 6,
+        "min": 65.0,
+        "max": 84.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Wicked"
+      },
+      {
+        "tier": 7,
+        "min": 50.0,
+        "max": 64.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Serrated"
+      },
+      {
+        "tier": 8,
+        "min": 40.0,
+        "max": 49.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Heavy"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/LocalPhysicalDamagePercent",
+      "#% increased Physical Damage",
+      "attack",
+      "damage",
+      "physical",
+      "physical_damage"
+    ],
+    "_text": "#% increased Physical Damage",
+    "_family": "LocalPhysicalDamagePercent",
+    "_group": "LocalPhysicalDamagePercent",
+    "_categories": [
+      "local_physical_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "elemental_damage_with_attack_skills_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 120.0,
+        "max": 139.0,
+        "weight": 500.0,
+        "_ilvl": 81,
+        "_name": "Devastating"
+      },
+      {
+        "tier": 2,
+        "min": 100.0,
+        "max": 119.0,
+        "weight": 500.0,
+        "_ilvl": 60,
+        "_name": "Overpowering"
+      },
+      {
+        "tier": 3,
+        "min": 86.0,
+        "max": 99.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Unleashed"
+      },
+      {
+        "tier": 4,
+        "min": 72.0,
+        "max": 85.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Empowering"
+      },
+      {
+        "tier": 5,
+        "min": 48.0,
+        "max": 71.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Infusing"
+      },
+      {
+        "tier": 6,
+        "min": 34.0,
+        "max": 47.0,
+        "weight": 500.0,
+        "_ilvl": 4,
+        "_name": "Catalysing"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/IncreasedWeaponElementalDamagePercent",
+      "#% increased Elemental Damage with Attacks",
+      "cold",
+      "damage",
+      "elemental",
+      "elemental_damage",
+      "fire",
+      "has_attack_mod",
+      "lightning"
+    ],
+    "_text": "#% increased Elemental Damage with Attacks",
+    "_family": "IncreasedWeaponElementalDamagePercent",
+    "_group": "IncreasedWeaponElementalDamagePercent",
+    "_categories": [
+      "elemental_damage_with_attack_skills_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_critical_strike_chance_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 57.0,
+        "max": 66.0,
+        "weight": 125.0,
+        "_ilvl": 73,
+        "_name": "of Unmaking"
+      },
+      {
+        "tier": 2,
+        "min": 47.0,
+        "max": 56.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ruin"
+      },
+      {
+        "tier": 3,
+        "min": 37.0,
+        "max": 46.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Calamity"
+      },
+      {
+        "tier": 4,
+        "min": 27.0,
+        "max": 36.0,
+        "weight": 1000.0,
+        "_ilvl": 30,
+        "_name": "of Disaster"
+      },
+      {
+        "tier": 5,
+        "min": 17.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 20,
+        "_name": "of Havoc"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 16.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of Menace"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/LocalCriticalStrikeChance",
+      "#% increased Critical Hit Chance",
+      "attack",
+      "critical"
+    ],
+    "_text": "#% increased Critical Hit Chance",
+    "_family": "CriticalStrikeChanceIncrease",
+    "_group": "LocalCriticalStrikeChance",
+    "_categories": [
+      "local_critical_strike_chance_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_critical_strike_multiplier_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 23.0,
+        "max": 25.0,
+        "weight": 125.0,
+        "_ilvl": 73,
+        "_name": "of Destruction"
+      },
+      {
+        "tier": 2,
+        "min": 20.0,
+        "max": 22.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ferocity"
+      },
+      {
+        "tier": 3,
+        "min": 17.0,
+        "max": 19.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Fury"
+      },
+      {
+        "tier": 4,
+        "min": 14.0,
+        "max": 16.0,
+        "weight": 1000.0,
+        "_ilvl": 30,
+        "_name": "of Rage"
+      },
+      {
+        "tier": 5,
+        "min": 12.0,
+        "max": 13.0,
+        "weight": 1000.0,
+        "_ilvl": 21,
+        "_name": "of Anger"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 11.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "of Ire"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/LocalCriticalStrikeMultiplier",
+      "+#% to Critical Damage Bonus",
+      "attack",
+      "critical",
+      "damage"
+    ],
+    "_text": "+#% to Critical Damage Bonus",
+    "_family": "CriticalStrikeMultiplier",
+    "_group": "LocalCriticalStrikeMultiplier",
+    "_categories": [
+      "local_critical_strike_multiplier_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_attack_speed_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 17.0,
+        "max": 19.0,
+        "weight": 400.0,
+        "_ilvl": 37,
+        "_name": "of Acclaim"
+      },
+      {
+        "tier": 2,
+        "min": 14.0,
+        "max": 16.0,
+        "weight": 500.0,
+        "_ilvl": 30,
+        "_name": "of Renown"
+      },
+      {
+        "tier": 3,
+        "min": 11.0,
+        "max": 13.0,
+        "weight": 1000.0,
+        "_ilvl": 22,
+        "_name": "of Mastery"
+      },
+      {
+        "tier": 4,
+        "min": 8.0,
+        "max": 10.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "of Ease"
+      },
+      {
+        "tier": 5,
+        "min": 5.0,
+        "max": 7.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "of Skill"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/LocalIncreasedAttackSpeed",
+      "#% increased Attack Speed",
+      "attack",
+      "speed"
+    ],
+    "_text": "#% increased Attack Speed",
+    "_family": "IncreasedAttackSpeed",
+    "_group": "LocalIncreasedAttackSpeed",
+    "_categories": [
+      "local_attack_speed_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "projectile_skill_gem_level_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 5.0,
+        "max": 5.0,
+        "weight": 100.0,
+        "_ilvl": 81,
+        "_name": "of the Sniper"
+      },
+      {
+        "tier": 2,
+        "min": 4.0,
+        "max": 4.0,
+        "weight": 250.0,
+        "_ilvl": 55,
+        "_name": "of the Marksman"
+      },
+      {
+        "tier": 3,
+        "min": 3.0,
+        "max": 3.0,
+        "weight": 500.0,
+        "_ilvl": 36,
+        "_name": "of the Sharpshooter"
+      },
+      {
+        "tier": 4,
+        "min": 2.0,
+        "max": 2.0,
+        "weight": 750.0,
+        "_ilvl": 18,
+        "_name": "of the Fletcher"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/GlobalIncreaseProjectileSkillGemLevelWeapon",
+      "+# to Level of all Projectile Skills"
+    ],
+    "_text": "+# to Level of all Projectile Skills",
+    "_family": "IncreaseSocketedGemLevel",
+    "_group": "GlobalIncreaseProjectileSkillGemLevelWeapon",
+    "_categories": [
+      "projectile_skill_gem_level_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_number_of_crossbow_bolts",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 2.0,
+        "max": 2.0,
+        "weight": 125.0,
+        "_ilvl": 82,
+        "_name": "of Bursting"
+      },
+      {
+        "tier": 2,
+        "min": 1.0,
+        "max": 1.0,
+        "weight": 250.0,
+        "_ilvl": 55,
+        "_name": "of Shelling"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/AdditionalAmmo",
+      "Loads an additional bolt",
+      "attack"
+    ],
+    "_text": "Loads an additional bolt",
+    "_family": "AdditionalAmmo",
+    "_group": "AdditionalAmmo",
+    "_categories": [
+      "base_number_of_crossbow_bolts"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_accuracy_rating",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 551.0,
+        "max": 650.0,
+        "weight": 100.0,
+        "_ilvl": 82,
+        "_name": "Valkyrie's"
+      },
+      {
+        "tier": 2,
+        "min": 451.0,
+        "max": 550.0,
+        "weight": 200.0,
+        "_ilvl": 76,
+        "_name": "Amazon's"
+      },
+      {
+        "tier": 3,
+        "min": 347.0,
+        "max": 450.0,
+        "weight": 300.0,
+        "_ilvl": 67,
+        "_name": "Ranger's"
+      },
+      {
+        "tier": 4,
+        "min": 237.0,
+        "max": 346.0,
+        "weight": 600.0,
+        "_ilvl": 58,
+        "_name": "Hunter's"
+      },
+      {
+        "tier": 5,
+        "min": 168.0,
+        "max": 236.0,
+        "weight": 600.0,
+        "_ilvl": 48,
+        "_name": "Steady"
+      },
+      {
+        "tier": 6,
+        "min": 124.0,
+        "max": 167.0,
+        "weight": 800.0,
+        "_ilvl": 36,
+        "_name": "Consistent"
+      },
+      {
+        "tier": 7,
+        "min": 85.0,
+        "max": 123.0,
+        "weight": 800.0,
+        "_ilvl": 26,
+        "_name": "Deliberate"
+      },
+      {
+        "tier": 8,
+        "min": 61.0,
+        "max": 84.0,
+        "weight": 800.0,
+        "_ilvl": 18,
+        "_name": "Focused"
+      },
+      {
+        "tier": 9,
+        "min": 33.0,
+        "max": 60.0,
+        "weight": 800.0,
+        "_ilvl": 13,
+        "_name": "Reliable"
+      },
+      {
+        "tier": 10,
+        "min": 11.0,
+        "max": 32.0,
+        "weight": 800.0,
+        "_ilvl": 8,
+        "_name": "Precise"
+      }
+    ],
+    "tags": [
+      "pool:Crossbows",
+      "mod_id:Crossbows/LocalAccuracyRating",
+      "+# to Accuracy Rating",
+      "attack"
+    ],
+    "_text": "+# to Accuracy Rating",
+    "_family": "IncreasedAccuracy",
+    "_group": "LocalAccuracyRating",
+    "_categories": [
+      "local_accuracy_rating"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "damage_+%_with_bow_skills",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 500.0,
+        "_ilvl": 81,
+        "_name": "Impaling"
+      },
+      {
+        "tier": 2,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 500.0,
+        "_ilvl": 60,
+        "_name": "Lacerating"
+      },
+      {
+        "tier": 3,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Incisive"
+      },
+      {
+        "tier": 4,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Perforating"
+      },
+      {
+        "tier": 5,
+        "min": 21.0,
+        "max": 25.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Trenchant"
+      },
+      {
+        "tier": 6,
+        "min": 11.0,
+        "max": 20.0,
+        "weight": 500.0,
+        "_ilvl": 1,
+        "_name": "Acute"
+      }
+    ],
+    "tags": [
+      "pool:Quivers",
+      "mod_id:Quivers/DamageWithBowSkills",
+      "#% increased Damage with Bow Skills",
+      "damage"
+    ],
+    "_text": "#% increased Damage with Bow Skills",
+    "_family": "DamageWithWeaponTypeSkill",
+    "_group": "DamageWithBowSkills",
+    "_categories": [
+      "damage_+%_with_bow_skills"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_chance_to_pierce_%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 24.0,
+        "max": 26.0,
+        "weight": 500.0,
+        "_ilvl": 77,
+        "_name": "of Penetrating"
+      },
+      {
+        "tier": 2,
+        "min": 21.0,
+        "max": 23.0,
+        "weight": 500.0,
+        "_ilvl": 61,
+        "_name": "of Skewering"
+      },
+      {
+        "tier": 3,
+        "min": 18.0,
+        "max": 20.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Puncturing"
+      },
+      {
+        "tier": 4,
+        "min": 15.0,
+        "max": 17.0,
+        "weight": 500.0,
+        "_ilvl": 26,
+        "_name": "of Drilling"
+      },
+      {
+        "tier": 5,
+        "min": 12.0,
+        "max": 14.0,
+        "weight": 500.0,
+        "_ilvl": 11,
+        "_name": "of Piercing"
+      }
+    ],
+    "tags": [
+      "pool:Quivers",
+      "mod_id:Quivers/ChanceToPierce",
+      "+#% Surpassing chance to Pierce a target"
+    ],
+    "_text": "+#% Surpassing chance to Pierce a target",
+    "_family": "ChanceToPierce",
+    "_group": "ChanceToPierce",
+    "_categories": [
+      "base_chance_to_pierce_%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "attack_critical_strike_chance_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 38.0,
+        "weight": 125.0,
+        "_ilvl": 72,
+        "_name": "of Unmaking"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 34.0,
+        "weight": 250.0,
+        "_ilvl": 58,
+        "_name": "of Ruin"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 29.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Calamity"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 30,
+        "_name": "of Disaster"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 20,
+        "_name": "of Havoc"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 5,
+        "_name": "of Menace"
+      }
+    ],
+    "tags": [
+      "pool:Quivers",
+      "mod_id:Quivers/AttackCriticalStrikeChance",
+      "#% increased Critical Hit Chance for Attacks",
+      "attack",
+      "critical"
+    ],
+    "_text": "#% increased Critical Hit Chance for Attacks",
+    "_family": "CriticalStrikeChanceIncrease",
+    "_group": "AttackCriticalStrikeChance",
+    "_categories": [
+      "attack_critical_strike_chance_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "attack_critical_strike_multiplier_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 39.0,
+        "weight": 125.0,
+        "_ilvl": 74,
+        "_name": "of Destruction"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 34.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ferocity"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 29.0,
+        "weight": 500.0,
+        "_ilvl": 45,
+        "_name": "of Fury"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 31,
+        "_name": "of Rage"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 21,
+        "_name": "of Anger"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "of Ire"
+      }
+    ],
+    "tags": [
+      "pool:Quivers",
+      "mod_id:Quivers/AttackCriticalStrikeMultiplier",
+      "#% increased Critical Damage Bonus for Attack Damage",
+      "attack",
+      "critical",
+      "damage"
+    ],
+    "_text": "#% increased Critical Damage Bonus for Attack Damage",
+    "_family": "CriticalStrikeMultiplier",
+    "_group": "AttackCriticalStrikeMultiplier",
+    "_categories": [
+      "attack_critical_strike_multiplier_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "wand_mod_all_spell_damage_+%_final",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 52.0,
+        "max": 57.0,
+        "weight": 50.0,
+        "_ilvl": 80,
+        "_name": "Runic"
+      },
+      {
+        "tier": 2,
+        "min": 47.0,
+        "max": 51.0,
+        "weight": 100.0,
+        "_ilvl": 70,
+        "_name": "Glyphic"
+      },
+      {
+        "tier": 3,
+        "min": 42.0,
+        "max": 46.0,
+        "weight": 200.0,
+        "_ilvl": 60,
+        "_name": "Incanter's"
+      },
+      {
+        "tier": 4,
+        "min": 37.0,
+        "max": 41.0,
+        "weight": 400.0,
+        "_ilvl": 46,
+        "_name": "Occultist's"
+      },
+      {
+        "tier": 5,
+        "min": 32.0,
+        "max": 36.0,
+        "weight": 600.0,
+        "_ilvl": 33,
+        "_name": "Professor's"
+      },
+      {
+        "tier": 6,
+        "min": 27.0,
+        "max": 31.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Scholar's"
+      },
+      {
+        "tier": 7,
+        "min": 24.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Adept's"
+      },
+      {
+        "tier": 8,
+        "min": 20.0,
+        "max": 23.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Apprentice's"
+      }
+    ],
+    "tags": [
+      "pool:Wands",
+      "mod_id:Wands/WandMoreSpellDamage",
+      "#% more Spell Damage"
+    ],
+    "_text": "#% more Spell Damage",
+    "_family": "WeaponCasterDamagePrefix",
+    "_group": "WandMoreSpellDamage",
+    "_categories": [
+      "wand_mod_all_spell_damage_+%_final"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "non_skill_base_all_damage_%_to_gain_as_cold",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 28.0,
+        "max": 30.0,
+        "weight": 500.0,
+        "_ilvl": 80,
+        "_name": "Frostbound"
+      },
+      {
+        "tier": 2,
+        "min": 25.0,
+        "max": 27.0,
+        "weight": 500.0,
+        "_ilvl": 60,
+        "_name": "Ruthless"
+      },
+      {
+        "tier": 3,
+        "min": 22.0,
+        "max": 24.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Malicious"
+      },
+      {
+        "tier": 4,
+        "min": 19.0,
+        "max": 21.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Destructive"
+      },
+      {
+        "tier": 5,
+        "min": 16.0,
+        "max": 18.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Pernicious"
+      },
+      {
+        "tier": 6,
+        "min": 13.0,
+        "max": 15.0,
+        "weight": 500.0,
+        "_ilvl": 5,
+        "_name": "Malignant"
+      }
+    ],
+    "tags": [
+      "pool:Wands",
+      "mod_id:Wands/DamageGainedAsCold",
+      "Gain #% of Damage as Extra Cold Damage",
+      "cold",
+      "damage",
+      "elemental",
+      "elemental_damage"
+    ],
+    "_text": "Gain #% of Damage as Extra Cold Damage",
+    "_family": "ColdDamage",
+    "_group": "DamageGainedAsCold",
+    "_categories": [
+      "non_skill_base_all_damage_%_to_gain_as_cold"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "spell_critical_strike_chance_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 60.0,
+        "max": 73.0,
+        "weight": 125.0,
+        "_ilvl": 76,
+        "_name": "of Unmaking"
+      },
+      {
+        "tier": 2,
+        "min": 54.0,
+        "max": 59.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ruin"
+      },
+      {
+        "tier": 3,
+        "min": 47.0,
+        "max": 53.0,
+        "weight": 500.0,
+        "_ilvl": 41,
+        "_name": "of Calamity"
+      },
+      {
+        "tier": 4,
+        "min": 40.0,
+        "max": 46.0,
+        "weight": 1000.0,
+        "_ilvl": 28,
+        "_name": "of Disaster"
+      },
+      {
+        "tier": 5,
+        "min": 34.0,
+        "max": 39.0,
+        "weight": 1000.0,
+        "_ilvl": 21,
+        "_name": "of Havoc"
+      },
+      {
+        "tier": 6,
+        "min": 27.0,
+        "max": 33.0,
+        "weight": 1000.0,
+        "_ilvl": 11,
+        "_name": "of Menace"
+      }
+    ],
+    "tags": [
+      "pool:Wands",
+      "mod_id:Wands/SpellCriticalStrikeChance",
+      "#% increased Critical Hit Chance for Spells",
+      "caster",
+      "caster_critical",
+      "critical"
+    ],
+    "_text": "#% increased Critical Hit Chance for Spells",
+    "_family": "SpellCriticalStrikeChanceIncrease",
+    "_group": "SpellCriticalStrikeChance",
+    "_categories": [
+      "spell_critical_strike_chance_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "base_spell_critical_strike_multiplier_+",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 35.0,
+        "max": 39.0,
+        "weight": 125.0,
+        "_ilvl": 73,
+        "_name": "of Destruction"
+      },
+      {
+        "tier": 2,
+        "min": 30.0,
+        "max": 34.0,
+        "weight": 250.0,
+        "_ilvl": 59,
+        "_name": "of Ferocity"
+      },
+      {
+        "tier": 3,
+        "min": 25.0,
+        "max": 29.0,
+        "weight": 500.0,
+        "_ilvl": 44,
+        "_name": "of Fury"
+      },
+      {
+        "tier": 4,
+        "min": 20.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 30,
+        "_name": "of Rage"
+      },
+      {
+        "tier": 5,
+        "min": 15.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 21,
+        "_name": "of Anger"
+      },
+      {
+        "tier": 6,
+        "min": 10.0,
+        "max": 14.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "of Ire"
+      }
+    ],
+    "tags": [
+      "pool:Wands",
+      "mod_id:Wands/SpellCriticalStrikeMultiplier",
+      "#% increased Critical Spell Damage Bonus",
+      "caster",
+      "caster_critical",
+      "critical"
+    ],
+    "_text": "#% increased Critical Spell Damage Bonus",
+    "_family": "CriticalStrikeMultiplier",
+    "_group": "SpellCriticalStrikeMultiplier",
+    "_categories": [
+      "base_spell_critical_strike_multiplier_+"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_energy_shield",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 81.0,
+        "max": 90.0,
+        "weight": 1000.0,
+        "_ilvl": 70,
+        "_name": "Incandescent"
+      },
+      {
+        "tier": 2,
+        "min": 74.0,
+        "max": 80.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Scintillating"
+      },
+      {
+        "tier": 3,
+        "min": 61.0,
+        "max": 73.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Dazzling"
+      },
+      {
+        "tier": 4,
+        "min": 48.0,
+        "max": 60.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Blazing"
+      },
+      {
+        "tier": 5,
+        "min": 42.0,
+        "max": 47.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Pulsing"
+      },
+      {
+        "tier": 6,
+        "min": 36.0,
+        "max": 41.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Radiating"
+      },
+      {
+        "tier": 7,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Glowing"
+      },
+      {
+        "tier": 8,
+        "min": 25.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Glittering"
+      },
+      {
+        "tier": 9,
+        "min": 18.0,
+        "max": 24.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Glimmering"
+      },
+      {
+        "tier": 10,
+        "min": 10.0,
+        "max": 17.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Shining"
+      }
+    ],
+    "tags": [
+      "pool:Foci",
+      "mod_id:Foci/LocalEnergyShield",
+      "+# to maximum Energy Shield",
+      "defences",
+      "energy_shield"
+    ],
+    "_text": "+# to maximum Energy Shield",
+    "_family": "BaseLocalDefences",
+    "_group": "LocalEnergyShield",
+    "_categories": [
+      "local_energy_shield"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "local_energy_shield_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 92.0,
+        "max": 100.0,
+        "weight": 1000.0,
+        "_ilvl": 65,
+        "_name": "Unassailable"
+      },
+      {
+        "tier": 2,
+        "min": 80.0,
+        "max": 91.0,
+        "weight": 1000.0,
+        "_ilvl": 60,
+        "_name": "Indomitable"
+      },
+      {
+        "tier": 3,
+        "min": 68.0,
+        "max": 79.0,
+        "weight": 1000.0,
+        "_ilvl": 54,
+        "_name": "Dauntless"
+      },
+      {
+        "tier": 4,
+        "min": 56.0,
+        "max": 67.0,
+        "weight": 1000.0,
+        "_ilvl": 46,
+        "_name": "Fearless"
+      },
+      {
+        "tier": 5,
+        "min": 43.0,
+        "max": 55.0,
+        "weight": 1000.0,
+        "_ilvl": 33,
+        "_name": "Resolute"
+      },
+      {
+        "tier": 6,
+        "min": 27.0,
+        "max": 42.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Strong-Willed"
+      },
+      {
+        "tier": 7,
+        "min": 15.0,
+        "max": 26.0,
+        "weight": 1000.0,
+        "_ilvl": 2,
+        "_name": "Protective"
+      }
+    ],
+    "tags": [
+      "pool:Foci",
+      "mod_id:Foci/LocalEnergyShieldPercent",
+      "#% increased Energy Shield",
+      "defences",
+      "energy_shield"
+    ],
+    "_text": "#% increased Energy Shield",
+    "_family": "DefencesPercent",
+    "_group": "LocalEnergyShieldPercent",
+    "_categories": [
+      "local_energy_shield_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "foci_mod_all_spell_damage_+%_final",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 20.0,
+        "max": 21.0,
+        "weight": 400.0,
+        "_ilvl": 55,
+        "_name": "Occultist's"
+      },
+      {
+        "tier": 2,
+        "min": 18.0,
+        "max": 19.0,
+        "weight": 600.0,
+        "_ilvl": 40,
+        "_name": "Professor's"
+      },
+      {
+        "tier": 3,
+        "min": 16.0,
+        "max": 17.0,
+        "weight": 1000.0,
+        "_ilvl": 25,
+        "_name": "Scholar's"
+      },
+      {
+        "tier": 4,
+        "min": 13.0,
+        "max": 15.0,
+        "weight": 1000.0,
+        "_ilvl": 12,
+        "_name": "Adept's"
+      },
+      {
+        "tier": 5,
+        "min": 10.0,
+        "max": 12.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Apprentice's"
+      }
+    ],
+    "tags": [
+      "pool:Foci",
+      "mod_id:Foci/FocusMoreSpellDamage",
+      "#% more Spell Damage"
+    ],
+    "_text": "#% more Spell Damage",
+    "_family": "WeaponCasterDamagePrefix",
+    "_group": "FocusMoreSpellDamage",
+    "_categories": [
+      "foci_mod_all_spell_damage_+%_final"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "energy_shield_recharge_rate_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 24.0,
+        "max": 27.0,
+        "weight": 1000.0,
+        "_ilvl": 81,
+        "_name": "of Suffusion"
+      },
+      {
+        "tier": 2,
+        "min": 20.0,
+        "max": 23.0,
+        "weight": 1000.0,
+        "_ilvl": 66,
+        "_name": "of Ardour"
+      },
+      {
+        "tier": 3,
+        "min": 16.0,
+        "max": 19.0,
+        "weight": 1000.0,
+        "_ilvl": 48,
+        "_name": "of Buffering"
+      }
+    ],
+    "tags": [
+      "pool:Foci",
+      "mod_id:Foci/EnergyShieldRegeneration",
+      "#% increased Energy Shield Recharge Rate",
+      "defences",
+      "energy_shield"
+    ],
+    "_text": "#% increased Energy Shield Recharge Rate",
+    "_family": "EnergyShieldRegeneration",
+    "_group": "EnergyShieldRegeneration",
+    "_categories": [
+      "energy_shield_recharge_rate_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "minion_maximum_life_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 46.0,
+        "max": 50.0,
+        "weight": 1000.0,
+        "_ilvl": 80,
+        "_name": "of the Rector"
+      },
+      {
+        "tier": 2,
+        "min": 41.0,
+        "max": 45.0,
+        "weight": 1000.0,
+        "_ilvl": 64,
+        "_name": "of the Administrator"
+      },
+      {
+        "tier": 3,
+        "min": 36.0,
+        "max": 40.0,
+        "weight": 1000.0,
+        "_ilvl": 48,
+        "_name": "of the Headmaster"
+      },
+      {
+        "tier": 4,
+        "min": 31.0,
+        "max": 35.0,
+        "weight": 1000.0,
+        "_ilvl": 32,
+        "_name": "of the Director"
+      },
+      {
+        "tier": 5,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "of the Tutor"
+      },
+      {
+        "tier": 6,
+        "min": 21.0,
+        "max": 25.0,
+        "weight": 1000.0,
+        "_ilvl": 2,
+        "_name": "of the Mentor"
+      }
+    ],
+    "tags": [
+      "pool:Sceptres",
+      "mod_id:Sceptres/MinionLife",
+      "Minions have #% increased maximum Life",
+      "life",
+      "minion",
+      "resource"
+    ],
+    "_text": "Minions have #% increased maximum Life",
+    "_family": "MinionLife",
+    "_group": "MinionLife",
+    "_categories": [
+      "minion_maximum_life_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "allies_in_presence_damage_+%",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 105.0,
+        "max": 119.0,
+        "weight": 50.0,
+        "_ilvl": 82,
+        "_name": "Empowering"
+      },
+      {
+        "tier": 2,
+        "min": 90.0,
+        "max": 104.0,
+        "weight": 100.0,
+        "_ilvl": 70,
+        "_name": "Inspirational"
+      },
+      {
+        "tier": 3,
+        "min": 75.0,
+        "max": 89.0,
+        "weight": 200.0,
+        "_ilvl": 60,
+        "_name": "Motivating"
+      },
+      {
+        "tier": 4,
+        "min": 65.0,
+        "max": 74.0,
+        "weight": 400.0,
+        "_ilvl": 46,
+        "_name": "Persuasive"
+      },
+      {
+        "tier": 5,
+        "min": 55.0,
+        "max": 64.0,
+        "weight": 600.0,
+        "_ilvl": 33,
+        "_name": "Provocative"
+      },
+      {
+        "tier": 6,
+        "min": 45.0,
+        "max": 54.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Instigative"
+      },
+      {
+        "tier": 7,
+        "min": 35.0,
+        "max": 44.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Agitative"
+      },
+      {
+        "tier": 8,
+        "min": 25.0,
+        "max": 34.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Coercive"
+      }
+    ],
+    "tags": [
+      "pool:Sceptres",
+      "mod_id:Sceptres/AlliesInPresenceAllDamage",
+      "Allies in your Presence deal #% increased Damage",
+      "damage"
+    ],
+    "_text": "Allies in your Presence deal #% increased Damage",
+    "_family": "AllDamage",
+    "_group": "AlliesInPresenceAllDamage",
+    "_categories": [
+      "allies_in_presence_damage_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "presence_area_+%",
+    "domain": "suffix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 66.0,
+        "max": 80.0,
+        "weight": 500.0,
+        "_ilvl": 72,
+        "_name": "of Influence"
+      },
+      {
+        "tier": 2,
+        "min": 56.0,
+        "max": 65.0,
+        "weight": 500.0,
+        "_ilvl": 56,
+        "_name": "of Guidance"
+      },
+      {
+        "tier": 3,
+        "min": 46.0,
+        "max": 55.0,
+        "weight": 500.0,
+        "_ilvl": 40,
+        "_name": "of Outreach"
+      },
+      {
+        "tier": 4,
+        "min": 36.0,
+        "max": 45.0,
+        "weight": 500.0,
+        "_ilvl": 23,
+        "_name": "of Direction"
+      }
+    ],
+    "tags": [
+      "pool:Sceptres",
+      "mod_id:Sceptres/PresenceRadius",
+      "#% increased Presence Area of Effect",
+      "aura"
+    ],
+    "_text": "#% increased Presence Area of Effect",
+    "_family": "PresenceRadius",
+    "_group": "PresenceRadius",
+    "_categories": [
+      "presence_area_+%"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "staff_mod_all_spell_damage_+%_final",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 88.0,
+        "max": 99.0,
+        "weight": 50.0,
+        "_ilvl": 80,
+        "_name": "Runic"
+      },
+      {
+        "tier": 2,
+        "min": 77.0,
+        "max": 87.0,
+        "weight": 100.0,
+        "_ilvl": 70,
+        "_name": "Glyphic"
+      },
+      {
+        "tier": 3,
+        "min": 67.0,
+        "max": 76.0,
+        "weight": 200.0,
+        "_ilvl": 60,
+        "_name": "Incanter's"
+      },
+      {
+        "tier": 4,
+        "min": 58.0,
+        "max": 66.0,
+        "weight": 400.0,
+        "_ilvl": 46,
+        "_name": "Occultist's"
+      },
+      {
+        "tier": 5,
+        "min": 51.0,
+        "max": 57.0,
+        "weight": 600.0,
+        "_ilvl": 33,
+        "_name": "Professor's"
+      },
+      {
+        "tier": 6,
+        "min": 44.0,
+        "max": 50.0,
+        "weight": 1000.0,
+        "_ilvl": 16,
+        "_name": "Scholar's"
+      },
+      {
+        "tier": 7,
+        "min": 38.0,
+        "max": 43.0,
+        "weight": 1000.0,
+        "_ilvl": 8,
+        "_name": "Adept's"
+      },
+      {
+        "tier": 8,
+        "min": 32.0,
+        "max": 37.0,
+        "weight": 1000.0,
+        "_ilvl": 1,
+        "_name": "Apprentice's"
+      }
+    ],
+    "tags": [
+      "pool:Staves",
+      "mod_id:Staves/StaffMoreSpellDamage",
+      "#% more Spell Damage"
+    ],
+    "_text": "#% more Spell Damage",
+    "_family": "WeaponCasterDamagePrefix",
+    "_group": "StaffMoreSpellDamage",
+    "_categories": [
+      "staff_mod_all_spell_damage_+%_final"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  },
+  {
+    "stat": "non_skill_base_all_damage_%_to_gain_as_fire",
+    "domain": "prefix",
+    "tiers": [
+      {
+        "tier": 1,
+        "min": 55.0,
+        "max": 60.0,
+        "weight": 500.0,
+        "_ilvl": 80,
+        "_name": "Flamebound"
+      },
+      {
+        "tier": 2,
+        "min": 49.0,
+        "max": 54.0,
+        "weight": 500.0,
+        "_ilvl": 60,
+        "_name": "Infernal"
+      },
+      {
+        "tier": 3,
+        "min": 43.0,
+        "max": 48.0,
+        "weight": 500.0,
+        "_ilvl": 46,
+        "_name": "Zealot's"
+      },
+      {
+        "tier": 4,
+        "min": 37.0,
+        "max": 42.0,
+        "weight": 500.0,
+        "_ilvl": 33,
+        "_name": "Fanatic's"
+      },
+      {
+        "tier": 5,
+        "min": 31.0,
+        "max": 36.0,
+        "weight": 500.0,
+        "_ilvl": 16,
+        "_name": "Ardent"
+      },
+      {
+        "tier": 6,
+        "min": 26.0,
+        "max": 30.0,
+        "weight": 500.0,
+        "_ilvl": 5,
+        "_name": "Fervent"
+      }
+    ],
+    "tags": [
+      "pool:Staves",
+      "mod_id:Staves/DamageGainedAsFire",
+      "Gain #% of Damage as Extra Fire Damage",
+      "damage",
+      "elemental",
+      "elemental_damage",
+      "fire"
+    ],
+    "_text": "Gain #% of Damage as Extra Fire Damage",
+    "_family": "FireDamage",
+    "_group": "DamageGainedAsFire",
+    "_categories": [
+      "non_skill_base_all_damage_%_to_gain_as_fire"
+    ],
+    "_source": "poe2_htc:1.0.0 + poe2db weights"
+  }
+]

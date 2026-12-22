@@ -1,0 +1,27 @@
+[package]
+name = "x2-ui"
+version = "0.1.0"
+edition = "2021"
+description = "egui/winit transparent overlay UI for Exiled Exchange RS (price check, crafting tab, widgets, settings)"
+license = "MIT"
+
+[dependencies]
+x2-data = { path = "../data" }
+eframe = { version = "0.32", default-features = false, features = [
+    "glow",
+    "x11",
+    "wayland",
+    "default_fonts",
+] }
+egui = { version = "0.32", default-features = false, features = ["default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"
+
+[features]
+default = []
+# Compiles the Crafting tab (calculator requirement editor, emulator, simulator)
+# into the UI. Off by default; mirrors the workspace-wide `crafting` feature.
+crafting = []

@@ -1,0 +1,17 @@
+Item Class: Belts
+Rarity: Rare
+Vitriolic Cord
+Heavy Belt
+--------
+Requirements:
+Level: 68
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Rotund" (Tier: 2) -- Life }
++50(40-59) to maximum Life
+{ Suffix Modifier "of the Brute" (Tier: 1) -- Resistance, Fire }
++35(31-35)% to Fire Resistance
+{ Master Crafted Suffix Modifier "of the Armadillo" (Rank: 3) -- Defences }
++120(100-150) to Armour (crafted)
+--------

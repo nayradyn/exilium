@@ -1,0 +1,10 @@
+Item Class: Skill Gems
+Rarity: Normal
+Spark
+--------
+Level: 14
+Mana Cost: 45
+Cast Time: 0.80 sec
+--------
+Releases电弧 that chains between enemies
+--------

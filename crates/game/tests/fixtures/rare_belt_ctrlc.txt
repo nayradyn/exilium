@@ -1,0 +1,16 @@
+Item Class: Belts
+Rarity: Rare
+Doom Clasp
+Ornate Belt
+--------
+Requirements:
+Level: 65
+--------
+Item Level: 80
+--------
++35 to maximum Life
++28% to Fire Resistance
++22% to Cold Resistance
++18% to Lightning Resistance
+--------
+Corrupted

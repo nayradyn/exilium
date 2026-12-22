@@ -1,0 +1,11 @@
+Doom Clasp
+Rare Belt
+Ornate Belt
+--------
+Item Level: 80
+--------
++35 to maximum Life
++28% to Fire Resistance
++22% to Cold Resistance
+--------
+Corrupted

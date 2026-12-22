@@ -1,0 +1,18 @@
+Item Class: Gloves
+Rarity: Unique
+The Hollow Vein
+Sovereign Gloves
+--------
+Requirements:
+Level: 63
+--------
+Item Level: 76
+--------
++30 to maximum Life (implicit)
+--------
+{ Unique Modifier }
++45 to maximum Life
++32% to Cold Resistance
+20% increased Attack Speed
+--------
+Corrupted

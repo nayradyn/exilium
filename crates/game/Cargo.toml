@@ -1,0 +1,28 @@
+[package]
+name = "x2-game"
+version = "0.1.0"
+edition = "2021"
+description = "Platform integration for Exiled Exchange RS: global hotkeys, game window detection, GameReader trait, item link/tooltip parsers"
+license = "MIT"
+
+[dependencies]
+x2-data = { path = "../data" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+regex = "1"
+# Optional real global-hotkey backend. Disabled by default so headless CI builds
+# do not need X11 dev libraries; enable with `--features rdev-hotkeys`.
+rdev = { version = "0.5", optional = true }
+
+[features]
+default = []
+rdev-hotkeys = ["dep:rdev"]
+
+[target.'cfg(windows)'.dependencies]
+# Intentionally empty for the headless build. When the Windows memory reader is
+# implemented, add the platform crates here (they are cfg-gated so Linux/macOS
+# builds never resolve them):
+#   windows = { version = "0.58", features = ["Win32_System_Diagnostics_Debug", "Win32_System_Threading", "Win32_Foundation"] }
+#   read-process-memory = "0.1"
+# and wire them into src/reader/memory.rs. See docs/memory.md for the design.

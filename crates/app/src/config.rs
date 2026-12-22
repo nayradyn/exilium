@@ -22,6 +22,11 @@ pub struct AppConfig {
     pub craft_auto_open: bool,
     /// Path to a memory-reader offset table (F2); empty = clipboard fallback.
     pub offset_table: String,
+    /// How many trade listings to fetch per search (cheapest first).
+    pub trade_top_listings: usize,
+    /// Optional chaos-equivalent rates for price conversion (None = unknown).
+    pub chaos_per_exalted: Option<f64>,
+    pub chaos_per_divine: Option<f64>,
 }
 
 impl Default for AppConfig {
@@ -31,6 +36,9 @@ impl Default for AppConfig {
             crafting_enabled: true,
             craft_auto_open: false,
             offset_table: String::new(),
+            trade_top_listings: 20,
+            chaos_per_exalted: None,
+            chaos_per_divine: None,
         }
     }
 }

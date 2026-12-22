@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/data",
+    "crates/craft",
+    "crates/trade",
+    "crates/game",
+    "crates/ui",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# One shared debug profile so `cargo test --workspace` links fast.
+[profile.dev]
+debug = 1
+
+[profile.release]
+lto = "thin"
+strip = true
+opt-level = "z"
+panic = "abort"
+codegen-units = 1

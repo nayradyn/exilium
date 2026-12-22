@@ -259,7 +259,7 @@ pub fn fold_stat_filters(filters: &[StatFilter], rules: &[PseudoRule]) -> Vec<St
     let mut out: Vec<StatFilter> = filters
         .iter()
         .enumerate()
-        .filter(|(idx, _)| !consumed[idx])
+        .filter(|(idx, _)| !consumed[*idx])
         .map(|(_, f)| f.clone())
         .collect();
     out.extend(folded);

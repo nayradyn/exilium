@@ -41,7 +41,7 @@ pub enum SocketColor {
     White,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Socket {
     pub color: SocketColor,
     /// Glyph/soul-core slots in PoE2 weapon sockets, if any.
@@ -69,7 +69,7 @@ pub struct ItemFlags {
 }
 
 /// A rolled modifier on an item: which stat, rolled value, and tier bucket.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ModRoll {
     pub stat: StatId,
     pub value: f64,
@@ -83,7 +83,7 @@ pub struct ModRoll {
     pub crafted: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     pub base: BaseId,
     pub ilvl: u16,

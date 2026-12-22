@@ -1,0 +1,292 @@
+{
+  "result": [
+    {
+      "id": "5b736401746fc49bcdc541587fc282ba346ac9693354d5bbbd63509a7f2e0129",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-12-19T13:51:12Z",
+        "stash": {
+          "name": "~price 1 regal",
+          "x": 2,
+          "y": 2
+        },
+        "price": {
+          "type": "~price",
+          "amount": 1,
+          "currency": "regal"
+        },
+        "account": {
+          "name": "Odalric#2402",
+          "online": {
+            "league": "Conquerors of Wraeclast",
+            "status": "afk"
+          },
+          "lastCharacterName": "UlrichDaggerP",
+          "language": "en_US",
+          "realm": "poe2"
+        },
+        "whisper": "@UlrichDaggerP Hi, I would like to buy your Kraken Veil Hardleather Coat listed for 1 regal in Conquerors of Wraeclast (stash tab \"~price 1 regal\"; position: left 3, top 3)"
+      },
+      "item": {
+        "name": "Kraken Veil",
+        "baseType": "Hardleather Coat",
+        "rarity": "Rare",
+        "ilvl": 65,
+        "identified": true,
+        "frameType": 2,
+        "explicitMods": [
+          {
+            "description": "52% increased [Evasion|Evasion] Rating",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_124859000",
+            "mods": [
+              {
+                "name": "Spectre's",
+                "tier": "P6",
+                "level": 33,
+                "magnitudes": [
+                  {
+                    "min": "43",
+                    "max": "55"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+59 to maximum Life",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3299347043",
+            "mods": [
+              {
+                "name": "Stalwart",
+                "tier": "P10",
+                "level": 24,
+                "magnitudes": [
+                  {
+                    "min": "40",
+                    "max": "59"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+34% to [Resistances|Fire Resistance]",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3372524247",
+            "mods": [
+              {
+                "name": "of the Volcano",
+                "tier": "S3",
+                "level": 60,
+                "magnitudes": [
+                  {
+                    "min": "31",
+                    "max": "35"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "15 to 21 [Physical|Physical] [Thorns|Thorns] damage",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_2881298780",
+            "mods": [
+              {
+                "name": "Barbed",
+                "tier": "P5",
+                "level": 19,
+                "magnitudes": [
+                  {
+                    "min": "11",
+                    "max": "16"
+                  },
+                  {
+                    "min": "17",
+                    "max": "23"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "implicitMods": [
+          {
+            "description": "Gain [Deflect|Deflection Rating] equal to 17% of [Evasion|Evasion Rating]",
+            "domain": "implicit",
+            "hash": "stat.implicit.stat_3033371881",
+            "mods": [
+              {
+                "magnitudes": [
+                  {
+                    "min": "15",
+                    "max": "20"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": [
+          {
+            "name": "Body Armour",
+            "values": [],
+            "displayMode": 0,
+            "type": 109
+          },
+          {
+            "name": "[Evasion|Evasion Rating]",
+            "values": [
+              [
+                "616",
+                1
+              ]
+            ],
+            "displayMode": 0,
+            "type": 17
+          }
+        ],
+        "w": 2,
+        "h": 3
+      }
+    },
+    {
+      "id": "1e650759a359729f2d29628fc75b68e0858d0b5b67a9863072e31b2e6087623b",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-12-20T23:32:53Z",
+        "stash": {
+          "name": "market",
+          "x": 10,
+          "y": 3
+        },
+        "price": {
+          "type": "~price",
+          "amount": 1,
+          "currency": "regal"
+        },
+        "account": {
+          "name": "MoistFart#6894",
+          "online": {
+            "league": "Conquerors of Wraeclast"
+          },
+          "lastCharacterName": "loot_ur_booty",
+          "language": "en_US",
+          "realm": "poe2"
+        },
+        "whisper": "@loot_ur_booty Hi, I would like to buy your Pandemonium Dash Cinched Boots listed for 1 regal in Conquerors of Wraeclast (stash tab \"market\"; position: left 11, top 4)"
+      },
+      "item": {
+        "name": "Pandemonium Dash",
+        "baseType": "Cinched Boots",
+        "rarity": "Rare",
+        "ilvl": 74,
+        "identified": true,
+        "frameType": 2,
+        "explicitMods": [
+          {
+            "description": "+90 to maximum Life",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3299347043",
+            "mods": [
+              {
+                "name": "Robust",
+                "tier": "P4",
+                "level": 38,
+                "magnitudes": [
+                  {
+                    "min": "80",
+                    "max": "99"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+37% to [Resistances|Fire Resistance]",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3372524247",
+            "mods": [
+              {
+                "name": "of Magma",
+                "tier": "S2",
+                "level": 71,
+                "magnitudes": [
+                  {
+                    "min": "36",
+                    "max": "40"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "+35% to [Resistances|Lightning Resistance]",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_1671376347",
+            "mods": [
+              {
+                "name": "of the Maelstrom",
+                "tier": "S3",
+                "level": 60,
+                "magnitudes": [
+                  {
+                    "min": "31",
+                    "max": "35"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Gain [Deflect|Deflection Rating] equal to 21% of [Evasion|Evasion Rating]",
+            "domain": "explicit",
+            "hash": "stat.explicit.stat_3033371881",
+            "mods": [
+              {
+                "name": "of Flexure",
+                "tier": "S1",
+                "level": 66,
+                "magnitudes": [
+                  {
+                    "min": "21",
+                    "max": "23"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": [
+          {
+            "name": "Boots",
+            "values": [],
+            "displayMode": 0,
+            "type": 109
+          },
+          {
+            "name": "[Evasion|Evasion Rating]",
+            "values": [
+              [
+                "222",
+                0
+              ]
+            ],
+            "displayMode": 0,
+            "type": 17
+          }
+        ],
+        "sockets": [
+          {
+            "group": 0,
+            "type": "rune"
+          }
+        ],
+        "w": 2,
+        "h": 2
+      }
+    }
+  ]
+}

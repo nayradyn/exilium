@@ -242,11 +242,14 @@ pub const STAT_TABLE: &[StatMapping] = &[
     },
 ];
 
-/// Normalize a `StatId` for alias matching: lowercase, strip `%`, trim.
+/// Normalize a `StatId` for alias matching: lowercase, strip `%`, convert
+/// spaces/hyphens to underscores (so "Fire Resistance" matches the
+/// `fire_resistance` alias), trim, drop trailing underscores.
 fn normalize(input: &str) -> String {
     input
         .to_lowercase()
         .replace('%', "")
+        .replace(['-', ' '], "_")
         .trim()
         .trim_end_matches('_')
         .to_string()

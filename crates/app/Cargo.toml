@@ -1,0 +1,23 @@
+[package]
+name = "x2"
+version = "0.1.0"
+edition = "2021"
+description = "Exiled Exchange RS — Path of Exile 2 price-check overlay + crafting (binary)"
+
+[[bin]]
+name = "x2"
+path = "src/main.rs"
+
+[dependencies]
+x2-data = { path = "../data" }
+x2-craft = { path = "../craft" }
+x2-game = { path = "../game" }
+x2-ui = { path = "../ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[features]
+default = ["crafting"]
+# Compiles the crafting tab (x2-ui/crafting) and the x2-craft backend into the binary.
+crafting = ["x2-ui/crafting"]

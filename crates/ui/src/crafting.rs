@@ -803,6 +803,7 @@ mod tests {
     use crate::facade::{
         CalcView, CraftBackend, NullCraftBackend, StatReqView, UiError as FacadeError,
     };
+    use crate::settings::SettingsModel;
     use crate::test_support;
     use x2_data::{Item, Rarity};
 

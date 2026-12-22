@@ -116,4 +116,28 @@ hotkey(Ctrl+D) → GameReader::hovered_item() ──fallback──▶ parse_clip
 - All RNG in craft: seeded (`rand::SeedableRng`, PCG32) → reproducible simulations.
 - Tests per crate; craft odds math must have golden-value tests vs hand-computed cases.
 - Config: `%APPDATA%/exiled-exchange-rs/config.json` (serde, defaults baked in).
-```
+
+## 7. Status (as of 2026-12-22)
+
+Cargo workspace at the repo root; `cargo test --workspace` → 218 tests, 0 failures, 0 warnings.
+
+| crate | state |
+|---|---|
+| `x2-data` | done: loader + 82 bases / 70 mods (458 tiers) / 42 currencies / 70 locales, 12 tests |
+| `x2-craft` | done: calculator (exact slam DP), emulator (undo), simulator (seeded), 40+ methods, 30 tests |
+| `x2-trade` | done: live-verified `api/trade2` client, query builder, pseudo-stats, price math, history seam, 44 tests |
+| `x2-game` | done: parsers (Ctrl+C / tooltip / advanced), hotkey registry, reader trait + memory stub, 32 tests |
+| `x2-ui` | done: price check, settings, widgets, crafting tab (feature `crafting`), app state machine, 66 / 83 tests |
+| `x2` app | done: GUI shell + CLI (`inspect`, `stats`, `methods`, `craft`, `search`, `config`), 17 tests |
+
+Verified live: `x2 search` against the official PoE2 trade API returns real listings with
+seller/price/status/whisper; `x2 craft` applies real methods against the seed mod pool.
+
+Known gaps (by design, documented in README): memory-based hover capture is a stub
+behind `GameReader` (clipboard fallback works); price history/watchlist/alerts are seams;
+hideout travel unsupported; trade calls are synchronous on the UI thread; crafting cost
+estimates are 0 where seed data lacks a chaos-equivalent price.
+
+Experimental: `feat/pob-gear-planner` branch (worktree `/root/exiled-exchange-rs-planner`)
+holds `x2-planner` — PoB-lite build model, stat calc, verdict, weighted upgrade search,
+PoB2 import, CLI demo; kept separate on purpose.

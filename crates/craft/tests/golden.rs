@@ -887,7 +887,7 @@ fn emulator_undo_restores_exact_state_and_cost() {
     assert_eq!(o1.method, "transmute");
     assert_eq!(o1.currency, "transmutation");
     assert_close(o1.cost, 0.1);
-    let after_transmute = st.item.clone();
+    let _after_transmute = st.item.clone();
 
     st.apply("augment", &Params::default()).unwrap();
     st.apply("regal", &Params::default()).unwrap();

@@ -23,7 +23,7 @@ use std::path::{Path, PathBuf};
 
 use serde::de::DeserializeOwned;
 
-use crate::{BaseDef, CurrencyDef, GameData, ModDef};
+use crate::GameData;
 
 /// Errors produced while loading or validating the seed data.
 #[derive(Debug, thiserror::Error)]
@@ -248,7 +248,7 @@ impl fmt::Display for GameData {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::prelude::*;
+    use crate::ModDomain;
 
     fn seeds() -> GameData {
         GameData::load_from_dir(Path::new(env!("CARGO_MANIFEST_DIR")))
@@ -258,10 +258,14 @@ mod tests {
     #[test]
     fn loader_parses_shipped_seeds() {
         let data = seeds();
-        assert_eq!(data.bases.len(), 82, "seed base count");
-        assert_eq!(data.mods.len(), 70, "seed mod count");
-        assert_eq!(data.currencies.len(), 42, "seed currency count");
+        // Floors from the P1 acceptance criteria; the shipped set is larger.
+        assert!(data.bases.len() >= 15, "base count {}", data.bases.len());
+        assert!(data.mods.len() >= 25, "mod count {}", data.mods.len());
+        assert!(data.currencies.len() >= 15, "currency count {}", data.currencies.len());
         assert!(!data.locales.is_empty());
+        // Every base has a name/category, every mod at least two tiers.
+        assert!(data.bases.iter().all(|b| !b.name.is_empty() && !b.category.is_empty()));
+        assert!(data.mods.iter().all(|m| m.tiers.len() >= 2));
         data.validate().expect("shipped seeds must validate");
     }
 
@@ -310,9 +314,6 @@ mod tests {
     #[test]
     fn real_poe2_bases_are_present() {
         let data = seeds();
-        for id in ["ornate_belt", "siege_crossbow", "exalted_orb_check_not_a_base"] {
-            let _ = id;
-        }
         for name in ["Ornate Belt", "Siege Crossbow", "Warlord Cuirass", "Sekhema Sandals"] {
             assert!(
                 data.bases.iter().any(|b| b.name == name),

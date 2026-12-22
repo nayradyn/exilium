@@ -25,7 +25,7 @@ use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
-use x2_data::{Item, SellerStatus, TradeQuery};
+use x2_data::{Item, TradeQuery};
 
 use crate::hotkeys::HotkeyAction;
 
@@ -572,7 +572,7 @@ pub trait CraftBackend: Send + Sync {
 
 /// Callback a game backend invokes when a global hotkey fires. The app passes
 /// one that forwards into its channel; callbacks must not block.
-pub type HotkeyCallback = Box<dyn Fn(HotkeyAction) + Send + 'static>;
+pub type HotkeyCallback = Box<dyn Fn(HotkeyAction) + Send + Sync + 'static>;
 
 /// Game facade: global hotkeys and "what is under the cursor".
 /// Integration wraps `x2-game`'s hotkey registry and `GameReader`.
@@ -608,11 +608,21 @@ struct TradeLog {
 }
 
 /// No-op trade backend: returns the listings it was constructed with (none by
-/// default) and records every query for assertions.
+/// default) and records every query for assertions. Cheap to clone (shared
+/// log + listings), so tests can keep a handle after handing it to the app.
 #[derive(Default)]
 pub struct NullTradeBackend {
-    listings: Vec<ListingView>,
-    log: Mutex<TradeLog>,
+    listings: Arc<Vec<ListingView>>,
+    log: Arc<Mutex<TradeLog>>,
+}
+
+impl Clone for NullTradeBackend {
+    fn clone(&self) -> Self {
+        Self {
+            listings: Arc::clone(&self.listings),
+            log: Arc::clone(&self.log),
+        }
+    }
 }
 
 impl NullTradeBackend {
@@ -622,8 +632,8 @@ impl NullTradeBackend {
 
     pub fn with_listings(listings: Vec<ListingView>) -> Self {
         Self {
-            listings,
-            log: Mutex::new(TradeLog::default()),
+            listings: Arc::new(listings),
+            log: Arc::new(Mutex::new(TradeLog::default())),
         }
     }
 
@@ -643,7 +653,7 @@ impl NullTradeBackend {
 impl TradeBackend for NullTradeBackend {
     fn search(&self, query: &TradeQuery) -> BackendResult<Vec<ListingView>> {
         self.log.lock().unwrap().queries.push(query.clone());
-        Ok(self.listings.clone())
+        Ok(self.listings.as_ref().clone())
     }
 
     fn history(&self, query: &TradeQuery, limit: usize) -> BackendResult<Vec<HistoryPoint>> {
@@ -846,7 +856,7 @@ impl CraftBackend for NullCraftBackend {
 
 #[derive(Default)]
 struct GameStub {
-    callbacks: Vec<Arc<dyn Fn(HotkeyAction) + Send>>,
+    callbacks: Vec<Arc<dyn Fn(HotkeyAction) + Send + Sync>>,
     hovered: Option<Item>,
     clipboard: Option<Item>,
     on_hotkey_calls: usize,
@@ -875,7 +885,7 @@ impl NullGameBackend {
 
     /// Simulate a global hotkey press (invokes every registered callback).
     pub fn trigger_hotkey(&self, action: HotkeyAction) {
-        let callbacks: Vec<Arc<dyn Fn(HotkeyAction) + Send>> = {
+        let callbacks: Vec<Arc<dyn Fn(HotkeyAction) + Send + Sync>> = {
             let stub = self.inner.lock().unwrap();
             stub.callbacks.clone()
         };

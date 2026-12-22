@@ -11,8 +11,8 @@ use serde::{Deserialize, Serialize};
 use x2_data::{GameData, Item, ItemFlags, ModRoll, Rarity, SocketGroup};
 
 use crate::pool::FossilRule;
+pub use crate::CraftError;
 use crate::rng::mix_seed;
-use crate::CraftError;
 
 /// Signature of a method handler. Params carry the seed so the outcome is
 /// fully deterministic.
@@ -245,6 +245,7 @@ pub struct Snapshot {
 }
 
 /// Interactive emulator state: wraps an [`Item`] and an undo history stack.
+#[derive(Clone)]
 pub struct EmulatorState<'a> {
     pub item: Item,
     pub registry: &'a MethodRegistry,

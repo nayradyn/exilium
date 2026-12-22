@@ -39,6 +39,8 @@ pub mod sockets;
 #[cfg(test)]
 mod tests;
 
+pub use links::{find_trade_link, parse_clipboard, parse_item_link, ClipboardContent, TradeLink};
+
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -101,9 +103,8 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
     let mut rarity: Option<Rarity> = None;
     let mut rarity_line_seen = false;
     let mut rarity_header_seen = false;
-    let mut name: Option<String> = None;
     let mut base: Option<String> = None;
-    let mut consumed_upto = 0usize;
+    let consumed_upto: usize;
 
     if structured {
         item_class = Some(
@@ -158,18 +159,13 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
                 base = header_text.first().map(|s| s.to_string());
             }
             Rarity::Currency | Rarity::Gem => {
-                name = header_text.first().map(|s| s.to_string());
-                base = name.clone();
+                base = header_text.first().map(|s| s.to_string());
             }
             Rarity::Magic | Rarity::Rare | Rarity::Unique => {
-                if let Some(n) = header_text.first() {
-                    name = Some(n.to_string());
-                }
-                if let Some(b) = header_text.get(1) {
-                    base = Some(b.to_string());
-                } else {
-                    base = name.clone();
-                }
+                base = header_text
+                    .get(1)
+                    .or_else(|| header_text.first())
+                    .map(|s| s.to_string());
             }
         }
         rarity = Some(eff);
@@ -188,8 +184,6 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
             Some(ri) => {
                 if ri == 0 {
                     base = lines.first().map(|s| s.to_string());
-                } else {
-                    name = lines.first().map(|s| s.to_string());
                 }
                 // Base type is the next non-empty, non-metadata line after the
                 // rarity line (e.g. `Rare Belt` → `Ornate Belt`).
@@ -212,8 +206,7 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
                 consumed_upto = j;
             }
             None => {
-                name = lines[0].to_string();
-                base = name.clone();
+                base = lines.first().map(|s| s.to_string());
                 consumed_upto = 1;
             }
         }
@@ -239,11 +232,8 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
             Rarity::Normal
         };
         rarity = Some(inferred);
-        if matches!(inferred, Rarity::Currency | Rarity::Gem) {
-            if name.is_none() {
-                name = lines.first().map(|s| s.to_string());
-            }
-            base = name.clone();
+        if !structured && matches!(inferred, Rarity::Currency | Rarity::Gem) {
+            base = lines.first().map(|s| s.to_string());
         }
     }
 
@@ -303,7 +293,9 @@ pub fn parse_tooltip_with_locale(text: &str, locale: &LocaleMap) -> Result<Item>
             continue;
         }
         if let Some(r) = parse_rarity_header(line) {
-            rarity = Some(r);
+            if rarity.is_none() {
+                rarity = Some(r);
+            }
             anchor = true;
             continue;
         }

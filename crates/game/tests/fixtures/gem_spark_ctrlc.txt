@@ -6,5 +6,5 @@ Level: 14
 Mana Cost: 45
 Cast Time: 0.80 sec
 --------
-Releases电弧 that chains between enemies
+Releases lightning arcs that chain between enemies
 --------

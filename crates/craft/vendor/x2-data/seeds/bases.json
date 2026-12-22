@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "rawhide_belt",
+    "name": "Rawhide Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "BeltImplicitFlaskLifeRecovery1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt1"
+  },
+  {
+    "id": "linen_belt",
+    "name": "Linen Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "BeltImplicitFlaskManaRecovery1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt2"
+  },
+  {
+    "id": "wide_belt",
+    "name": "Wide Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 14,
+    "_implicits": [
+      "BeltImplicitIncreasedFlaskChargesGained1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt3"
+  },
+  {
+    "id": "long_belt",
+    "name": "Long Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 20,
+    "_implicits": [
+      "BeltImplicitIncreasedCharmDuration1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt4"
+  },
+  {
+    "id": "plate_belt",
+    "name": "Plate Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 25,
+    "_implicits": [
+      "BeltImplicitPhysicalDamageReductionRating1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt5"
+  },
+  {
+    "id": "ornate_belt",
+    "name": "Ornate Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 31,
+    "_implicits": [
+      "BeltImplicitReducedCharmChargesUsed1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt6"
+  },
+  {
+    "id": "forking_belt",
+    "name": "Forking Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 32,
+    "_implicits": [
+      "BeltImplicitCharmSlots1",
+      "BeltImplicitLightningDamage1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBeltB4"
+  },
+  {
+    "id": "invoking_belt",
+    "name": "Invoking Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 32,
+    "_implicits": [
+      "BeltImplicitCharmSlots1",
+      "BeltImplicitCastSpeed1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBeltB2"
+  },
+  {
+    "id": "sinew_belt",
+    "name": "Sinew Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 32,
+    "_implicits": [
+      "BeltImplicitCharmSlots1",
+      "BeltImplicitStrength1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBeltB3"
+  },
+  {
+    "id": "mail_belt",
+    "name": "Mail Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 40,
+    "_implicits": [
+      "BeltImplicitReducedFlaskChargesUsed1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt7"
+  },
+  {
+    "id": "double_belt",
+    "name": "Double Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 44,
+    "_implicits": [
+      "BeltImplicitIncreasedCharmChargesGained1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt8"
+  },
+  {
+    "id": "heavy_belt",
+    "name": "Heavy Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 50,
+    "_implicits": [
+      "BeltImplicitIncreasedStunThreshold1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt9"
+  },
+  {
+    "id": "stalking_belt",
+    "name": "Stalking Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 50,
+    "_implicits": [
+      "BeltImplicitCharmSlots1",
+      "BeltImplicitBootsSocket1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBeltB1"
+  },
+  {
+    "id": "utility_belt",
+    "name": "Utility Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 54,
+    "_implicits": [
+      "BeltImplicitInstantFlaskRecoveryPercent1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt10"
+  },
+  {
+    "id": "fine_belt",
+    "name": "Fine Belt",
+    "category": "Belt",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 61,
+    "_implicits": [
+      "BeltImplicitFlaskPassiveChargeGain1"
+    ],
+    "_meta_id": "Metadata/Items/Belts/FourBelt11"
+  },
+  {
+    "id": "cannonade_crossbow",
+    "name": "Cannonade Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        58
+      ],
+      [
+        "dexterity",
+        58
+      ]
+    ],
+    "special": [],
+    "_drop_level": 59,
+    "_implicits": [
+      "CrossbowImplicitGrenadeProjectiles1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow7Cruel"
+  },
+  {
+    "id": "trarthan_cannon",
+    "name": "Trarthan Cannon",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        104
+      ],
+      [
+        "dexterity",
+        52
+      ]
+    ],
+    "special": [],
+    "_drop_level": 65,
+    "_implicits": [
+      "CannonBowImplicitCannotUseAmmoSkills1",
+      "CannonBowImplicitGrenadeCooldownRecovery1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow14Endgame"
+  },
+  {
+    "id": "flexed_crossbow",
+    "name": "Flexed Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        74
+      ],
+      [
+        "dexterity",
+        74
+      ]
+    ],
+    "special": [],
+    "_drop_level": 67,
+    "_implicits": [
+      "CrossbowImplicitBoltSpeed1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2Endgame"
+  },
+  {
+    "id": "engraved_crossbow",
+    "name": "Engraved Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        79
+      ],
+      [
+        "dexterity",
+        79
+      ]
+    ],
+    "special": [],
+    "_drop_level": 70,
+    "_implicits": [
+      "CrossbowImplicitAdditionalAmmo1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4Endgame"
+  },
+  {
+    "id": "intricate_crossbow",
+    "name": "Intricate Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        84
+      ],
+      [
+        "dexterity",
+        84
+      ]
+    ],
+    "special": [],
+    "_drop_level": 73,
+    "_implicits": [
+      "CrossbowImplicitMovementSpeedPenalty1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow6Endgame"
+  },
+  {
+    "id": "desolate_crossbow",
+    "name": "Desolate Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        89
+      ],
+      [
+        "dexterity",
+        89
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [
+      "CrossbowImplicitCooldownRecovery1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8Endgame"
+  },
+  {
+    "id": "infernal_crossbow",
+    "name": "Infernal Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        89
+      ],
+      [
+        "dexterity",
+        89
+      ]
+    ],
+    "special": [],
+    "_drop_level": 77,
+    "_implicits": [
+      "CrossbowImplicitFireDamageAndIgniteDuration1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow9Endgame"
+  },
+  {
+    "id": "elegant_crossbow",
+    "name": "Elegant Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        89
+      ],
+      [
+        "dexterity",
+        89
+      ]
+    ],
+    "special": [],
+    "_drop_level": 78,
+    "_implicits": [
+      "CrossbowImplicitAdditionalPierce1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow10Endgame"
+  },
+  {
+    "id": "gemini_crossbow",
+    "name": "Gemini Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        89
+      ],
+      [
+        "dexterity",
+        89
+      ]
+    ],
+    "special": [],
+    "_drop_level": 78,
+    "_implicits": [
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow5Endgame"
+  },
+  {
+    "id": "siege_crossbow",
+    "name": "Siege Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        89
+      ],
+      [
+        "dexterity",
+        89
+      ]
+    ],
+    "special": [],
+    "_drop_level": 79,
+    "_implicits": [
+      "CrossbowImplicitGrenadeProjectiles1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow7Endgame"
+  },
+  {
+    "id": "extravagant_crossbow",
+    "name": "Extravagant Crossbow",
+    "category": "Crossbow",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        79
+      ],
+      [
+        "dexterity",
+        89
+      ],
+      [
+        "intelligence",
+        41
+      ]
+    ],
+    "special": [],
+    "_drop_level": 79,
+    "_implicits": [
+      "CrossbowImplicitMergingDoubleProjectiles1"
+    ],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow13Endgame"
+  },
+  {
+    "id": "warlord_cuirass",
+    "name": "Warlord Cuirass",
+    "category": "Body Armour",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        121
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [
+      "BodyArmourImplicitArmourAppliesToElementalDamage1"
+    ],
+    "_meta_id": "Metadata/Items/Armours/BodyArmours/FourBodyStr10Endgame"
+  },
+  {
+    "id": "thane_mail",
+    "name": "Thane Mail",
+    "category": "Body Armour",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        67
+      ],
+      [
+        "dexterity",
+        67
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [
+      "BodyArmourImplicitReducedCriticalStrikeDamageTaken1"
+    ],
+    "_meta_id": "Metadata/Items/Armours/BodyArmours/FourBodyStrDex8Endgame"
+  },
+  {
+    "id": "seastorm_mantle",
+    "name": "Seastorm Mantle",
+    "category": "Body Armour",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        67
+      ],
+      [
+        "intelligence",
+        67
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [
+      "BodyArmourImplicitLifeRecoupForJewel1"
+    ],
+    "_meta_id": "Metadata/Items/Armours/BodyArmours/FourBodyStrInt8Endgame"
+  },
+  {
+    "id": "corsair_coat",
+    "name": "Corsair Coat",
+    "category": "Body Armour",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "dexterity",
+        121
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [
+      "BodyArmourImplicitMovementVelocity1"
+    ],
+    "_meta_id": "Metadata/Items/Armours/BodyArmours/FourBodyDex10Endgame"
+  },
+  {
+    "id": "feathered_raiment",
+    "name": "Feathered Raiment",
+    "category": "Body Armour",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        121
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [
+      "BodyArmourImplicitDamageRemovedFromManaBeforeLife1"
+    ],
+    "_meta_id": "Metadata/Items/Armours/BodyArmours/FourBodyInt10Endgame"
+  },
+  {
+    "id": "blacksteel_sabatons",
+    "name": "Blacksteel Sabatons",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        59
+      ],
+      [
+        "dexterity",
+        59
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsStrDex4Endgame"
+  },
+  {
+    "id": "cryptic_leggings",
+    "name": "Cryptic Leggings",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        59
+      ],
+      [
+        "intelligence",
+        59
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsStrInt4Endgame"
+  },
+  {
+    "id": "daggerfoot_shoes",
+    "name": "Daggerfoot Shoes",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "dexterity",
+        59
+      ],
+      [
+        "intelligence",
+        59
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsDexInt4Endgame"
+  },
+  {
+    "id": "drakeskin_boots",
+    "name": "Drakeskin Boots",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "dexterity",
+        108
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsDex6Endgame"
+  },
+  {
+    "id": "sekhema_sandals",
+    "name": "Sekhema Sandals",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        108
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsInt6Endgame"
+  },
+  {
+    "id": "tasalian_greaves",
+    "name": "Tasalian Greaves",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        108
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsStr6Endgame"
+  },
+  {
+    "id": "vaal_greaves",
+    "name": "Vaal Greaves",
+    "category": "Boots",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        101
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Boots/FourBootsStr5Endgame"
+  },
+  {
+    "id": "champion_helm",
+    "name": "Champion Helm",
+    "category": "Helmet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        59
+      ],
+      [
+        "dexterity",
+        59
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Helmets/FourHelmetStrDex5Endgame"
+  },
+  {
+    "id": "divine_crown",
+    "name": "Divine Crown",
+    "category": "Helmet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        59
+      ],
+      [
+        "intelligence",
+        59
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Helmets/FourHelmetStrInt5Endgame"
+  },
+  {
+    "id": "kamasan_tiara",
+    "name": "Kamasan Tiara",
+    "category": "Helmet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        107
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Helmets/FourHelmetInt5Endgame"
+  },
+  {
+    "id": "saintly_crown",
+    "name": "Saintly Crown",
+    "category": "Helmet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        54
+      ],
+      [
+        "intelligence",
+        54
+      ]
+    ],
+    "special": [],
+    "_drop_level": 70,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Helmets/FourHelmetStrInt4Endgame"
+  },
+  {
+    "id": "iron_ring",
+    "name": "Iron Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "RingImplicitPhysicalDamage1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing1"
+  },
+  {
+    "id": "ruby_ring",
+    "name": "Ruby Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 8,
+    "_implicits": [
+      "RingImplicitFireResistance1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing3"
+  },
+  {
+    "id": "sapphire_ring",
+    "name": "Sapphire Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 12,
+    "_implicits": [
+      "RingImplicitColdResistance1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing4"
+  },
+  {
+    "id": "topaz_ring",
+    "name": "Topaz Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 16,
+    "_implicits": [
+      "RingImplicitLightningResistance1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing5"
+  },
+  {
+    "id": "amethyst_ring",
+    "name": "Amethyst Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 20,
+    "_implicits": [
+      "RingImplicitChaosResistance1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing6"
+  },
+  {
+    "id": "emerald_ring",
+    "name": "Emerald Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 26,
+    "_implicits": [
+      "RingImplicitIncreasedAccuracy1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing7"
+  },
+  {
+    "id": "pearl_ring",
+    "name": "Pearl Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 32,
+    "_implicits": [
+      "RingImplicitIncreasedCastSpeed1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing8"
+  },
+  {
+    "id": "prismatic_ring",
+    "name": "Prismatic Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 35,
+    "_implicits": [
+      "RingImplicitAllResistances1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing9"
+  },
+  {
+    "id": "gold_ring",
+    "name": "Gold Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 40,
+    "_implicits": [
+      "RingImplicitItemFoundRarityIncrease1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing10"
+  },
+  {
+    "id": "unset_ring",
+    "name": "Unset Ring",
+    "category": "Ring",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 44,
+    "_implicits": [
+      "RingImplicitAdditionalSkillSlots1"
+    ],
+    "_meta_id": "Metadata/Items/Rings/FourRing11"
+  },
+  {
+    "id": "crimson_amulet",
+    "name": "Crimson Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitLifeRegeneration1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet1"
+  },
+  {
+    "id": "azure_amulet",
+    "name": "Azure Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitManaRegeneration1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet2"
+  },
+  {
+    "id": "amber_amulet",
+    "name": "Amber Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 8,
+    "_implicits": [
+      "AmuletImplicitStrength1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet3"
+  },
+  {
+    "id": "jade_amulet",
+    "name": "Jade Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 8,
+    "_implicits": [
+      "AmuletImplicitDexterity1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet4"
+  },
+  {
+    "id": "lapis_amulet",
+    "name": "Lapis Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 8,
+    "_implicits": [
+      "AmuletImplicitIntelligence1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet5"
+  },
+  {
+    "id": "stellar_amulet",
+    "name": "Stellar Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 25,
+    "_implicits": [
+      "AmuletImplicitAllAttributes1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet8"
+  },
+  {
+    "id": "solar_amulet",
+    "name": "Solar Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 30,
+    "_implicits": [
+      "AmuletImplicitBaseSpirit1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet9"
+  },
+  {
+    "id": "gold_amulet",
+    "name": "Gold Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 35,
+    "_implicits": [
+      "AmuletImplicitItemFoundRarityIncrease1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmulet10"
+  },
+  {
+    "id": "gloam_amulet",
+    "name": "Gloam Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [
+      "gloam",
+      "fewer_modifiers"
+    ],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitPrefixSuffixAllowed2"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmuletLake2"
+  },
+  {
+    "id": "tenebrous_amulet",
+    "name": "Tenebrous Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [
+      "tenebrous",
+      "fewer_modifiers"
+    ],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitPrefixSuffixAllowed4"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmuletLake4"
+  },
+  {
+    "id": "dusk_amulet",
+    "name": "Dusk Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [
+      "dusk",
+      "fewer_modifiers"
+    ],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitPrefixSuffixAllowed1"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmuletLake1"
+  },
+  {
+    "id": "penumbra_amulet",
+    "name": "Penumbra Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [
+      "penumbra",
+      "fewer_modifiers"
+    ],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitPrefixSuffixAllowed3"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmuletLake3"
+  },
+  {
+    "id": "distorted_amulet",
+    "name": "Distorted Amulet",
+    "category": "Amulet",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [
+      "distorted",
+      "fewer_modifiers"
+    ],
+    "_drop_level": 1,
+    "_implicits": [
+      "AmuletImplicitPrefixSuffixAllowed6"
+    ],
+    "_meta_id": "Metadata/Items/Amulets/FourAmuletDelirium2"
+  },
+  {
+    "id": "druidic_focus",
+    "name": "Druidic Focus",
+    "category": "Focus",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        91
+      ]
+    ],
+    "special": [],
+    "_drop_level": 65,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Focii/FourFocus3Endgame"
+  },
+  {
+    "id": "leyline_focus",
+    "name": "Leyline Focus",
+    "category": "Focus",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        99
+      ]
+    ],
+    "special": [],
+    "_drop_level": 70,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Focii/FourFocus6Endgame"
+  },
+  {
+    "id": "sacred_focus",
+    "name": "Sacred Focus",
+    "category": "Focus",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        107
+      ]
+    ],
+    "special": [],
+    "_drop_level": 75,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Focii/FourFocus8Endgame"
+  },
+  {
+    "id": "tasalian_focus",
+    "name": "Tasalian Focus",
+    "category": "Focus",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        115
+      ]
+    ],
+    "special": [],
+    "_drop_level": 80,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Armours/Focii/FourFocus10Endgame"
+  },
+  {
+    "id": "rattling_sceptre",
+    "name": "Rattling Sceptre",
+    "category": "Sceptre",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1"
+  },
+  {
+    "id": "omen_sceptre",
+    "name": "Omen Sceptre",
+    "category": "Sceptre",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "strength",
+        12
+      ],
+      [
+        "intelligence",
+        25
+      ]
+    ],
+    "special": [],
+    "_drop_level": 16,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre4"
+  },
+  {
+    "id": "hallowed_sceptre",
+    "name": "Hallowed Sceptre",
+    "category": "Sceptre",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        108
+      ]
+    ],
+    "special": [],
+    "_drop_level": 61,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre13"
+  },
+  {
+    "id": "withered_wand",
+    "name": "Withered Wand",
+    "category": "Wand",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand1"
+  },
+  {
+    "id": "attuned_wand",
+    "name": "Attuned Wand",
+    "category": "Wand",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 2,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand3"
+  },
+  {
+    "id": "siphoning_wand",
+    "name": "Siphoning Wand",
+    "category": "Wand",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        23
+      ]
+    ],
+    "special": [],
+    "_drop_level": 11,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand4"
+  },
+  {
+    "id": "galvanic_wand",
+    "name": "Galvanic Wand",
+    "category": "Wand",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        46
+      ]
+    ],
+    "special": [],
+    "_drop_level": 25,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand6"
+  },
+  {
+    "id": "acrid_wand",
+    "name": "Acrid Wand",
+    "category": "Wand",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        60
+      ]
+    ],
+    "special": [],
+    "_drop_level": 33,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand7"
+  },
+  {
+    "id": "ashen_staff",
+    "name": "Ashen Staff",
+    "category": "Staff",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff1"
+  },
+  {
+    "id": "voltaic_staff",
+    "name": "Voltaic Staff",
+    "category": "Staff",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 2,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff3"
+  },
+  {
+    "id": "chiming_staff",
+    "name": "Chiming Staff",
+    "category": "Staff",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [
+      [
+        "intelligence",
+        46
+      ]
+    ],
+    "special": [],
+    "_drop_level": 25,
+    "_implicits": [],
+    "_meta_id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaff6"
+  },
+  {
+    "id": "broadhead_quiver",
+    "name": "Broadhead Quiver",
+    "category": "Quiver",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 1,
+    "_implicits": [
+      "QuiverImplicitPhysicalDamage1"
+    ],
+    "_meta_id": "Metadata/Items/Quivers/FourQuiver1"
+  },
+  {
+    "id": "primed_quiver",
+    "name": "Primed Quiver",
+    "category": "Quiver",
+    "ilvl_range": null,
+    "sockets": [],
+    "attributes": [],
+    "special": [],
+    "_drop_level": 51,
+    "_implicits": [
+      "QuiverImplicitIncreasedAttackSpeed1"
+    ],
+    "_meta_id": "Metadata/Items/Quivers/FourQuiver8"
+  }
+]

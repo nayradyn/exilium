@@ -133,7 +133,7 @@ fn add_one_mod(
         crafted: false,
     };
     item.mods.push(roll.clone());
-    changes.push(ItemChange::ModAdded { roll });
+    changes.push(ItemChange::ModAdded { roll: roll.clone() });
     Ok(roll)
 }
 
@@ -292,7 +292,7 @@ pub fn chaos_reroll(item: &Item, params: &Params, data: &GameData) -> Result<Cra
 }
 
 /// Orb of Annulment (exists in PoE2): removes one random modifier.
-pub fn annul(item: &Item, params: &Params, data: &GameData) -> Result<CraftOutcome, CraftError> {
+pub fn annul(item: &Item, params: &Params, _data: &GameData) -> Result<CraftOutcome, CraftError> {
     const M: &str = "annul";
     ensure_not_corrupted(item, M)?;
     require_rarity(item, M, &[Rarity::Magic, Rarity::Rare])?;
@@ -445,11 +445,11 @@ pub fn vaal(item: &Item, params: &Params, _data: &GameData) -> Result<CraftOutco
     }
     let mut next = item.clone();
     let mut changes = Vec::new();
-    let from = item.flags;
+    let from = item.flags.clone();
     next.flags.corrupted = true;
     changes.push(ItemChange::Flags {
         from,
-        to: next.flags,
+        to: next.flags.clone(),
     });
     Ok(outcome(params, changes, next))
 }
@@ -475,11 +475,11 @@ pub fn fracture(item: &Item, params: &Params, data: &GameData) -> Result<CraftOu
     let _ = data;
     let mut next = item.clone();
     let mut changes = Vec::new();
-    let from: ItemFlags = item.flags;
+    let from: ItemFlags = item.flags.clone();
     next.flags.fractured = true;
     changes.push(ItemChange::Flags {
         from,
-        to: next.flags,
+        to: next.flags.clone(),
     });
     Ok(outcome(params, changes, next))
 }

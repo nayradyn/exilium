@@ -11,7 +11,10 @@ pub mod prelude {
         BaseDef, BaseId, CurrencyDef, CurrencyId, GameData, Item, ItemFlags, ModRoll, ModDef,
         Rarity, Socket, SocketGroup, StatId, TradeQuery,
     };
+    pub use super::loader::{LoadError, SEEDS_SUBDIR};
 }
+
+pub mod loader;
 
 /// Stable string id used across crates (e.g. "life", "fire_resonance_%").
 pub type StatId = String;
@@ -48,7 +51,10 @@ pub struct Socket {
 /// PoE2 groups sockets; keep ordering significant.
 pub type SocketGroup = Vec<Vec<Socket>>;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+// NOTE: `Copy` is intentionally not derived here — `influenced` holds an owned
+// String. (This derive was a pre-existing compile error in the seed of the
+// crate; removing Copy keeps the type usable with Clone + Default.)
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ItemFlags {
     #[serde(default)]
     pub corrupted: bool,

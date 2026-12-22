@@ -1,0 +1,632 @@
+[
+  [
+    "base_maximum_life",
+    [
+      [
+        "en",
+        "+# to maximum Life"
+      ]
+    ]
+  ],
+  [
+    "base_maximum_mana",
+    [
+      [
+        "en",
+        "+# to maximum Mana"
+      ]
+    ]
+  ],
+  [
+    "base_physical_damage_reduction_rating",
+    [
+      [
+        "en",
+        "+# to Armour"
+      ]
+    ]
+  ],
+  [
+    "flask_life_recovery_rate_+%",
+    [
+      [
+        "en",
+        "#% increased Flask Life Recovery rate"
+      ]
+    ]
+  ],
+  [
+    "flask_mana_recovery_rate_+%",
+    [
+      [
+        "en",
+        "#% increased Flask Mana Recovery rate"
+      ]
+    ]
+  ],
+  [
+    "charm_duration_+%",
+    [
+      [
+        "en",
+        "#% increased Charm Effect Duration"
+      ]
+    ]
+  ],
+  [
+    "charm_charges_gained_+%",
+    [
+      [
+        "en",
+        "#% increased Charm Charges gained"
+      ]
+    ]
+  ],
+  [
+    "flask_charges_gained_+%",
+    [
+      [
+        "en",
+        "#% increased Flask Charges gained"
+      ]
+    ]
+  ],
+  [
+    "charm_charges_used_+%",
+    [
+      [
+        "en",
+        "#% reduced Charm Charges used"
+      ]
+    ]
+  ],
+  [
+    "flask_charges_used_+%",
+    [
+      [
+        "en",
+        "#% reduced Flask Charges used"
+      ]
+    ]
+  ],
+  [
+    "stun_threshold_+",
+    [
+      [
+        "en",
+        "+# to Stun Threshold"
+      ]
+    ]
+  ],
+  [
+    "additional_strength",
+    [
+      [
+        "en",
+        "+# to Strength"
+      ]
+    ]
+  ],
+  [
+    "base_fire_damage_resistance_%",
+    [
+      [
+        "en",
+        "+#% to Fire Resistance"
+      ]
+    ]
+  ],
+  [
+    "base_cold_damage_resistance_%",
+    [
+      [
+        "en",
+        "+#% to Cold Resistance"
+      ]
+    ]
+  ],
+  [
+    "base_lightning_damage_resistance_%",
+    [
+      [
+        "en",
+        "+#% to Lightning Resistance"
+      ]
+    ]
+  ],
+  [
+    "base_chaos_damage_resistance_%",
+    [
+      [
+        "en",
+        "+#% to Chaos Resistance"
+      ]
+    ]
+  ],
+  [
+    "generate_x_charges_for_any_flask_per_minute",
+    [
+      [
+        "en",
+        "Flasks gain # charges per Second"
+      ]
+    ]
+  ],
+  [
+    "additional_all_attributes",
+    [
+      [
+        "en",
+        "+# to all Attributes"
+      ]
+    ]
+  ],
+  [
+    "base_resist_all_elements_%",
+    [
+      [
+        "en",
+        "+#% to all Elemental Resistances"
+      ]
+    ]
+  ],
+  [
+    "base_spirit_from_equipment",
+    [
+      [
+        "en",
+        "+# to Spirit"
+      ]
+    ]
+  ],
+  [
+    "critical_strike_chance_+%",
+    [
+      [
+        "en",
+        "#% increased Critical Hit Chance"
+      ]
+    ]
+  ],
+  [
+    "base_critical_strike_multiplier_+",
+    [
+      [
+        "en",
+        "#% increased Critical Damage Bonus"
+      ]
+    ]
+  ],
+  [
+    "base_cast_speed_+%",
+    [
+      [
+        "en",
+        "#% increased Cast Speed"
+      ]
+    ]
+  ],
+  [
+    "base_maximum_energy_shield",
+    [
+      [
+        "en",
+        "+# to maximum Energy Shield"
+      ]
+    ]
+  ],
+  [
+    "spell_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Spell Damage"
+      ]
+    ]
+  ],
+  [
+    "base_item_found_rarity_+%",
+    [
+      [
+        "en",
+        "#% increased Rarity of Items found"
+      ]
+    ]
+  ],
+  [
+    "base_life_regeneration_rate_per_minute",
+    [
+      [
+        "en",
+        "# Life Regeneration per second"
+      ]
+    ]
+  ],
+  [
+    "maximum_life_+%",
+    [
+      [
+        "en",
+        "#% increased maximum Life"
+      ]
+    ]
+  ],
+  [
+    "spell_skill_gem_level_+",
+    [
+      [
+        "en",
+        "+# to Level of all Spell Skills"
+      ]
+    ]
+  ],
+  [
+    "base_evasion_rating",
+    [
+      [
+        "en",
+        "+# to Evasion Rating"
+      ]
+    ]
+  ],
+  [
+    "fire_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Fire Damage"
+      ]
+    ]
+  ],
+  [
+    "cold_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Cold Damage"
+      ]
+    ]
+  ],
+  [
+    "lightning_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Lightning Damage"
+      ]
+    ]
+  ],
+  [
+    "chaos_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Chaos Damage"
+      ]
+    ]
+  ],
+  [
+    "accuracy_rating",
+    [
+      [
+        "en",
+        "+# to Accuracy Rating"
+      ]
+    ]
+  ],
+  [
+    "mana_regeneration_rate_+%",
+    [
+      [
+        "en",
+        "#% increased Mana Regeneration Rate"
+      ]
+    ]
+  ],
+  [
+    "base_life_gained_on_enemy_death",
+    [
+      [
+        "en",
+        "Gain # Life per enemy killed"
+      ]
+    ]
+  ],
+  [
+    "base_mana_gained_on_enemy_death",
+    [
+      [
+        "en",
+        "Gain # Mana per enemy killed"
+      ]
+    ]
+  ],
+  [
+    "base_movement_velocity_+%",
+    [
+      [
+        "en",
+        "#% increased Movement Speed"
+      ]
+    ]
+  ],
+  [
+    "local_base_evasion_rating",
+    [
+      [
+        "en",
+        "+# to Evasion Rating"
+      ]
+    ]
+  ],
+  [
+    "local_evasion_rating_+%",
+    [
+      [
+        "en",
+        "#% increased Evasion Rating"
+      ]
+    ]
+  ],
+  [
+    "armour_%_applies_to_fire_cold_lightning_damage",
+    [
+      [
+        "en",
+        "+#% of Armour also applies to Elemental Damage"
+      ]
+    ]
+  ],
+  [
+    "base_self_chill_duration_-%",
+    [
+      [
+        "en",
+        "#% reduced Chill Duration on you"
+      ]
+    ]
+  ],
+  [
+    "local_base_physical_damage_reduction_rating",
+    [
+      [
+        "en",
+        "+# to Armour"
+      ]
+    ]
+  ],
+  [
+    "local_physical_damage_reduction_rating_+%",
+    [
+      [
+        "en",
+        "#% increased Armour"
+      ]
+    ]
+  ],
+  [
+    "local_physical_damage_+%",
+    [
+      [
+        "en",
+        "#% increased Physical Damage"
+      ]
+    ]
+  ],
+  [
+    "elemental_damage_with_attack_skills_+%",
+    [
+      [
+        "en",
+        "#% increased Elemental Damage with Attacks"
+      ]
+    ]
+  ],
+  [
+    "local_critical_strike_chance_+%",
+    [
+      [
+        "en",
+        "#% increased Critical Hit Chance"
+      ]
+    ]
+  ],
+  [
+    "local_critical_strike_multiplier_+",
+    [
+      [
+        "en",
+        "+#% to Critical Damage Bonus"
+      ]
+    ]
+  ],
+  [
+    "local_attack_speed_+%",
+    [
+      [
+        "en",
+        "#% increased Attack Speed"
+      ]
+    ]
+  ],
+  [
+    "projectile_skill_gem_level_+",
+    [
+      [
+        "en",
+        "+# to Level of all Projectile Skills"
+      ]
+    ]
+  ],
+  [
+    "base_number_of_crossbow_bolts",
+    [
+      [
+        "en",
+        "Loads an additional bolt"
+      ]
+    ]
+  ],
+  [
+    "local_accuracy_rating",
+    [
+      [
+        "en",
+        "+# to Accuracy Rating"
+      ]
+    ]
+  ],
+  [
+    "damage_+%_with_bow_skills",
+    [
+      [
+        "en",
+        "#% increased Damage with Bow Skills"
+      ]
+    ]
+  ],
+  [
+    "base_chance_to_pierce_%",
+    [
+      [
+        "en",
+        "+#% Surpassing chance to Pierce a target"
+      ]
+    ]
+  ],
+  [
+    "attack_critical_strike_chance_+%",
+    [
+      [
+        "en",
+        "#% increased Critical Hit Chance for Attacks"
+      ]
+    ]
+  ],
+  [
+    "attack_critical_strike_multiplier_+",
+    [
+      [
+        "en",
+        "#% increased Critical Damage Bonus for Attack Damage"
+      ]
+    ]
+  ],
+  [
+    "wand_mod_all_spell_damage_+%_final",
+    [
+      [
+        "en",
+        "#% more Spell Damage"
+      ]
+    ]
+  ],
+  [
+    "non_skill_base_all_damage_%_to_gain_as_cold",
+    [
+      [
+        "en",
+        "Gain #% of Damage as Extra Cold Damage"
+      ]
+    ]
+  ],
+  [
+    "spell_critical_strike_chance_+%",
+    [
+      [
+        "en",
+        "#% increased Critical Hit Chance for Spells"
+      ]
+    ]
+  ],
+  [
+    "base_spell_critical_strike_multiplier_+",
+    [
+      [
+        "en",
+        "#% increased Critical Spell Damage Bonus"
+      ]
+    ]
+  ],
+  [
+    "local_energy_shield",
+    [
+      [
+        "en",
+        "+# to maximum Energy Shield"
+      ]
+    ]
+  ],
+  [
+    "local_energy_shield_+%",
+    [
+      [
+        "en",
+        "#% increased Energy Shield"
+      ]
+    ]
+  ],
+  [
+    "foci_mod_all_spell_damage_+%_final",
+    [
+      [
+        "en",
+        "#% more Spell Damage"
+      ]
+    ]
+  ],
+  [
+    "energy_shield_recharge_rate_+%",
+    [
+      [
+        "en",
+        "#% increased Energy Shield Recharge Rate"
+      ]
+    ]
+  ],
+  [
+    "minion_maximum_life_+%",
+    [
+      [
+        "en",
+        "Minions have #% increased maximum Life"
+      ]
+    ]
+  ],
+  [
+    "allies_in_presence_damage_+%",
+    [
+      [
+        "en",
+        "Allies in your Presence deal #% increased Damage"
+      ]
+    ]
+  ],
+  [
+    "presence_area_+%",
+    [
+      [
+        "en",
+        "#% increased Presence Area of Effect"
+      ]
+    ]
+  ],
+  [
+    "staff_mod_all_spell_damage_+%_final",
+    [
+      [
+        "en",
+        "#% more Spell Damage"
+      ]
+    ]
+  ],
+  [
+    "non_skill_base_all_damage_%_to_gain_as_fire",
+    [
+      [
+        "en",
+        "Gain #% of Damage as Extra Fire Damage"
+      ]
+    ]
+  ]
+]

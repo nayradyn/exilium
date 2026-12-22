@@ -15,6 +15,7 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
+use rand::RngCore;
 use x2_data::{GameData, Item, Rarity};
 
 use crate::calculator::RequirementSet;
@@ -275,7 +276,7 @@ impl<'a> Simulator<'a> {
                     n.id
                 )));
             }
-            for edge in [&n.on_success, n.on_failure.clone()] {
+            for edge in [&n.on_success, &n.on_failure] {
                 if let SimEdge::Node(target) = edge {
                     if self.spec.node(&target).is_err() {
                         return Err(CraftError::Simulation(format!(

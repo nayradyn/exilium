@@ -28,6 +28,12 @@ impl Pcg32 {
         rng
     }
 
+    /// Convenience constructor from a single `u64` seed (same as
+    /// `SeedableRng::seed_from_u64`).
+    pub fn seed_from_u64(seed: u64) -> Self {
+        <Self as SeedableRng>::seed_from_u64(seed)
+    }
+
     /// Raw PCG32 step.
     pub fn next_u32(&mut self) -> u32 {
         let old = self.state;

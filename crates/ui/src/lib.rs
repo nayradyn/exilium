@@ -1,1 +1,80 @@
-pub fn placeholder() {}
+//! x2-ui — egui overlay UI for Exiled Exchange RS.
+//!
+//! Windowing (price check, crafting tab, widgets strip, settings) is drawn
+//! against the facade traits in [`facade`]; this crate never talks to the
+//! network, the trade site or the game directly.
+//!
+//! Cargo features:
+//! * `crafting` — compiles the Crafting tab ([`crafting`]) and turns on
+//!   [`crafting_tab_visible`]; off by default.
+
+pub mod actions;
+pub mod app;
+pub mod charts;
+#[cfg(feature = "crafting")]
+pub mod crafting;
+pub mod facade;
+pub mod hotkeys;
+pub mod overlay;
+pub mod price_check;
+pub mod settings;
+#[cfg(test)]
+pub mod test_support;
+pub mod widgets;
+
+pub use actions::UiAction;
+pub use app::{ExchangeApp, WindowState};
+pub use facade::{
+    BucketView, CalcRequest, CalcResultView, CalcView, ChangeView, CraftBackend, GameBackend,
+    HistoryPoint, ItemState, ListingStatus, ListingView, MethodParams, NullCraftBackend,
+    NullGameBackend, NullTradeBackend, ReqGroupView, ReqKind, SimResultView, SimSpec, StatReqView,
+    TradeBackend, UiError,
+};
+pub use hotkeys::{HotkeyAction, HotkeyBinding, HotkeyCombo};
+pub use overlay::OverlayWindowFlags;
+pub use price_check::{PriceCheckModel, PriceCheckWindow};
+pub use settings::{QueryPrefs, SettingsModel, SettingsWindow, ThemePref};
+pub use widgets::WidgetsOverlay;
+
+/// Should the price-check overlay offer the **Crafting** tab for this item?
+///
+/// True only when the crate was built with the `crafting` feature **and** the
+/// item is Magic or Rare (the rarities PoE2 crafting currency applies to).
+/// Without the feature the crafting module is not even compiled in.
+pub fn crafting_tab_visible(item: &x2_data::Item) -> bool {
+    #[cfg(feature = "crafting")]
+    {
+        crafting::is_eligible(item)
+    }
+    #[cfg(not(feature = "crafting"))]
+    {
+        let _ = item;
+        false
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn crafting_tab_is_feature_gated() {
+        let rare = test_support::rare_item();
+        let magic = test_support::magic_item();
+        let normal = test_support::normal_item();
+        let unique = test_support::unique_item();
+
+        #[cfg(feature = "crafting")]
+        {
+            assert!(crafting_tab_visible(&rare));
+            assert!(crafting_tab_visible(&magic));
+        }
+        #[cfg(not(feature = "crafting"))]
+        {
+            assert!(!crafting_tab_visible(&rare));
+            assert!(!crafting_tab_visible(&magic));
+        }
+        assert!(!crafting_tab_visible(&normal));
+        assert!(!crafting_tab_visible(&unique));
+    }
+}

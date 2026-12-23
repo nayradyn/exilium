@@ -1,12 +1,12 @@
 [package]
-name = "x2-game"
+name = "exilium-game"
 version = "0.1.0"
 edition = "2021"
-description = "Platform integration for Exiled Exchange RS: global hotkeys, game window detection, GameReader trait, item link/tooltip parsers"
+description = "Platform integration for Exilium: global hotkeys, game window detection, GameReader trait, item link/tooltip parsers"
 license = "MIT"
 
 [dependencies]
-x2-data = { path = "../data" }
+exilium-data = { path = "../data" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

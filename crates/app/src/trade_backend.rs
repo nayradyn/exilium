@@ -1,22 +1,22 @@
-//! Adapter: the `x2-trade` official trade-site client behind the `x2-ui`
+//! Adapter: the `exilium-trade` official trade-site client behind the `exilium-ui`
 //! [`TradeBackend`] facade.
 //!
 //! One [`TradeClient`] is kept per league (the UI's query carries the league,
 //! which can differ from the configured default). Requests are synchronous and
-//! rate-limited by `x2-trade` (1 req/s, retry with backoff) — the UI calls this
+//! rate-limited by `exilium-trade` (1 req/s, retry with backoff) — the UI calls this
 //! from the frame that triggered the search, so a live search blocks that
 //! frame for the duration of the HTTP round trip.
 //!
 //! Price history has no public data source wired yet: [`LiveTrade::history`]
-//! returns `UiError::Unavailable` (honest stub; `x2-trade::history` defines the
+//! returns `UiError::Unavailable` (honest stub; `exilium-trade::history` defines the
 //! `PriceHistorySource` seam for a future poe.ninja-style source).
 
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-use x2_data::{Item, TradeQuery};
-use x2_trade::{Rates, TradeClient, TradeError};
-use x2_ui::facade::{HistoryPoint, ListingStatus, ListingView, TradeBackend, UiError};
+use exilium_data::{Item, TradeQuery};
+use exilium_trade::{Rates, TradeClient, TradeError};
+use exilium_ui::facade::{HistoryPoint, ListingStatus, ListingView, TradeBackend, UiError};
 
 fn trade_err(err: TradeError) -> UiError {
     UiError::Backend(err.to_string())
@@ -69,7 +69,7 @@ impl LiveTrade {
     }
 
     /// Full search returning normalized listings (cheapest first).
-    pub fn search_listings(&self, query: &TradeQuery) -> Result<Vec<x2_trade::Listing>, UiError> {
+    pub fn search_listings(&self, query: &TradeQuery) -> Result<Vec<exilium_trade::Listing>, UiError> {
         let league = if query.league.trim().is_empty() {
             "Standard".to_owned()
         } else {
@@ -80,7 +80,7 @@ impl LiveTrade {
     }
 }
 
-fn status_of(listing: &x2_trade::Listing) -> ListingStatus {
+fn status_of(listing: &exilium_trade::Listing) -> ListingStatus {
     match listing.account_status.as_deref() {
         Some(s) if s.eq_ignore_ascii_case("online") => ListingStatus::Online,
         Some(s) if s.eq_ignore_ascii_case("afk") => ListingStatus::Afk,
@@ -92,10 +92,10 @@ fn status_of(listing: &x2_trade::Listing) -> ListingStatus {
     }
 }
 
-/// Map one `x2-trade` listing onto the UI's display row.
-pub fn listing_to_view(listing: &x2_trade::Listing) -> ListingView {
+/// Map one `exilium-trade` listing onto the UI's display row.
+pub fn listing_to_view(listing: &exilium_trade::Listing) -> ListingView {
     let item: Option<&Item> = listing.item.as_ref();
-    let wiki_url = item.map(|it| x2_ui::price_check::wiki_url(&it.base));
+    let wiki_url = item.map(|it| exilium_ui::price_check::wiki_url(&it.base));
     ListingView {
         id: listing.id.clone(),
         price: listing.price_amount.unwrap_or(0.0),
@@ -152,12 +152,12 @@ pub fn trade_stat_candidates(stat: &str) -> Vec<String> {
 /// Resolve a parsed/seed stat id to a trade-site stat id, if the stat table
 /// knows it.
 pub fn resolve_trade_stat(stat: &str) -> Option<String> {
-    if x2_trade::stats::is_trade_stat_id(stat.trim()) {
+    if exilium_trade::stats::is_trade_stat_id(stat.trim()) {
         return Some(stat.trim().to_owned());
     }
     trade_stat_candidates(stat)
         .into_iter()
-        .find_map(|candidate| x2_trade::stats::resolve_stat_id(&candidate))
+        .find_map(|candidate| exilium_trade::stats::resolve_stat_id(&candidate))
 }
 
 /// Rewrite a query's stat filters to trade-site stat ids and drop filters whose
@@ -198,7 +198,7 @@ impl TradeBackend for LiveTrade {
 
     fn history(&self, _query: &TradeQuery, _limit: usize) -> Result<Vec<HistoryPoint>, UiError> {
         Err(UiError::unavailable(
-            "price history: no data source configured (x2-trade::history::PriceHistorySource seam)",
+            "price history: no data source configured (exilium-trade::history::PriceHistorySource seam)",
         ))
     }
 }
@@ -207,8 +207,8 @@ impl TradeBackend for LiveTrade {
 mod tests {
     use super::*;
 
-    fn sample_listing(status: Option<&str>, online: Option<bool>) -> x2_trade::Listing {
-        x2_trade::Listing {
+    fn sample_listing(status: Option<&str>, online: Option<bool>) -> exilium_trade::Listing {
+        exilium_trade::Listing {
             id: "abc123".into(),
             price_amount: Some(12.5),
             price_currency: Some("divine".into()),
@@ -223,7 +223,7 @@ mod tests {
             item: Some(Item {
                 base: "ornate_belt".into(),
                 ilvl: 80,
-                rarity: x2_data::Rarity::Rare,
+                rarity: exilium_data::Rarity::Rare,
                 quality: 0,
                 sockets: vec![],
                 mods: vec![],
@@ -268,27 +268,27 @@ mod tests {
         let query = TradeQuery {
             name: None,
             category: None,
-            rarity: Some(x2_data::Rarity::Rare),
+            rarity: Some(exilium_data::Rarity::Rare),
             ilvl_min: Some(78),
             ilvl_max: Some(82),
             quality_min: None,
-            groups: vec![x2_data::StatGroup {
-                kind: x2_data::GroupKind::And,
+            groups: vec![exilium_data::StatGroup {
+                kind: exilium_data::GroupKind::And,
                 target: None,
                 filters: vec![
-                    x2_data::StatFilter {
+                    exilium_data::StatFilter {
                         stat: "to_fire_resistance".into(),
                         min: Some(25.0),
                         max: None,
                     },
-                    x2_data::StatFilter {
+                    exilium_data::StatFilter {
                         stat: "local_accuracy_rating".into(),
                         min: Some(1.0),
                         max: None,
                     },
                 ],
             }],
-            status: x2_data::SellerStatus::Any,
+            status: exilium_data::SellerStatus::Any,
             league: "Standard".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,
@@ -307,7 +307,7 @@ mod tests {
         let query = TradeQuery::from_item(&Item {
             base: "ornate_belt".into(),
             ilvl: 80,
-            rarity: x2_data::Rarity::Rare,
+            rarity: exilium_data::Rarity::Rare,
             quality: 0,
             sockets: vec![],
             mods: vec![],

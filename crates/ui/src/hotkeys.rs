@@ -2,14 +2,14 @@
 //!
 //! These are pure data types so they can be unit-tested headlessly and shared
 //! between the settings table, the in-window fallback key handler and the
-//! `x2-game` global hotkey registry (which maps its OS-level hotkeys onto
+//! `exilium-game` global hotkey registry (which maps its OS-level hotkeys onto
 //! [`HotkeyAction`]).
 
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-/// Logical overlay actions. `x2-game` fires these from its global hotkey hooks;
+/// Logical overlay actions. `exilium-game` fires these from its global hotkey hooks;
 /// the UI also matches them against focused-window key presses as a fallback.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

@@ -1,14 +1,14 @@
 //! App configuration persisted as JSON (`config.json`).
 //!
-//! Location: `$X2_CONFIG_DIR` if set, else the platform convention
-//! (`%APPDATA%/exiled-exchange-rs` on Windows, `$XDG_CONFIG_HOME` or
-//! `~/.config/exiled-exchange-rs` elsewhere).
+//! Location: `$EXILIUM_CONFIG_DIR` if set, else the platform convention
+//! (`%APPDATA%/exilium` on Windows, `$XDG_CONFIG_HOME` or
+//! `~/.config/exilium` elsewhere).
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
-use x2_ui::settings::SettingsModel;
+use exilium_ui::settings::SettingsModel;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
@@ -54,7 +54,7 @@ pub enum ConfigError {
 impl AppConfig {
     /// Directory holding `config.json`.
     pub fn config_dir() -> PathBuf {
-        if let Ok(dir) = std::env::var("X2_CONFIG_DIR") {
+        if let Ok(dir) = std::env::var("EXILIUM_CONFIG_DIR") {
             if !dir.is_empty() {
                 return PathBuf::from(dir);
             }
@@ -62,18 +62,18 @@ impl AppConfig {
         #[cfg(windows)]
         {
             if let Ok(appdata) = std::env::var("APPDATA") {
-                return PathBuf::from(appdata).join("exiled-exchange-rs");
+                return PathBuf::from(appdata).join("exilium");
             }
         }
         if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME") {
             if !xdg.is_empty() {
-                return PathBuf::from(xdg).join("exiled-exchange-rs");
+                return PathBuf::from(xdg).join("exilium");
             }
         }
         let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_owned());
         PathBuf::from(home)
             .join(".config")
-            .join("exiled-exchange-rs")
+            .join("exilium")
     }
 
     pub fn config_path() -> PathBuf {
@@ -114,7 +114,7 @@ mod tests {
 
     #[test]
     fn roundtrip_and_defaults() {
-        let dir = std::env::temp_dir().join(format!("x2-config-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("exilium-config-test-{}", std::process::id()));
         let path = dir.join("config.json");
         let mut cfg = AppConfig::default();
         cfg.ui.league = "Affliction".into();
@@ -131,7 +131,7 @@ mod tests {
 
     #[test]
     fn missing_file_is_default() {
-        let cfg = AppConfig::load_from(Path::new("/nonexistent/x2/config.json")).unwrap();
+        let cfg = AppConfig::load_from(Path::new("/nonexistent/exilium/config.json")).unwrap();
         assert!(cfg.crafting_enabled);
     }
 

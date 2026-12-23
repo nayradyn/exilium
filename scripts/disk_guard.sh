@@ -22,7 +22,7 @@
 #                             Bigger shared mounts report it as INFO instead.
 #   REPO_ROOT                 workspace to guard (default: parent of this script)
 #   SCRATCH_DIR               where throwaway git worktrees live
-#                             (default ${XDG_CACHE_HOME:-~/.cache}/x2-scratch)
+#                             (default ${XDG_CACHE_HOME:-~/.cache}/exilium-scratch)
 #   STALE_WORKTREE_HOURS      age at which a scratch worktree counts as stale (default 24)
 #   CARGO_HOME / RUSTUP_HOME  honoured if set (default ~/.cargo, ~/.rustup)
 #
@@ -33,7 +33,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=${REPO_ROOT:-$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)}
 CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}
 RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}
-SCRATCH_DIR=${SCRATCH_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/x2-scratch}
+SCRATCH_DIR=${SCRATCH_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/exilium-scratch}
 STALE_WORKTREE_HOURS=${STALE_WORKTREE_HOURS:-24}
 
 DISK_BUDGET_GB=${DISK_BUDGET_GB:-14}
@@ -54,7 +54,7 @@ die() {
 
 usage() {
   cat <<'EOF'
-disk_guard — build-artifact budget guard for Exiled Exchange RS
+disk_guard — build-artifact budget guard for Exilium
 
 usage:
   scripts/disk_guard.sh              # default: --check
@@ -225,7 +225,7 @@ check() {
   # ── report ──
   local line="──────────────────────────────────────────────────────────────────────"
   say "$line"
-  say " disk_guard — Exiled Exchange RS build-artifact budget"
+  say " disk_guard — Exilium build-artifact budget"
   say "$line"
   say " repo   : $REPO_ROOT"
   say " budget : $(human "$budget_bytes") of artifacts (warn at ${DISK_WARN_PCT}%)"

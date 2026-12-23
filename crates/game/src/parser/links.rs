@@ -17,7 +17,7 @@
 use std::sync::OnceLock;
 
 use regex::Regex;
-use x2_data::Item;
+use exilium_data::Item;
 
 use super::{parse_tooltip_with_locale, LocaleMap};
 use crate::error::{GameError, Result};
@@ -73,7 +73,7 @@ pub fn parse_clipboard(text: &str, locale: &LocaleMap) -> Result<Item> {
     match classify_clipboard(text) {
         ClipboardContent::ItemText(raw) => parse_tooltip_with_locale(&raw, locale),
         ClipboardContent::TradeUrl(link) => Err(GameError::Unsupported(format!(
-            "clipboard holds a trade search URL ({} / league {}), not item text; route it to x2-trade",
+            "clipboard holds a trade search URL ({} / league {}), not item text; route it to exilium-trade",
             link.query_id, link.league
         ))),
         ClipboardContent::ChatItemLink(_) => Err(GameError::Unsupported(
@@ -91,7 +91,7 @@ pub fn parse_clipboard(text: &str, locale: &LocaleMap) -> Result<Item> {
 ///
 /// Chat links / URLs are *not* items; this helper exists for callers that want
 /// one function for both: trade URLs are returned as `Err(Unsupported)` (route
-/// them to `x2-trade`), item text is parsed.
+/// them to `exilium-trade`), item text is parsed.
 pub fn parse_item_link(text: &str, locale: &LocaleMap) -> Result<Item> {
     parse_clipboard(text, locale)
 }

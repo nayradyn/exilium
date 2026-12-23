@@ -5,7 +5,7 @@
 //! selection, history) and is unit-tested headlessly; [`PriceCheckWindow::draw`]
 //! only renders widgets.
 
-use x2_data::{Item, Rarity, TradeQuery};
+use exilium_data::{Item, Rarity, TradeQuery};
 
 use crate::actions::UiAction;
 use crate::facade::{format_price, HistoryPoint, ListingView, TradeBackend, UiError};
@@ -382,7 +382,7 @@ impl PriceCheckWindow {
         let mut actions = Vec::new();
         let model = &mut self.model;
 
-        egui::Window::new("Exiled Exchange RS — Price Check")
+        egui::Window::new("Exilium — Price Check")
             .title_bar(false)
             .collapsible(false)
             .resizable(true)
@@ -391,7 +391,7 @@ impl PriceCheckWindow {
             .show(ctx, |ui| {
                 // -- custom title bar --------------------------------------
                 ui.horizontal(|ui| {
-                    ui.heading("Exiled Exchange RS");
+                    ui.heading("Exilium");
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui.button("✕").on_hover_text("Close (Esc)").clicked() {
                             actions.push(UiAction::Close);
@@ -611,7 +611,7 @@ mod tests {
     use crate::facade::{HistoryPoint, ListingStatus, NullTradeBackend, TradeBackend};
     use crate::settings::SettingsModel;
     use crate::test_support;
-    use x2_data::SellerStatus;
+    use exilium_data::SellerStatus;
 
     struct FailingTrade;
     impl TradeBackend for FailingTrade {

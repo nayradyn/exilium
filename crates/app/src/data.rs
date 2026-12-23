@@ -1,17 +1,17 @@
 //! Locating and loading the bundled game-data seeds.
 //!
 //! Order of resolution:
-//! 1. `$X2_SEEDS_DIR` (explicit override);
+//! 1. `$EXILIUM_SEEDS_DIR` (explicit override);
 //! 2. `<exe dir>/seeds` (deployed layout: seeds next to the binary);
 //! 3. `crates/data/seeds` relative to the crate at compile time (dev layout).
 
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use x2_data::GameData;
+use exilium_data::GameData;
 
 pub fn seeds_dir() -> Result<PathBuf, String> {
-    if let Ok(dir) = std::env::var("X2_SEEDS_DIR") {
+    if let Ok(dir) = std::env::var("EXILIUM_SEEDS_DIR") {
         if !dir.is_empty() {
             return Ok(PathBuf::from(dir));
         }
@@ -31,7 +31,7 @@ pub fn seeds_dir() -> Result<PathBuf, String> {
     if dev.join("bases.json").is_file() {
         return Ok(dev);
     }
-    Err("game-data seeds not found: set X2_SEEDS_DIR or place a `seeds/` folder next to the binary".into())
+    Err("game-data seeds not found: set EXILIUM_SEEDS_DIR or place a `seeds/` folder next to the binary".into())
 }
 
 /// Load and validate the bundled `GameData`.

@@ -1,4 +1,4 @@
-//! x2-trade — PoE2 official trade-site client, query builder, pseudo-stat
+//! exilium-trade — PoE2 official trade-site client, query builder, pseudo-stat
 //! folding, price conversion and (stubbed) price history.
 //!
 //! Everything here targets the official PoE2 trade API
@@ -9,9 +9,9 @@
 //! Quick start:
 //!
 //! ```no_run
-//! use x2_data::{GroupKind, SellerStatus, StatFilter, StatGroup, TradeQuery};
+//! use exilium_data::{GroupKind, SellerStatus, StatFilter, StatGroup, TradeQuery};
 //!
-//! # fn main() -> Result<(), x2_trade::TradeError> {
+//! # fn main() -> Result<(), exilium_trade::TradeError> {
 //! let query = TradeQuery {
 //!     name: None,
 //!     category: Some("armour.chest".into()),
@@ -34,10 +34,10 @@
 //!     sort_by_price: true,
 //! };
 //!
-//! let client = x2_trade::TradeClient::new(&query.league)?;
+//! let client = exilium_trade::TradeClient::new(&query.league)?;
 //! let cheapest = client.full_search_top(&query, 10)?;
-//! let rates = x2_trade::Rates::new(80.0, 200.0); // user/league supplied
-//! if let Some(best) = x2_trade::cheapest(&cheapest, &rates) {
+//! let rates = exilium_trade::Rates::new(80.0, 200.0); // user/league supplied
+//! if let Some(best) = exilium_trade::cheapest(&cheapest, &rates) {
 //!     println!("{:?} {:?}", best.price_amount, best.price_currency);
 //! }
 //! # Ok(())
@@ -68,7 +68,7 @@ pub use query::{
 pub use stats::{canonical_stat, is_trade_stat_id, resolve_stat_id, StatMapping, STAT_TABLE};
 
 /// Re-export of the shared data model for convenience.
-pub use x2_data;
+pub use exilium_data;
 
 #[cfg(test)]
 mod tests {
@@ -76,7 +76,7 @@ mod tests {
     //! CLI use, with no network access.
 
     use super::*;
-    use x2_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
+    use exilium_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
 
     fn item_query() -> TradeQuery {
         TradeQuery {

@@ -1181,7 +1181,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
-name = "x2-data"
+name = "exilium-data"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1190,14 +1190,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "x2-trade"
+name = "exilium-trade"
 version = "0.1.0"
 dependencies = [
  "reqwest",
  "serde",
  "serde_json",
  "thiserror",
- "x2-data",
+ "exilium-data",
 ]
 
 [[package]]

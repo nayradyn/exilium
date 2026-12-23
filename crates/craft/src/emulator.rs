@@ -8,7 +8,7 @@
 //! simulator. Unknown method ids return [`CraftError::UnknownMethod`].
 
 use serde::{Deserialize, Serialize};
-use x2_data::{GameData, Item, ItemFlags, ModRoll, Rarity, SocketGroup};
+use exilium_data::{GameData, Item, ItemFlags, ModRoll, Rarity, SocketGroup};
 
 use crate::pool::FossilRule;
 pub use crate::CraftError;

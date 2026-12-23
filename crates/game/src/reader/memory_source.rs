@@ -14,7 +14,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use x2_data::Item;
+use exilium_data::Item;
 
 use crate::error::{GameError, Result};
 use crate::parser::{parse_clipboard, LocaleMap};

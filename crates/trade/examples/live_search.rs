@@ -8,10 +8,10 @@
 //!
 //! Submits one search + one batched fetch (3 listings) and prints the results.
 
-use x2_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
-use x2_trade::{cheapest, Rates};
+use exilium_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
+use exilium_trade::{cheapest, Rates};
 
-fn main() -> Result<(), x2_trade::TradeError> {
+fn main() -> Result<(), exilium_trade::TradeError> {
     let league = std::env::args()
         .nth(1)
         .unwrap_or_else(|| "Conquerors of Wraeclast".into());
@@ -38,7 +38,7 @@ fn main() -> Result<(), x2_trade::TradeError> {
         sort_by_price: true,
     };
 
-    let client = x2_trade::TradeClient::new(&league)?;
+    let client = exilium_trade::TradeClient::new(&league)?;
     let search = client.search(&query)?;
     println!(
         "search id={} total={} results={}",
@@ -72,7 +72,7 @@ fn main() -> Result<(), x2_trade::TradeError> {
             "cheapest: {:?} {} (~{:?} chaos equiv)",
             best.price_amount,
             best.price_currency.as_deref().unwrap_or("?"),
-            x2_trade::listing_chaos_price(best, &rates)
+            exilium_trade::listing_chaos_price(best, &rates)
         );
     }
     Ok(())

@@ -1,4 +1,4 @@
-//! Golden-value tests for the x2-craft engine.
+//! Golden-value tests for the exilium-craft engine.
 //!
 //! Odds are hand-computed against a small deterministic fixture dataset:
 //!
@@ -10,21 +10,21 @@
 
 use std::collections::BTreeMap;
 
-use x2_craft::calculator::{
+use exilium_craft::calculator::{
     expected_attempts, expected_cost, prob_at_least_one_in,
     prob_at_least_one_without_replacement, Calculator, Condition, ModTarget, ReqGroup, ReqLogic,
     RequirementSet,
 };
-use x2_craft::emulator::{
+use exilium_craft::emulator::{
     CraftError, CraftOutcome, EmulatorState, ItemChange, MethodRegistry, Params,
 };
-use x2_craft::pool::{
+use exilium_craft::pool::{
     open_slots, DomainSelection, FossilRule, ModPool, PoolOptions, PoolRules,
 };
-use x2_craft::simulator::{
+use exilium_craft::simulator::{
     SimAction, SimEdge, SimNode, SimReport, Simulator, SimulatorSpec,
 };
-use x2_data::{
+use exilium_data::{
     BaseDef, CurrencyDef, GameData, Item, ModDef, ModDomain, ModRoll, ModTier, Rarity,
 };
 
@@ -434,7 +434,7 @@ fn golden_slam_strategy_prefix_only_three_slots() {
             roll("s_c", 1, 10.0),
         ],
     );
-    assert_eq!(open_slots(&d, &start), x2_craft::pool::SlotCounts { prefix: 3, suffix: 0 });
+    assert_eq!(open_slots(&d, &start), exilium_craft::pool::SlotCounts { prefix: 3, suffix: 0 });
 
     // 3 equally weighted prefix mods; target p_a -> each prefix roll hits 1/3.
     let odds = calc
@@ -597,7 +597,7 @@ fn pool_ilvl_and_base_tag_gating() {
     let high = rare_empty(); // ilvl 80
 
     let low_entries = ModPool::for_item(&d, &low, &default_opts(), &rules).entries;
-    let has = |entries: &[x2_craft::pool::PoolEntry], stat: &str, tier: Option<u8>| {
+    let has = |entries: &[exilium_craft::pool::PoolEntry], stat: &str, tier: Option<u8>| {
         entries
             .iter()
             .any(|e| e.stat == stat && tier.map_or(true, |tt| e.tier == tt))
@@ -968,13 +968,13 @@ fn emulator_magic_caps_transmute_and_augment() {
     assert_eq!(st.item.mods.len(), 1);
     assert!(o.changes.iter().any(|c| matches!(c, ItemChange::Rarity { .. })));
     assert!(o.changes.iter().any(|c| matches!(c, ItemChange::ModAdded { .. })));
-    let counts = x2_craft::pool::used_slots(&d, &st.item);
+    let counts = exilium_craft::pool::used_slots(&d, &st.item);
     assert!(counts.prefix <= 1 && counts.suffix <= 1);
 
     let o = st.apply("augment", &Params::default()).unwrap();
     assert_eq!(st.item.mods.len(), 2);
-    let counts = x2_craft::pool::used_slots(&d, &st.item);
-    assert_eq!(counts, x2_craft::pool::SlotCounts { prefix: 1, suffix: 1 });
+    let counts = exilium_craft::pool::used_slots(&d, &st.item);
+    assert_eq!(counts, exilium_craft::pool::SlotCounts { prefix: 1, suffix: 1 });
     assert!(o.changes.iter().any(|c| matches!(c, ItemChange::ModAdded { .. })));
 
     // Magic is capped at 1 prefix + 1 suffix: a third mod is rejected.
@@ -1012,7 +1012,7 @@ fn emulator_alchemy_regal_exalted_caps() {
     let o = st.apply("alchemy", &Params::default()).unwrap();
     assert_eq!(st.item.rarity, Rarity::Rare);
     assert_eq!(st.item.mods.len(), 4);
-    let counts = x2_craft::pool::used_slots(&d, &st.item);
+    let counts = exilium_craft::pool::used_slots(&d, &st.item);
     assert!(counts.prefix <= 3 && counts.suffix <= 3);
     assert!(o.changes.iter().any(|c| matches!(c, ItemChange::Rarity { .. })));
 
@@ -1312,11 +1312,11 @@ fn emulator_unknown_method_stubs_and_corruption() {
         })
     }
     let mut custom = MethodRegistry::builtin();
-    custom.register(x2_craft::emulator::MethodDef::new(
+    custom.register(exilium_craft::emulator::MethodDef::new(
         "noop_orb",
         "No-op Orb",
         "transmutation",
-        x2_craft::emulator::MethodCategory::Special,
+        exilium_craft::emulator::MethodCategory::Special,
         "test method",
         snapshot_method,
     ));

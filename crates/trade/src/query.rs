@@ -1,4 +1,4 @@
-//! Query builder: serializes [`x2_data::TradeQuery`] into the request body of
+//! Query builder: serializes [`exilium_data::TradeQuery`] into the request body of
 //! the official PoE2 trade API search endpoint.
 //!
 //! Verified live against `POST https://www.pathofexile.com/api/trade2/search/poe2/{league}`
@@ -42,7 +42,7 @@
 //! those by category instead).
 
 use serde_json::{json, Map, Value};
-use x2_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
+use exilium_data::{GroupKind, Rarity, SellerStatus, StatFilter, StatGroup, TradeQuery};
 
 use crate::{error::TradeError, pseudo, stats};
 
@@ -266,7 +266,7 @@ pub fn build_search_body_with_rules(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use x2_data::{StatFilter, StatGroup};
+    use exilium_data::{StatFilter, StatGroup};
 
     fn filter(stat: &str, min: Option<f64>, max: Option<f64>) -> StatFilter {
         StatFilter {

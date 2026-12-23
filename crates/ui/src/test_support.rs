@@ -3,7 +3,7 @@
 //! Kept tiny and deterministic: the tests only rely on rarity, base id and
 //! "has at least one mod" semantics, never on specific rolled values.
 
-use x2_data::{Item, ItemFlags, ModRoll, Rarity};
+use exilium_data::{Item, ItemFlags, ModRoll, Rarity};
 
 fn roll(stat: &str, value: f64, tier: u8) -> ModRoll {
     ModRoll {

@@ -22,7 +22,7 @@ use std::time::{Duration, Instant};
 use serde::Deserialize;
 use serde_json::Value;
 
-use x2_data::{Item, ModRoll, Rarity, Socket, SocketColor};
+use exilium_data::{Item, ModRoll, Rarity, Socket, SocketColor};
 
 use crate::error::TradeError;
 use crate::query;
@@ -306,8 +306,8 @@ fn raw_mods_to_rolls(mods: &Option<Vec<RawMod>>, crafted: bool) -> Vec<ModRoll> 
         .collect()
 }
 
-/// Convert a raw fetch payload item into the shared [`x2_data::Item`] model.
-fn raw_item_to_x2_item(raw: &RawItem) -> Option<Item> {
+/// Convert a raw fetch payload item into the shared [`exilium_data::Item`] model.
+fn raw_item_to_exilium_item(raw: &RawItem) -> Option<Item> {
     let sockets = raw
         .sockets
         .as_ref()
@@ -339,7 +339,7 @@ fn raw_item_to_x2_item(raw: &RawItem) -> Option<Item> {
         quality: quality_from_properties(&raw.properties),
         sockets,
         mods,
-        flags: x2_data::ItemFlags {
+        flags: exilium_data::ItemFlags {
             corrupted: raw.corrupted.unwrap_or(false),
             ..Default::default()
         },
@@ -378,7 +378,7 @@ fn raw_listing_to_listing(raw: RawListing) -> Listing {
         item_name,
         indexed: info.indexed,
         is_instant_buyout: info.fee.is_some(),
-        item: raw.item.as_ref().and_then(raw_item_to_x2_item),
+        item: raw.item.as_ref().and_then(raw_item_to_exilium_item),
     }
 }
 
@@ -488,7 +488,7 @@ impl TradeClient {
     /// to inject a custom one (tests, caches, proxies).
     pub fn new(league: impl Into<String>) -> Result<Self, TradeError> {
         let league = league.into();
-        let user_agent = format!("exiled-exchange-rs/0.1 (x2-trade; league={league})");
+        let user_agent = format!("exilium/0.1 (exilium-trade; league={league})");
         let transport = ReqwestTransport::new(&user_agent)?;
         Ok(Self::with_transport(
             league,
@@ -655,7 +655,7 @@ impl TradeClient {
     }
 
     /// Submit a search; returns the search id + listing ids.
-    pub fn search(&self, query: &x2_data::TradeQuery) -> Result<SearchResponse, TradeError> {
+    pub fn search(&self, query: &exilium_data::TradeQuery) -> Result<SearchResponse, TradeError> {
         let body = query::build_search_body(query)?;
         let url = query::search_url(&self.base_url, &self.league);
         let value = self.request_json("POST", url, Some(body))?;
@@ -693,7 +693,7 @@ impl TradeClient {
     ///
     /// Warning: a broad search can return up to 10 000 listing ids (1000 fetch
     /// requests); prefer [`TradeClient::full_search_top`] for bounded calls.
-    pub fn full_search(&self, query: &x2_data::TradeQuery) -> Result<Vec<Listing>, TradeError> {
+    pub fn full_search(&self, query: &exilium_data::TradeQuery) -> Result<Vec<Listing>, TradeError> {
         let search = self.search(query)?;
         self.fetch_listings(&search.result, Some(&search.id))
     }
@@ -702,7 +702,7 @@ impl TradeClient {
     /// sorts by price).
     pub fn full_search_top(
         &self,
-        query: &x2_data::TradeQuery,
+        query: &exilium_data::TradeQuery,
         limit: usize,
     ) -> Result<Vec<Listing>, TradeError> {
         let search = self.search(query)?;
@@ -711,7 +711,7 @@ impl TradeClient {
     }
 
     /// Trade-site deep link for this client's league + a query.
-    pub fn deeplink(&self, query: &x2_data::TradeQuery) -> Result<String, TradeError> {
+    pub fn deeplink(&self, query: &exilium_data::TradeQuery) -> Result<String, TradeError> {
         query::deeplink(&self.web_base_url, query)
     }
 
@@ -792,7 +792,7 @@ mod tests {
     fn search_parses_live_shaped_response() {
         let mock = MockTransport::new(vec![ok(SEARCH_FIXTURE)]);
         let (client, _) = test_client(mock);
-        let q = x2_data::TradeQuery {
+        let q = exilium_data::TradeQuery {
             name: None,
             category: None,
             rarity: None,
@@ -800,7 +800,7 @@ mod tests {
             ilvl_max: None,
             quality_min: None,
             groups: vec![],
-            status: x2_data::SellerStatus::Online,
+            status: exilium_data::SellerStatus::Online,
             league: "Conquerors of Wraeclast".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,
@@ -885,7 +885,7 @@ mod tests {
         });
         let mock = MockTransport::new(vec![too_many, ok(SEARCH_FIXTURE)]);
         let (client, sleeps) = test_client(mock);
-        let q = x2_data::TradeQuery {
+        let q = exilium_data::TradeQuery {
             name: None,
             category: None,
             rarity: None,
@@ -893,7 +893,7 @@ mod tests {
             ilvl_max: None,
             quality_min: None,
             groups: vec![],
-            status: x2_data::SellerStatus::Any,
+            status: exilium_data::SellerStatus::Any,
             league: "L".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,
@@ -913,7 +913,7 @@ mod tests {
         });
         let mock = MockTransport::new(vec![too_many(), too_many(), too_many(), too_many()]);
         let (client, sleeps) = test_client(mock);
-        let q = x2_data::TradeQuery {
+        let q = exilium_data::TradeQuery {
             name: None,
             category: None,
             rarity: None,
@@ -921,7 +921,7 @@ mod tests {
             ilvl_max: None,
             quality_min: None,
             groups: vec![],
-            status: x2_data::SellerStatus::Any,
+            status: exilium_data::SellerStatus::Any,
             league: "L".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,
@@ -942,7 +942,7 @@ mod tests {
             r#"{"error":{"code":2,"message":"Invalid query"}}"#,
         )]);
         let (client, _) = test_client(mock);
-        let q = x2_data::TradeQuery {
+        let q = exilium_data::TradeQuery {
             name: None,
             category: None,
             rarity: None,
@@ -950,7 +950,7 @@ mod tests {
             ilvl_max: None,
             quality_min: None,
             groups: vec![],
-            status: x2_data::SellerStatus::Any,
+            status: exilium_data::SellerStatus::Any,
             league: "L".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,
@@ -973,7 +973,7 @@ mod tests {
             body: "boom".into(),
         })]);
         let (client, _) = test_client(mock);
-        let q = x2_data::TradeQuery {
+        let q = exilium_data::TradeQuery {
             name: None,
             category: None,
             rarity: None,
@@ -981,7 +981,7 @@ mod tests {
             ilvl_max: None,
             quality_min: None,
             groups: vec![],
-            status: x2_data::SellerStatus::Any,
+            status: exilium_data::SellerStatus::Any,
             league: "L".into(),
             price_currency: "chaos".into(),
             sort_by_price: true,

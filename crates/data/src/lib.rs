@@ -1,4 +1,4 @@
-//! x2-data — shared game-data models for Exiled Exchange RS.
+//! exilium-data — shared game-data models for Exilium.
 //!
 //! This crate is the single source of truth for item/mod/query types that
 //! every other crate (craft, trade, game, ui) codes against. Do not fork

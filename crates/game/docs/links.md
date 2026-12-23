@@ -22,7 +22,7 @@ Sources consulted while building `parser::links`:
 | Structured `Ctrl+C` item text (`Item Class:` …) | Full parse (parser/tests.rs fixtures) |
 | `Ctrl+Alt+C` advanced variant with `{ … Modifier … }` headers | Full parse incl. tier/name/crafted |
 | Human-readable hover tooltip text | Parsed via legacy rarity-line detection |
-| Trade search URL | Parsed into `TradeLink`; routed to `x2-trade` (not parsed as items) |
+| Trade search URL | Parsed into `TradeLink`; routed to `exilium-trade` (not parsed as items) |
 | Chat-prefixed pastes (chat noise before `Item Class:`) | Sliced from the first `Item Class:` line |
 
 ## TODO: raw chat item-link tokens

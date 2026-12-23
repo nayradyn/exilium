@@ -1,17 +1,17 @@
-//! `x2` — Exiled Exchange RS binary: overlay GUI plus headless CLI helpers.
+//! `exilium` — Exilium binary: overlay GUI plus headless CLI helpers.
 //!
 //! ```text
-//! x2                          launch the overlay (needs a display)
-//! x2 inspect <file|->         parse PoE2 item text (Ctrl+C clipboard dump) to JSON
-//! x2 stats                    print the loaded game-data summary
-//! x2 methods                  list the crafting methods known to x2-craft
-//! x2 craft <file|-> --method <name|id> [--seed N]
+//! exilium                          launch the overlay (needs a display)
+//! exilium inspect <file|->         parse PoE2 item text (Ctrl+C clipboard dump) to JSON
+//! exilium stats                    print the loaded game-data summary
+//! exilium methods                  list the crafting methods known to exilium-craft
+//! exilium craft <file|-> --method <name|id> [--seed N]
 //!                             apply one crafting method in the emulator
-//! x2 search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
+//! exilium search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
 //!                             live trade-site search for an item (cheapest first)
-//! x2 config [path|show|init]  show / create the config file
-//! x2 demo [--crafting]        open the overlay with sample data (screenshots/UI demo)
-//! x2 version                  print version
+//! exilium config [path|show|init]  show / create the config file
+//! exilium demo [--crafting]        open the overlay with sample data (screenshots/UI demo)
+//! exilium version                  print version
 //! ```
 
 mod config;
@@ -31,20 +31,20 @@ use trade_backend::LiveTrade;
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const USAGE: &str = "\
-x2 — Exiled Exchange RS (Path of Exile 2 price check + crafting)
+exilium — Exilium (Path of Exile 2 price check + crafting)
 
 USAGE:
-  x2                                  launch the overlay GUI
-  x2 inspect <file|->                 parse item text to JSON (use - for stdin)
-  x2 stats                            game-data summary
-  x2 methods                          list crafting methods (x2-craft registry)
-  x2 craft <file|-> --method <m> [--seed N]
+  exilium                                  launch the overlay GUI
+  exilium inspect <file|->                 parse item text to JSON (use - for stdin)
+  exilium stats                            game-data summary
+  exilium methods                          list crafting methods (exilium-craft registry)
+  exilium craft <file|-> --method <m> [--seed N]
                                       apply a crafting method once (emulator)
-  x2 search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
+  exilium search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
                                       live trade-site search (cheapest first)
-  x2 config [path|show|init]          config file location / contents / create default
-  x2 demo [--crafting]                open the overlay with sample data (no game needed)
-  x2 version
+  exilium config [path|show|init]          config file location / contents / create default
+  exilium demo [--crafting]                open the overlay with sample data (no game needed)
+  exilium version
 ";
 
 fn main() -> std::process::ExitCode {
@@ -71,7 +71,7 @@ fn main() -> std::process::ExitCode {
             args.iter().any(|a| a == "--watchlist"),
         ),
         "version" | "--version" | "-V" => {
-            println!("x2 {VERSION}");
+            println!("exilium {VERSION}");
             Ok(())
         }
         "help" | "--help" | "-h" => {
@@ -103,8 +103,8 @@ fn read_input(path: Option<&str>) -> Result<String, String> {
     }
 }
 
-fn parse_item(text: &str) -> Result<x2_data::Item, String> {
-    x2_game::parse_clipboard(text, &x2_game::parser::LocaleMap::new())
+fn parse_item(text: &str) -> Result<exilium_data::Item, String> {
+    exilium_game::parse_clipboard(text, &exilium_game::parser::LocaleMap::new())
         .map_err(|e| format!("could not parse item text: {e}"))
 }
 
@@ -170,13 +170,13 @@ fn cmd_craft(args: &[String]) -> Result<(), String> {
 
     let data = data::load()?;
     let engine = CraftEngine::new(data);
-    let mut state = x2_ui::facade::ItemState::new(item);
-    let mut params = x2_ui::facade::MethodParams::default();
+    let mut state = exilium_ui::facade::ItemState::new(item);
+    let mut params = exilium_ui::facade::MethodParams::default();
     if let Some(seed) = seed {
         params.values.insert("seed".to_owned(), seed.to_string());
     }
     let changes = {
-        use x2_ui::facade::CraftBackend;
+        use exilium_ui::facade::CraftBackend;
         engine
             .apply_method(&mut state, &method, &params)
             .map_err(|e| e.to_string())?
@@ -218,9 +218,9 @@ fn cmd_search(args: &[String]) -> Result<(), String> {
             }
             "--status" => {
                 status = match args.get(i + 1).map(String::as_str) {
-                    Some("online") => x2_data::SellerStatus::Online,
-                    Some("buyout") | Some("instant") => x2_data::SellerStatus::InstantBuyout,
-                    Some("any") => x2_data::SellerStatus::Any,
+                    Some("online") => exilium_data::SellerStatus::Online,
+                    Some("buyout") | Some("instant") => exilium_data::SellerStatus::InstantBuyout,
+                    Some("any") => exilium_data::SellerStatus::Any,
                     other => return Err(format!("unknown --status `{other:?}` (any|online|buyout)")),
                 };
                 i += 2;
@@ -236,12 +236,12 @@ fn cmd_search(args: &[String]) -> Result<(), String> {
 
     let text = read_input(path)?;
     let item = parse_item(&text)?;
-    let mut query = x2_data::TradeQuery::from_item(&item);
+    let mut query = exilium_data::TradeQuery::from_item(&item);
     query.league = league.clone();
     query.price_currency = currency;
     query.status = status;
 
-    let rates = x2_trade::Rates::new(
+    let rates = exilium_trade::Rates::new(
         cfg.chaos_per_exalted.unwrap_or(0.0),
         cfg.chaos_per_divine.unwrap_or(0.0),
     );
@@ -286,8 +286,8 @@ fn cmd_search(args: &[String]) -> Result<(), String> {
             println!("\nwhisper (first listing): {whisper}");
         }
     }
-    if let Some(best) = x2_trade::cheapest(&listings, &trade.rates()) {
-        if let Some(chaos) = x2_trade::listing_chaos_price(best, &trade.rates()) {
+    if let Some(best) = exilium_trade::cheapest(&listings, &trade.rates()) {
+        if let Some(chaos) = exilium_trade::listing_chaos_price(best, &trade.rates()) {
             if chaos > 0.0 {
                 println!("cheapest ≈ {chaos:.1} chaos-equivalent");
             } else {
@@ -329,15 +329,15 @@ fn watchlist_path() -> std::path::PathBuf {
     AppConfig::config_dir().join("watchlist.json")
 }
 
-fn load_watchlist() -> x2_ui::WatchlistModel {
+fn load_watchlist() -> exilium_ui::WatchlistModel {
     let path = watchlist_path();
     match std::fs::read_to_string(&path) {
         Ok(text) => serde_json::from_str(&text).unwrap_or_default(),
-        Err(_) => x2_ui::WatchlistModel::new(),
+        Err(_) => exilium_ui::WatchlistModel::new(),
     }
 }
 
-fn save_watchlist(model: &x2_ui::WatchlistModel) {
+fn save_watchlist(model: &exilium_ui::WatchlistModel) {
     let path = watchlist_path();
     if let Some(parent) = path.parent() {
         let _ = std::fs::create_dir_all(parent);
@@ -356,18 +356,18 @@ fn run_gui() -> Result<(), String> {
 
     // Global hotkeys are best-effort: without the rdev backend the overlay
     // still reacts to in-window key presses.
-    let registry = x2_game::hotkey::HotkeyRegistry::with_defaults();
+    let registry = exilium_game::hotkey::HotkeyRegistry::with_defaults();
     if let Err(err) = game.start_hotkey_listener(registry) {
         eprintln!("note: {err}");
     }
 
-    let rates = x2_trade::Rates::new(
+    let rates = exilium_trade::Rates::new(
         cfg.chaos_per_exalted.unwrap_or(0.0),
         cfg.chaos_per_divine.unwrap_or(0.0),
     );
     let trade = LiveTrade::new(cfg.trade_top_listings, rates);
 
-    let app = x2_ui::ExchangeApp::new(
+    let app = exilium_ui::ExchangeApp::new(
         Arc::new(trade),
         Box::new(craft),
         Box::new(game),
@@ -375,7 +375,7 @@ fn run_gui() -> Result<(), String> {
     )
     .with_watchlist(load_watchlist())
     .with_watchlist_persist(Box::new(save_watchlist));
-    x2_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
+    exilium_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
 }
 
 /// Demo mode: open the overlay with a sample item and mock listings, no game or
@@ -384,35 +384,35 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
     let data = data::load()?;
     let settings = AppConfig::load().unwrap_or_default().ui;
 
-    let demo_item = x2_data::Item {
+    let demo_item = exilium_data::Item {
         base: "ornate_belt".into(),
         ilvl: 80,
-        rarity: x2_data::Rarity::Rare,
+        rarity: exilium_data::Rarity::Rare,
         quality: 20,
         sockets: vec![],
         mods: vec![
-            x2_data::ModRoll {
+            exilium_data::ModRoll {
                 stat: "to_maximum_life".into(),
                 value: 92.0,
                 tier: Some(2),
                 name: Some("of the Whale".into()),
                 crafted: false,
             },
-            x2_data::ModRoll {
+            exilium_data::ModRoll {
                 stat: "to_fire_resistance".into(),
                 value: 38.0,
                 tier: Some(2),
                 name: Some("of the Furnace".into()),
                 crafted: false,
             },
-            x2_data::ModRoll {
+            exilium_data::ModRoll {
                 stat: "to_cold_resistance".into(),
                 value: 31.0,
                 tier: Some(3),
                 name: Some("of the Tundra".into()),
                 crafted: false,
             },
-            x2_data::ModRoll {
+            exilium_data::ModRoll {
                 stat: "to_lightning_resistance".into(),
                 value: 27.0,
                 tier: Some(4),
@@ -425,7 +425,7 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
     };
 
     let mk = |id: &str, price: f64, cur: &str, seller: &str, status| {
-        x2_ui::facade::ListingView::new(id, price, cur, seller, status)
+        exilium_ui::facade::ListingView::new(id, price, cur, seller, status)
             .with_item_name("Ornate Belt")
             .with_ilvl(80)
             .with_whisper(format!(
@@ -435,17 +435,17 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
     };
 
     let listings = vec![
-        mk("l1", 12.0, "exalted", "Nerissa", x2_ui::facade::ListingStatus::Online),
-        mk("l2", 15.0, "exalted", "Kalandra", x2_ui::facade::ListingStatus::Afk),
-        mk("l3", 2.0, "divine", "Weylin", x2_ui::facade::ListingStatus::Online),
-        mk("l4", 2.5, "divine", "Alchmist", x2_ui::facade::ListingStatus::Online),
+        mk("l1", 12.0, "exalted", "Nerissa", exilium_ui::facade::ListingStatus::Online),
+        mk("l2", 15.0, "exalted", "Kalandra", exilium_ui::facade::ListingStatus::Afk),
+        mk("l3", 2.0, "divine", "Weylin", exilium_ui::facade::ListingStatus::Online),
+        mk("l4", 2.5, "divine", "Alchmist", exilium_ui::facade::ListingStatus::Online),
     ];
 
-    let trade = x2_ui::facade::NullTradeBackend::with_listings(listings);
-    let game = x2_ui::facade::NullGameBackend::new();
+    let trade = exilium_ui::facade::NullTradeBackend::with_listings(listings);
+    let game = exilium_ui::facade::NullGameBackend::new();
     let craft = CraftEngine::new(Arc::clone(&data));
 
-    let mut app = x2_ui::ExchangeApp::new(
+    let mut app = exilium_ui::ExchangeApp::new(
         Arc::new(trade.clone()),
         Box::new(craft),
         Box::new(game),
@@ -455,10 +455,10 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
     let prefs = app.settings.prefs();
     app.price.model.set_item(demo_item, &prefs);
     let _ = app.price.model.search(&trade);
-    app.set_state(x2_ui::WindowState::PriceCheck);
+    app.set_state(exilium_ui::WindowState::PriceCheck);
 
     if open_crafting {
-        app.apply_actions(vec![x2_ui::UiAction::ShowCrafting]);
+        app.apply_actions(vec![exilium_ui::UiAction::ShowCrafting]);
         #[cfg(feature = "crafting")]
         if let Some(tab) = app.crafting.as_mut() {
             if let Some(idx) = tab.methods.iter().position(|m| m == "Exalted Orb") {
@@ -477,10 +477,10 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
         app.watchlist.add_from_item(&item, &prefs, Some(3.0));
         app.watchlist.add_query(
             "Chaos Orb",
-            x2_data::TradeQuery::from_item(&x2_data::Item {
+            exilium_data::TradeQuery::from_item(&exilium_data::Item {
                 base: "chaos".into(),
                 ilvl: 1,
-                rarity: x2_data::Rarity::Currency,
+                rarity: exilium_data::Rarity::Currency,
                 quality: 0,
                 sockets: vec![],
                 mods: vec![],
@@ -493,10 +493,10 @@ fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
         if let Some(first_id) = app.watchlist.items.first().map(|w| w.id.clone()) {
             let _ = app.watchlist.apply_results(&first_id, &listings, "12:42 UTC");
         }
-        app.set_state(x2_ui::WindowState::Watchlist);
+        app.set_state(exilium_ui::WindowState::Watchlist);
     }
 
-    x2_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
+    exilium_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
 }
 
 #[cfg(test)]
@@ -507,7 +507,7 @@ mod tests {
     fn inspect_and_craft_cli_paths_work() {
         let fixture = include_str!("../../game/tests/fixtures/rare_belt_ctrlc.txt");
         let mut item = parse_item(fixture).unwrap();
-        assert_eq!(item.rarity, x2_data::Rarity::Rare);
+        assert_eq!(item.rarity, exilium_data::Rarity::Rare);
         assert!(item.flags.corrupted, "fixture is a corrupted item");
         // Corrupted items reject currency; the parser keeps the flag, the
         // emulator enforces it. Clear it to exercise a normal slam.
@@ -515,11 +515,11 @@ mod tests {
 
         let data = data::load().unwrap();
         let engine = CraftEngine::new(data);
-        let mut state = x2_ui::facade::ItemState::new(item);
+        let mut state = exilium_ui::facade::ItemState::new(item);
         {
-            use x2_ui::facade::CraftBackend;
+            use exilium_ui::facade::CraftBackend;
             let changes = engine
-                .apply_method(&mut state, "Exalted Orb", &x2_ui::facade::MethodParams::default())
+                .apply_method(&mut state, "Exalted Orb", &exilium_ui::facade::MethodParams::default())
                 .unwrap();
             assert!(!changes.is_empty());
         }

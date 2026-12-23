@@ -1,6 +1,6 @@
 # data-pipeline
 
-Turns a community PoE2 data dump into the seed files consumed by `x2-data`
+Turns a community PoE2 data dump into the seed files consumed by `exilium-data`
 (`crates/data/seeds/*.json`). The Rust crate only reads those four files — this
 script is what fills them, so every number in the seeds has a documented
 upstream source.
@@ -60,7 +60,7 @@ extension (implicits, drop level, sockets).
   perfect-essence pools (~1600 mods in the dump) are a next step.
 - Multi-range mods (e.g. `Belts/ThornsPhysicalDamage`: min *and* max thorns)
   are skipped because `ModTier` has a single `min`/`max`; they need a schema
-  change in `x2-data` first.
+  change in `exilium-data` first.
 - Rune-sourced mods (`Rune_*` ids) and tablet mods are excluded from the
   curated selection.
 - Locale entries are English only; other client languages need the game's

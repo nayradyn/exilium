@@ -540,7 +540,7 @@ mod rdev_backend {
             let down: Arc<Mutex<Vec<RKey>>> = Arc::new(Mutex::new(Vec::new()));
 
             thread::Builder::new()
-                .name("x2-hotkeys".into())
+                .name("exilium-hotkeys".into())
                 .spawn(move || {
                     let _ = rdev::listen(move |event: Event| {
                         if stop.load(Ordering::Relaxed) {

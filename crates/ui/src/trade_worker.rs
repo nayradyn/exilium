@@ -8,7 +8,7 @@
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
 
-use x2_data::TradeQuery;
+use exilium_data::TradeQuery;
 
 use crate::facade::{HistoryPoint, ListingView, TradeBackend, UiError};
 
@@ -62,7 +62,7 @@ impl TradeWorker {
         let (tx, job_rx) = channel::<Job>();
         let (event_tx, rx) = channel::<TradeEvent>();
         std::thread::Builder::new()
-            .name("x2-trade".to_owned())
+            .name("exilium-trade".to_owned())
             .spawn(move || {
                 while let Ok(job) = job_rx.recv() {
                     let event = match job {

@@ -16,7 +16,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 use rand::RngCore;
-use x2_data::{GameData, Item, Rarity};
+use exilium_data::{GameData, Item, Rarity};
 
 use crate::calculator::RequirementSet;
 use crate::emulator::{MethodRegistry, Params};

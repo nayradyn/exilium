@@ -217,9 +217,9 @@ throttles to ~1 req/s and retries 429 with backoff, honouring `Retry-After`.
 
 Both forms match what EE2's `makeTradeLink()` produces.
 
-## Mapping table (x2-trade ↔ API)
+## Mapping table (exilium-trade ↔ API)
 
-| x2 model | API representation |
+| exilium model | API representation |
 |---|---|
 | `GroupKind::And` | `"type":"and"` |
 | `GroupKind::Count(n)` | `"type":"count","value":{"min":n}` |

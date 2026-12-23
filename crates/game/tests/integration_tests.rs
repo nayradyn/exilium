@@ -5,13 +5,13 @@ use std::str::FromStr;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
-use x2_game::hotkey::{
+use exilium_game::hotkey::{
     default_backend, HotkeyConfig, HotkeyError, HotkeyRegistry, KeyCombo,
     ACTION_HIDEOUT, ACTION_PRICE_CHECK, ACTION_STICKY_PRICE_CHECK, ACTION_WIDGET_OVERLAY,
     ACTION_WIKI_LOOKUP,
 };
-use x2_game::reader::offsets::OffsetTable;
-use x2_game::{ClipboardReader, GameError, GameReader, LocaleMap, NullReader};
+use exilium_game::reader::offsets::OffsetTable;
+use exilium_game::{ClipboardReader, GameError, GameReader, LocaleMap, NullReader};
 
 fn combo(s: &str) -> KeyCombo {
     KeyCombo::from_str(s).unwrap()
@@ -212,7 +212,7 @@ fn registry_save_and_load_file() {
 
     static COUNTER: AtomicUsize = AtomicUsize::new(0);
     let path = std::env::temp_dir().join(format!(
-        "x2-game-hotkeys-{}-{}.json",
+        "exilium-game-hotkeys-{}-{}.json",
         std::process::id(),
         COUNTER.fetch_add(1, Ordering::Relaxed)
     ));
@@ -295,7 +295,7 @@ fn clipboard_reader_calls_source_per_query() {
     });
     let first = reader.hovered_item().unwrap().unwrap();
     let second = reader.hovered_item().unwrap().unwrap();
-    assert_eq!(first.rarity, x2_data::Rarity::Currency);
+    assert_eq!(first.rarity, exilium_data::Rarity::Currency);
     assert_eq!(first.base, "exalted_orb");
     assert_eq!(second.base, "exalted_orb");
     assert_eq!(calls.load(Ordering::SeqCst), 2);

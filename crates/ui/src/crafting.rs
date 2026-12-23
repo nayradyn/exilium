@@ -15,7 +15,7 @@
 //! defers mutations that would conflict with egui borrows until after the
 //! window closure.
 
-use x2_data::Item;
+use exilium_data::Item;
 
 use crate::actions::UiAction;
 use crate::facade::{
@@ -435,7 +435,7 @@ impl CraftingTab {
         let base_name = crate::price_check::prettify_base(&self.item.item.base);
         let rarity = self.item.item.rarity;
 
-        egui::Window::new("Exiled Exchange RS — Crafting")
+        egui::Window::new("Exilium — Crafting")
             .title_bar(false)
             .collapsible(false)
             .resizable(true)
@@ -805,7 +805,7 @@ mod tests {
     };
     use crate::settings::SettingsModel;
     use crate::test_support;
-    use x2_data::{Item, Rarity};
+    use exilium_data::{Item, Rarity};
 
     struct FailingCraft;
     impl CraftBackend for FailingCraft {
@@ -1154,7 +1154,7 @@ mod tests {
     }
 
     #[test]
-    fn rarity_check_uses_x2_data_is_craftable() {
+    fn rarity_check_uses_exilium_data_is_craftable() {
         let mut item = test_support::magic_item();
         item.rarity = Rarity::Unique;
         assert!(!is_eligible(&item));

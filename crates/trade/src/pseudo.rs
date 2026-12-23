@@ -11,7 +11,7 @@
 //! Multi-element mods carry a weight: "+3% to all Elemental Resistances"
 //! contributes 3 points to the elemental total (mirroring EE2).
 
-use x2_data::StatFilter;
+use exilium_data::StatFilter;
 
 use crate::stats;
 
@@ -268,8 +268,8 @@ pub fn fold_stat_filters(filters: &[StatFilter], rules: &[PseudoRule]) -> Vec<St
 
 /// Fold one stat group's filters (returns a new group with the same kind and
 /// target).
-pub fn fold_group(group: &x2_data::StatGroup, rules: &[PseudoRule]) -> x2_data::StatGroup {
-    x2_data::StatGroup {
+pub fn fold_group(group: &exilium_data::StatGroup, rules: &[PseudoRule]) -> exilium_data::StatGroup {
+    exilium_data::StatGroup {
         kind: group.kind,
         target: group.target,
         filters: fold_stat_filters(&group.filters, rules),
@@ -279,7 +279,7 @@ pub fn fold_group(group: &x2_data::StatGroup, rules: &[PseudoRule]) -> x2_data::
 #[cfg(test)]
 mod tests {
     use super::*;
-    use x2_data::{GroupKind, StatGroup};
+    use exilium_data::{GroupKind, StatGroup};
 
     fn f(stat: &str, min: Option<f64>, max: Option<f64>) -> StatFilter {
         StatFilter {

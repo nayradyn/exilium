@@ -1,12 +1,12 @@
 [package]
-name = "x2-ui"
+name = "exilium-ui"
 version = "0.1.0"
 edition = "2021"
-description = "egui/winit transparent overlay UI for Exiled Exchange RS (price check, crafting tab, widgets, settings)"
+description = "egui/winit transparent overlay UI for Exilium (price check, crafting tab, widgets, settings)"
 license = "MIT"
 
 [dependencies]
-x2-data = { path = "../data" }
+exilium-data = { path = "../data" }
 eframe = { version = "0.32", default-features = false, features = [
     "glow",
     "x11",

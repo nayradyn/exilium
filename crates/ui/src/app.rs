@@ -183,7 +183,7 @@ impl ExchangeApp {
         }
         let interval = Duration::from_secs(self.watchlist.interval_secs.max(30));
         self.watch_poll_due = Instant::now() + interval;
-        let queries: Vec<(String, x2_data::TradeQuery)> = self
+        let queries: Vec<(String, exilium_data::TradeQuery)> = self
             .watchlist
             .enabled_items()
             .map(|w| (w.id.clone(), w.query.clone()))
@@ -467,7 +467,7 @@ impl ExchangeApp {
 pub fn run_native(app: ExchangeApp) -> eframe::Result {
     let options = native_options(OverlayWindowFlags::for_state(app.state));
     eframe::run_native(
-        "Exiled Exchange RS",
+        "Exilium",
         options,
         Box::new(move |_cc| Ok(Box::new(app))),
     )
@@ -555,7 +555,7 @@ mod tests {
             !app.price.model.busy
         });
         assert_eq!(app.price.model.item.as_ref().unwrap().base, "ornate_belt");
-        assert_eq!(app.price.model.query.as_ref().unwrap().rarity, Some(x2_data::Rarity::Rare));
+        assert_eq!(app.price.model.query.as_ref().unwrap().rarity, Some(exilium_data::Rarity::Rare));
         assert_eq!(app.price.model.listings.len(), 2);
         assert_eq!(app.price.model.listings[0].seller, "bob", "cheapest first");
     }
@@ -591,7 +591,7 @@ mod tests {
         app.handle_hotkey(HotkeyAction::PriceCheck);
         wait_until(|| trade.search_calls() == 1);
         assert_eq!(app.state, WindowState::PriceCheck);
-        assert_eq!(app.price.model.item.unwrap().rarity, x2_data::Rarity::Magic);
+        assert_eq!(app.price.model.item.unwrap().rarity, exilium_data::Rarity::Magic);
     }
 
     #[test]

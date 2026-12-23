@@ -1,9 +1,9 @@
-//! x2-craft — PoE2 crafting engine (calculator / emulator / simulator).
+//! exilium-craft — PoE2 crafting engine (calculator / emulator / simulator).
 //!
 //! Ported conceptually from Craft of Exile 2:
 //! - [`calculator`]: requirement groups (all/any/not), mod-pool odds, exact
 //!   closed-form probabilities and expected currency cost for slam strategies.
-//! - [`emulator`]: a state machine over [`x2_data::Item`] with undo history and a
+//! - [`emulator`]: a state machine over [`exilium_data::Item`] with undo history and a
 //!   data-driven [`emulator::MethodRegistry`] of crafting methods.
 //! - [`methods`]: the built-in PoE2 method table (orbs, quality, sockets, stubs).
 //! - [`simulator`]: directed-graph routes, seeded mass trials, route outcome

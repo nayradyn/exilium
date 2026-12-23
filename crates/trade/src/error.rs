@@ -1,4 +1,4 @@
-//! Error types for `x2-trade`.
+//! Error types for `exilium-trade`.
 
 use thiserror::Error;
 

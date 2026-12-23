@@ -1,4 +1,4 @@
-//! x2-ui — egui overlay UI for Exiled Exchange RS.
+//! exilium-ui — egui overlay UI for Exilium.
 //!
 //! Windowing (price check, crafting tab, widgets strip, settings) is drawn
 //! against the facade traits in [`facade`]; this crate never talks to the
@@ -45,7 +45,7 @@ pub use widgets::WidgetsOverlay;
 /// True only when the crate was built with the `crafting` feature **and** the
 /// item is Magic or Rare (the rarities PoE2 crafting currency applies to).
 /// Without the feature the crafting module is not even compiled in.
-pub fn crafting_tab_visible(item: &x2_data::Item) -> bool {
+pub fn crafting_tab_visible(item: &exilium_data::Item) -> bool {
     #[cfg(feature = "crafting")]
     {
         crafting::is_eligible(item)

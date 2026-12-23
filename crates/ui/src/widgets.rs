@@ -33,7 +33,7 @@ impl WidgetsOverlay {
             return actions;
         }
 
-        egui::Window::new("Exiled Exchange RS — Widgets")
+        egui::Window::new("Exilium — Widgets")
             .title_bar(false)
             .collapsible(false)
             .resizable(false)

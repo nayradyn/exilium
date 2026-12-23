@@ -5,7 +5,7 @@
 //! without an egui context; [`SettingsWindow::draw`] only renders widgets.
 
 use serde::{Deserialize, Serialize};
-use x2_data::SellerStatus;
+use exilium_data::SellerStatus;
 
 use crate::actions::UiAction;
 use crate::facade::UiError;
@@ -228,7 +228,7 @@ impl SettingsWindow {
     /// Draw the settings window. Returns navigation intents for the app shell.
     pub fn draw(&mut self, ctx: &egui::Context, model: &mut SettingsModel) -> Vec<UiAction> {
         let mut actions = Vec::new();
-        egui::Window::new("Exiled Exchange RS — Settings")
+        egui::Window::new("Exilium — Settings")
             .title_bar(false)
             .collapsible(false)
             .resizable(true)

@@ -18,7 +18,7 @@ pub mod memory;
 
 use std::sync::Arc;
 
-use x2_data::Item;
+use exilium_data::Item;
 
 use crate::error::Result;
 use crate::parser::{parse_clipboard, LocaleMap};
@@ -78,7 +78,7 @@ impl ClipboardReader {
         }
     }
 
-    /// Reader over fixed text (tests, CLI `x2 inspect <clip>`).
+    /// Reader over fixed text (tests, CLI `exilium inspect <clip>`).
     pub fn from_text(text: impl Into<String>) -> Self {
         let text = text.into();
         Self::new(move || Some(text.clone()))

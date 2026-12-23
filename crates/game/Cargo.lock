@@ -333,7 +333,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "x2-data"
+name = "exilium-data"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -342,7 +342,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "x2-game"
+name = "exilium-game"
 version = "0.1.0"
 dependencies = [
  "rdev",
@@ -350,7 +350,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
- "x2-data",
+ "exilium-data",
 ]
 
 [[package]]

@@ -26,7 +26,7 @@
 //! so trade queries still work before a locale table is loaded.
 //!
 //! Base / item ids: `Item::base` is the slug of the displayed base type
-//! (`"Ornate Belt" -> "ornate_belt"`), matching the seed ids in `x2-data`.
+//! (`"Ornate Belt" -> "ornate_belt"`), matching the seed ids in `exilium-data`.
 //!
 //! Known limitations (documented, deterministic):
 //! - Unique flavour-text lines are indistinguishable from numberless modifiers
@@ -45,7 +45,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use regex::Regex;
-use x2_data::{Item, ItemFlags, ModRoll, Rarity, SocketGroup};
+use exilium_data::{Item, ItemFlags, ModRoll, Rarity, SocketGroup};
 
 use crate::error::{GameError, Result};
 use sockets::parse_sockets;

@@ -5,7 +5,7 @@
 //! soul cores go into `S` sockets; colour is reported as White with
 //! `meta = Some("socket")`).
 
-use x2_data::{Socket, SocketColor, SocketGroup};
+use exilium_data::{Socket, SocketColor, SocketGroup};
 
 pub fn parse_sockets(spec: &str) -> SocketGroup {
     let mut groups = Vec::new();

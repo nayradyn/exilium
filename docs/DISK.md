@@ -36,8 +36,8 @@ It prints `df -h` for the repo mount, a per-store table, the total, and a
  component                                        size of budget
  target/ (workspace)                          964.9 MB       6.7%
  crates/*/target (0 dirs)                          0 B       0.0%
- $CARGO_HOME (/root/.cargo)                   244.6 MB       1.7%
- $RUSTUP_HOME (/root/.rustup)                 856.2 MB       6.0%
+ $CARGO_HOME (~/.cargo)                       244.6 MB       1.7%
+ $RUSTUP_HOME (~/.rustup)                     856.2 MB       6.0%
  TOTAL ARTIFACTS                               2.02 GB      14.4%
  VERDICT: PASS — 11.98 GB of artifact headroom left
 ```
@@ -61,7 +61,7 @@ scripts/disk_guard.sh --clean
 
 1. `cargo clean` in the workspace (removes `target/`),
 2. removes every `crates/*/target/`,
-3. prunes stale git worktrees under `${XDG_CACHE_HOME:-~/.cache}/x2-scratch`
+3. prunes stale git worktrees under `${XDG_CACHE_HOME:-~/.cache}/exilium-scratch`
    (older than `STALE_WORKTREE_HOURS`, default 24) and runs `git worktree prune`,
 4. re-measures and prints what was freed.
 
@@ -81,7 +81,7 @@ scripts/disk_guard.sh --enforce
 
 1. Run `scripts/disk_guard.sh --check` **before** starting a build. If it is
    already `WARN` or `FAIL`, run `--clean` first.
-2. Build from the workspace root (`cargo test --workspace`, `cargo build -p x2`).
+2. Build from the workspace root (`cargo test --workspace`, `cargo build -p exilium`).
    Never `cd crates/<x> && cargo build` — that creates `crates/<x>/target/`.
 3. Run `scripts/disk_guard.sh --check` after the build and `--clean` when you
    are done with the artifacts. A long-lived `target/` is dead weight between

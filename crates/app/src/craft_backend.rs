@@ -1,4 +1,4 @@
-//! Adapter: the `x2-craft` engine behind the `x2-ui` [`CraftBackend`] facade.
+//! Adapter: the `exilium-craft` engine behind the `exilium-ui` [`CraftBackend`] facade.
 //!
 //! Mapping notes (the honest model):
 //! * `calculator_prefill` lists one AND group built from the item's current
@@ -15,12 +15,12 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use x2_craft::calculator::{Calculator, Condition, ModTarget, ReqGroup, RequirementSet};
-use x2_craft::emulator::{EmulatorState, ItemChange, MethodDef, MethodRegistry, Params};
-use x2_craft::pool::{open_slots, PoolOptions};
-use x2_craft::simulator::{SimAction, SimEdge, SimNode, Simulator, SimulatorSpec, TrialOutcome};
-use x2_data::{GameData, Item};
-use x2_ui::facade::{
+use exilium_craft::calculator::{Calculator, Condition, ModTarget, ReqGroup, RequirementSet};
+use exilium_craft::emulator::{EmulatorState, ItemChange, MethodDef, MethodRegistry, Params};
+use exilium_craft::pool::{open_slots, PoolOptions};
+use exilium_craft::simulator::{SimAction, SimEdge, SimNode, Simulator, SimulatorSpec, TrialOutcome};
+use exilium_data::{GameData, Item};
+use exilium_ui::facade::{
     BucketView, CalcRequest, CalcResultView, CalcView, ChangeView, CraftBackend, ItemState,
     MethodParams, ReqGroupView, ReqKind, SimResultView, SimSpec, StatReqView, UiError,
 };
@@ -100,7 +100,7 @@ fn data_stat(data: &GameData, stat: &str) -> String {
 }
 
 // ---------------------------------------------------------------------------
-// Requirement mapping (UI views <-> x2-craft conditions)
+// Requirement mapping (UI views <-> exilium-craft conditions)
 // ---------------------------------------------------------------------------
 
 fn view_group_conditions(data: &GameData, group: &ReqGroupView) -> Vec<Condition> {
@@ -267,7 +267,7 @@ impl CraftBackend for CraftEngine {
             methods: self.method_names(),
             base_cost: None,
             notes: vec![format!(
-                "x2-craft engine: {} mod(s) on the item, {} open prefix / {} open suffix slot(s).",
+                "exilium-craft engine: {} mod(s) on the item, {} open prefix / {} open suffix slot(s).",
                 item.mods.len(),
                 open.prefix,
                 open.suffix
@@ -447,7 +447,7 @@ impl CraftBackend for CraftEngine {
 
         let mut notes = vec![
             format!(
-                "x2-craft simulator: {total} seeded trials (seed {seed}), node repeats `{method_name}` up to {} step(s).",
+                "exilium-craft simulator: {total} seeded trials (seed {seed}), node repeats `{method_name}` up to {} step(s).",
                 spec.max_steps
             ),
             if has_target {
@@ -478,7 +478,7 @@ impl CraftBackend for CraftEngine {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use x2_data::{ItemFlags, ModRoll, Rarity};
+    use exilium_data::{ItemFlags, ModRoll, Rarity};
 
     fn data() -> Arc<GameData> {
         let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))

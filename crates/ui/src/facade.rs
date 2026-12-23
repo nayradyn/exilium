@@ -1,19 +1,19 @@
-//! Facade traits and view structs: the only surface through which `x2-ui`
+//! Facade traits and view structs: the only surface through which `exilium-ui`
 //! talks to the rest of the application.
 //!
-//! `x2-ui` is deliberately ignorant of `x2-trade`, `x2-craft` and `x2-game`
+//! `exilium-ui` is deliberately ignorant of `exilium-trade`, `exilium-craft` and `exilium-game`
 //! so it compiles and tests standalone. The app crate owns the real backends
 //! and maps their domain types onto the serde-friendly `*View` structs here:
 //!
 //! | Real type (app crate)                 | UI view type           |
 //! |---------------------------------------|------------------------|
-//! | `x2_trade::Listing`                   | [`ListingView`]        |
-//! | `x2_trade::history::PricePoint`       | [`HistoryPoint`]       |
-//! | `x2_craft::calculator::CalcOutcome`   | [`CalcView`] / [`CalcResultView`] |
-//! | `x2_craft::emulator::ItemSnapshot`    | [`ItemState`]          |
-//! | `x2_craft::emulator::Change`          | [`ChangeView`]         |
-//! | `x2_craft::simulator::Summary`        | [`SimResultView`]      |
-//! | `x2_game::GameReader`                 | [`GameBackend`]        |
+//! | `exilium_trade::Listing`                   | [`ListingView`]        |
+//! | `exilium_trade::history::PricePoint`       | [`HistoryPoint`]       |
+//! | `exilium_craft::calculator::CalcOutcome`   | [`CalcView`] / [`CalcResultView`] |
+//! | `exilium_craft::emulator::ItemSnapshot`    | [`ItemState`]          |
+//! | `exilium_craft::emulator::Change`          | [`ChangeView`]         |
+//! | `exilium_craft::simulator::Summary`        | [`SimResultView`]      |
+//! | `exilium_game::GameReader`                 | [`GameBackend`]        |
 //!
 //! [`NullTradeBackend`], [`NullCraftBackend`] and [`NullGameBackend`] are
 //! deterministic in-memory stand-ins used by unit tests (and by the demo
@@ -25,7 +25,7 @@ use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
-use x2_data::{Item, TradeQuery};
+use exilium_data::{Item, TradeQuery};
 
 use crate::hotkeys::HotkeyAction;
 
@@ -94,7 +94,7 @@ impl fmt::Display for ListingStatus {
 
 /// One trade listing as the results table renders it.
 ///
-/// Integration: map `x2-trade`'s listing type onto this (price in the listing's
+/// Integration: map `exilium-trade`'s listing type onto this (price in the listing's
 /// currency, seller account name, presence, the ready-to-paste whisper text and
 /// an optional wiki link for the item name).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -215,7 +215,7 @@ pub struct HistoryPoint {
 // ---------------------------------------------------------------------------
 
 /// Mutable emulator state. Integration: `ItemState` wraps (or is mapped from)
-/// `x2-craft`'s emulator snapshot; `revision` bumps on every applied method and
+/// `exilium-craft`'s emulator snapshot; `revision` bumps on every applied method and
 /// is what the emulator history uses as its change marker.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ItemState {
@@ -533,8 +533,8 @@ impl SimResultView {
 // Backend traits
 // ---------------------------------------------------------------------------
 
-/// Trade search facade. Integration maps `TradeQuery` onto the x2-trade query
-/// builder and `x2_trade::Listing` onto [`ListingView`].
+/// Trade search facade. Integration maps `TradeQuery` onto the exilium-trade query
+/// builder and `exilium_trade::Listing` onto [`ListingView`].
 pub trait TradeBackend: Send + Sync {
     /// Run a search; may return listings in any order (the UI sorts by price
     /// when `query.sort_by_price` is set).
@@ -545,7 +545,7 @@ pub trait TradeBackend: Send + Sync {
 }
 
 /// Crafting facade (calculator / emulator / simulator). Integration maps each
-/// method onto the corresponding x2-craft entry point.
+/// method onto the corresponding exilium-craft entry point.
 pub trait CraftBackend: Send + Sync {
     /// Initial calculator state for an item (groups, open affixes, methods).
     fn calculator_prefill(&self, item: &Item) -> CalcView;
@@ -575,7 +575,7 @@ pub trait CraftBackend: Send + Sync {
 pub type HotkeyCallback = Box<dyn Fn(HotkeyAction) + Send + Sync + 'static>;
 
 /// Game facade: global hotkeys and "what is under the cursor".
-/// Integration wraps `x2-game`'s hotkey registry and `GameReader`.
+/// Integration wraps `exilium-game`'s hotkey registry and `GameReader`.
 pub trait GameBackend: Send + Sync {
     /// Register the UI's hotkey callback. Implementations may call it from any
     /// thread.
@@ -684,7 +684,7 @@ struct CraftLog {
 /// (`1/(1+n)` odds, `100*(1+n)` cost, flagged in `notes`), `apply_method` only
 /// bumps [`ItemState::revision`] and records a synthetic change, and
 /// `simulate` returns a fixed 50% success distribution. Real odds/costs come
-/// from the `x2-craft` backend wired in the app crate.
+/// from the `exilium-craft` backend wired in the app crate.
 pub struct NullCraftBackend {
     methods: Vec<String>,
     log: Mutex<CraftLog>,
@@ -977,7 +977,7 @@ mod tests {
         let found = backend.search(&query).unwrap();
         assert_eq!(found, listings);
         assert_eq!(backend.search_calls(), 1);
-        assert_eq!(backend.last_query().unwrap().rarity, Some(x2_data::Rarity::Rare));
+        assert_eq!(backend.last_query().unwrap().rarity, Some(exilium_data::Rarity::Rare));
         assert!(backend.history(&query, 30).unwrap().is_empty());
         assert_eq!(backend.last_history_limit(), Some(30));
     }

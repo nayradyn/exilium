@@ -3,7 +3,7 @@
 use super::*;
 use crate::parser::links::{classify_clipboard, parse_clipboard, ClipboardContent};
 use crate::parser::sockets::parse_sockets;
-use x2_data::{Rarity, SocketColor};
+use exilium_data::{Rarity, SocketColor};
 
 fn fixture(name: &str) -> String {
     let path = format!(

@@ -8,7 +8,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use x2_data::{Item, TradeQuery};
+use exilium_data::{Item, TradeQuery};
 
 use crate::facade::ListingView;
 use crate::settings::QueryPrefs;
@@ -239,7 +239,7 @@ impl WatchlistWindow {
         prefs: &QueryPrefs,
     ) -> Vec<crate::actions::UiAction> {
         let mut actions = Vec::new();
-        egui::Window::new("Exiled Exchange RS — Watchlist")
+        egui::Window::new("Exilium — Watchlist")
             .title_bar(false)
             .collapsible(false)
             .resizable(true)
@@ -355,7 +355,7 @@ mod tests {
         QueryPrefs {
             league: "Standard".into(),
             price_currency: "chaos".into(),
-            seller_status: x2_data::SellerStatus::Any,
+            seller_status: exilium_data::SellerStatus::Any,
         }
     }
 
@@ -365,7 +365,7 @@ mod tests {
         let item = crate::test_support::rare_item();
         let watch = model.add_from_item(&item, &prefs(), Some(50.0));
         assert_eq!(watch.label, "Ornate Belt (ilvl 68)");
-        assert_eq!(watch.query.rarity, Some(x2_data::Rarity::Rare));
+        assert_eq!(watch.query.rarity, Some(exilium_data::Rarity::Rare));
         assert_eq!(watch.query.league, "Standard");
         assert_eq!(watch.max_price, Some(50.0));
         assert!(model.dirty);

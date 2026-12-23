@@ -1,4 +1,4 @@
-# Exiled Exchange RS — Guide
+# Exilium — Guide
 
 A native Rust companion for **Path of Exile 2**: price checks from a global hotkey, live
 trade-site search, and an optional crafting engine modelled on Craft of Exile 2. One
@@ -24,41 +24,41 @@ binary, no Electron, ~9 MB release build.
 
 | Feature | Crate | Notes |
 |---|---|---|
-| Global hotkeys (Ctrl+D price check, Ctrl+Alt+D sticky, Ctrl+O settings, Shift+Space widgets, Alt+W wiki, F5 hideout) | `x2-game` | Rebindable; in-window fallback keys when no OS hook |
-| Item capture | `x2-game` | Clipboard parsing works today; memory-reader mechanism behind a trait |
-| Trade-site search | `x2-trade` | Official `api/trade2` client, throttled, retrying |
-| Overlay UI | `x2-ui` | egui/eframe, transparent always-on-top |
-| Price checks, sticky mode, whisper copy | `x2-ui` | Cheapest-first listing table |
-| Crafting calculator / emulator / simulator | `x2-craft` | Opt-in via the `crafting` feature |
-| Watchlist + price alerts | `x2-ui` | Background polling on the trade worker |
+| Global hotkeys (Ctrl+D price check, Ctrl+Alt+D sticky, Ctrl+O settings, Shift+Space widgets, Alt+W wiki, F5 hideout) | `exilium-game` | Rebindable; in-window fallback keys when no OS hook |
+| Item capture | `exilium-game` | Clipboard parsing works today; memory-reader mechanism behind a trait |
+| Trade-site search | `exilium-trade` | Official `api/trade2` client, throttled, retrying |
+| Overlay UI | `exilium-ui` | egui/eframe, transparent always-on-top |
+| Price checks, sticky mode, whisper copy | `exilium-ui` | Cheapest-first listing table |
+| Crafting calculator / emulator / simulator | `exilium-craft` | Opt-in via the `crafting` feature |
+| Watchlist + price alerts | `exilium-ui` | Background polling on the trade worker |
 | Build planner (PoB-lite) | `crates/planner` (branch) | Experimental, not merged |
 
 ## Architecture
 
 ```
-x2-data  ──▶ x2-craft ──┐
-   │  └───▶ x2-trade ──┤
-   └──────▶ x2-game ───┴──▶ x2-ui ──▶ x2 (binary)
+exilium-data  ──▶ exilium-craft ──┐
+   │  └───▶ exilium-trade ──┤
+   └──────▶ exilium-game ───┴──▶ exilium-ui ──▶ exilium (binary)
 ```
 
-- **`x2-data`** — the shared contract: `Item`, `ModRoll`, `ModDef`/`ModTier`, `BaseDef`,
+- **`exilium-data`** — the shared contract: `Item`, `ModRoll`, `ModDef`/`ModTier`, `BaseDef`,
   `CurrencyDef`, `TradeQuery`/`StatGroup`/`StatFilter`, plus a JSON seed loader
   (82 bases, 70 mods with 458 tiers, 42 currencies, 70 locale entries).
-- **`x2-craft`** — mod-pool resolution (weights, tiers, slot caps), the slam-odds dynamic
+- **`exilium-craft`** — mod-pool resolution (weights, tiers, slot caps), the slam-odds dynamic
   program, the emulator (state machine with undo history) and a seeded Monte-Carlo
   simulator. Crafting methods are data-driven entries in a `MethodRegistry`, so a new orb
   is a registration, not a code change in the engine.
-- **`x2-trade`** — official trade-site client (`POST /api/trade2/search/{league}`,
+- **`exilium-trade`** — official trade-site client (`POST /api/trade2/search/{league}`,
   `GET /api/trade2/fetch/...`), query serialization, pseudo-stat folding, stat-id table,
   price conversion, deeplinks, price-history trait. See `crates/trade/docs/API.md` for
   captured request/response shapes.
-- **`x2-game`** — tooltip and clipboard parsers (structured `Ctrl+C`, human tooltip,
+- **`exilium-game`** — tooltip and clipboard parsers (structured `Ctrl+C`, human tooltip,
   advanced `{…}` modifier headers with tiers), hotkey registry with JSON rebinding,
   `GameReader` trait, `MemorySource` + pointer-chain resolver (mock-tested).
-- **`x2-ui`** — every window plus the app state machine (`Hidden`, `PriceCheck`, `Sticky`,
+- **`exilium-ui`** — every window plus the app state machine (`Hidden`, `PriceCheck`, `Sticky`,
   `Settings`, `Crafting`, `Watchlist`). It never touches the network or the game directly:
   it talks to `TradeBackend`, `CraftBackend`, `GameBackend` facades.
-- **`x2` (binary)** — config, backends wiring, CLI, window launch.
+- **`exilium` (binary)** — config, backends wiring, CLI, window launch.
 
 **Threading.** The UI thread draws; a `TradeWorker` thread performs searches, watchlist
 polls and history requests and returns results over a channel. Slow responses cannot
@@ -68,12 +68,12 @@ into a channel.
 ## Getting started
 
 ```bash
-cargo build --release -p x2      # ~9 MB binary in target/release/x2
-./target/release/x2              # launch the overlay
+cargo build --release -p exilium      # ~9 MB binary in target/release/exilium
+./target/release/exilium              # launch the overlay
 ```
 
 First price check: copy an item in game (`Ctrl+C`), then press the hotkey (or run
-`x2 search item.txt` from the CLI). The overlay opens with the parsed item, the derived
+`exilium search item.txt` from the CLI). The overlay opens with the parsed item, the derived
 trade query and the cheapest listings.
 
 First craft: with the crafting feature built in, open a Magic/Rare item in the overlay and
@@ -83,22 +83,22 @@ open prefix/suffix slots.
 ## CLI reference
 
 ```
-x2                                   launch the overlay (needs a display)
-x2 inspect <file|->                  parse PoE2 item text to JSON (use - for stdin)
-x2 stats                             game-data summary (bases, mods, currencies)
-x2 methods                           list crafting methods with currency + description
-x2 craft <file|-> --method <m> [--seed N]
+exilium                                   launch the overlay (needs a display)
+exilium inspect <file|->                  parse PoE2 item text to JSON (use - for stdin)
+exilium stats                             game-data summary (bases, mods, currencies)
+exilium methods                           list crafting methods with currency + description
+exilium craft <file|-> --method <m> [--seed N]
                                      apply one crafting method in the emulator
-x2 search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
+exilium search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
                                      live trade-site search, cheapest first
-x2 config [path|show|init]           config location / contents / create defaults
-x2 version
+exilium config [path|show|init]           config location / contents / create defaults
+exilium version
 ```
 
 Example:
 
 ```bash
-$ x2 craft /tmp/belt.txt --method "Exalted Orb" --seed 3
+$ exilium craft /tmp/belt.txt --method "Exalted Orb" --seed 3
 method: Exalted Orb, revision: 1
   mod      — -> local_accuracy_rating 74  (mod added: local_accuracy_rating +74 (tier 8))
 ```
@@ -106,7 +106,7 @@ method: Exalted Orb, revision: 1
 ## Price checks and trade search
 
 1. **Capture** — `GameReader::hovered_item()` (memory) or the clipboard reader parses the
-   item text into `x2_data::Item`.
+   item text into `exilium_data::Item`.
 2. **Query** — `TradeQuery::from_item` builds rarity, ilvl ±2, quality and one AND group
    of the item's mods; user preferences override league, currency and seller status.
 3. **Stat ids** — parsed slugs (`to_fire_resistance`), seed ids
@@ -154,8 +154,8 @@ result says so and the cost is 0 (odds are unaffected).
 
 ## Configuration
 
-`config.json` lives at `$X2_CONFIG_DIR`, else `%APPDATA%/exiled-exchange-rs` (Windows) or
-`$XDG_CONFIG_HOME|~/.config/exiled-exchange-rs`.
+`config.json` lives at `$EXILIUM_CONFIG_DIR`, else `%APPDATA%/exilium` (Windows) or
+`$XDG_CONFIG_HOME|~/.config/exilium`.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
@@ -171,7 +171,7 @@ result says so and the cost is 0 (odds are unaffected).
 
 ```bash
 cargo test --workspace                  # 232 tests
-cargo test -p x2-ui --features crafting # crafting tab paths
+cargo test -p exilium-ui --features crafting # crafting tab paths
 ```
 
 Coverage highlights: trade query serialization against captured live fixtures, 429 retry
@@ -191,10 +191,10 @@ async worker sequencing, and pointer-chain resolution against a mock memory sour
 
 ## Experimental: build planner
 
-Branch `feat/pob-gear-planner` (crate `x2-planner`) adds a Path-of-Building–lite layer:
+Branch `feat/pob-gear-planner` (crate `exilium-planner`) adds a Path-of-Building–lite layer:
 build model with gear slots and skills, additive stat calculation (exact pools), DPS/EHP
 estimates flagged **approximate**, upgrade verdicts (`Upgrade`, `Sidegrade`,
 `LosesResistance`, `LosesDamage`), a weighted upgrade search ranked by gain per divine with
 a 100/90/80/65% loosen ladder, and best-effort PoB2 export-code import. Restore its
 worktree with `git worktree add <dir> feat/pob-gear-planner` and run
-`cargo run -p x2-planner -- --demo`.
+`cargo run -p exilium-planner -- --demo`.

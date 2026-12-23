@@ -1,11 +1,11 @@
-//! Adapter: `x2-game` (clipboard reader, parsers, global hotkeys) behind the
-//! `x2-ui` [`GameBackend`] facade.
+//! Adapter: `exilium-game` (clipboard reader, parsers, global hotkeys) behind the
+//! `exilium-ui` [`GameBackend`] facade.
 //!
 //! - `hovered_item` reads through the configured [`GameReader`]. Without a
 //!   memory reader this is the clipboard reader: it parses whatever item text
 //!   is on the system clipboard (copy an item in game with Ctrl+C).
 //! - `on_hotkey` stores callbacks; [`PlatformGame::start_hotkey_listener`]
-//!   starts the `x2-game` hotkey backend (rdev when built with
+//!   starts the `exilium-game` hotkey backend (rdev when built with
 //!   `rdev-hotkeys`, otherwise a stub that reports "unsupported") and forwards
 //!   action ids to the registered callbacks on a worker thread.
 //! - `travel_to_hideout` is an honest stub: it needs the in-game client
@@ -15,11 +15,11 @@ use std::process::Command;
 use std::sync::mpsc::channel;
 use std::sync::{Arc, Mutex};
 
-use x2_data::Item;
-use x2_game::hotkey::{default_backend, ActionId, HotkeyRegistry};
-use x2_game::reader::GameReader;
-use x2_ui::facade::{GameBackend, HotkeyCallback, UiError};
-use x2_ui::hotkeys::HotkeyAction;
+use exilium_data::Item;
+use exilium_game::hotkey::{default_backend, ActionId, HotkeyRegistry};
+use exilium_game::reader::GameReader;
+use exilium_ui::facade::{GameBackend, HotkeyCallback, UiError};
+use exilium_ui::hotkeys::HotkeyAction;
 
 type CallbackList = Arc<Mutex<Vec<HotkeyCallback>>>;
 
@@ -39,7 +39,7 @@ impl PlatformGame {
     /// Clipboard-backed reader (the default on machines without a memory
     /// reader): `hovered_item()` parses the current clipboard contents.
     pub fn clipboard() -> Self {
-        let reader = x2_game::reader::ClipboardReader::new(read_clipboard_text);
+        let reader = exilium_game::reader::ClipboardReader::new(read_clipboard_text);
         Self::new(Arc::new(reader))
     }
 
@@ -97,11 +97,11 @@ impl GameBackend for PlatformGame {
 
 fn map_action_id(action_id: &str) -> Option<HotkeyAction> {
     match action_id {
-        x2_game::hotkey::ACTION_PRICE_CHECK => Some(HotkeyAction::PriceCheck),
-        x2_game::hotkey::ACTION_STICKY_PRICE_CHECK => Some(HotkeyAction::StickyPriceCheck),
-        x2_game::hotkey::ACTION_WIKI_LOOKUP => Some(HotkeyAction::WikiLookup),
-        x2_game::hotkey::ACTION_WIDGET_OVERLAY => Some(HotkeyAction::ToggleWidgets),
-        x2_game::hotkey::ACTION_HIDEOUT => Some(HotkeyAction::Hideout),
+        exilium_game::hotkey::ACTION_PRICE_CHECK => Some(HotkeyAction::PriceCheck),
+        exilium_game::hotkey::ACTION_STICKY_PRICE_CHECK => Some(HotkeyAction::StickyPriceCheck),
+        exilium_game::hotkey::ACTION_WIKI_LOOKUP => Some(HotkeyAction::WikiLookup),
+        exilium_game::hotkey::ACTION_WIDGET_OVERLAY => Some(HotkeyAction::ToggleWidgets),
+        exilium_game::hotkey::ACTION_HIDEOUT => Some(HotkeyAction::Hideout),
         _ => None,
     }
 }
@@ -139,23 +139,23 @@ mod tests {
 
     #[test]
     fn action_ids_map_both_ways() {
-        assert_eq!(map_action_id(x2_game::hotkey::ACTION_PRICE_CHECK), Some(HotkeyAction::PriceCheck));
-        assert_eq!(map_action_id(x2_game::hotkey::ACTION_STICKY_PRICE_CHECK), Some(HotkeyAction::StickyPriceCheck));
+        assert_eq!(map_action_id(exilium_game::hotkey::ACTION_PRICE_CHECK), Some(HotkeyAction::PriceCheck));
+        assert_eq!(map_action_id(exilium_game::hotkey::ACTION_STICKY_PRICE_CHECK), Some(HotkeyAction::StickyPriceCheck));
         assert_eq!(map_action_id("unknown"), None);
     }
 
     #[test]
     fn clipboard_reader_feeds_hovered_item() {
         let text = include_str!("../../game/tests/fixtures/rare_belt_ctrlc.txt");
-        let reader = x2_game::reader::ClipboardReader::from_text(text);
+        let reader = exilium_game::reader::ClipboardReader::from_text(text);
         let game = PlatformGame::new(Arc::new(reader));
         let item = game.hovered_item().expect("fixture parses");
-        assert_eq!(item.rarity, x2_data::Rarity::Rare);
+        assert_eq!(item.rarity, exilium_data::Rarity::Rare);
     }
 
     #[test]
     fn callbacks_are_stored_and_hideout_is_unavailable() {
-        let game = PlatformGame::new(Arc::new(x2_game::reader::NullReader));
+        let game = PlatformGame::new(Arc::new(exilium_game::reader::NullReader));
         assert!(game.hovered_item().is_none());
         let hits = Arc::new(AtomicUsize::new(0));
         let counter = Arc::clone(&hits);

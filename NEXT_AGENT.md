@@ -10,29 +10,29 @@ to rebuild is in `Cargo.toml` + `Cargo.lock`; no network state beyond crates.io 
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 . "$HOME/.cargo/env"
 
-cd exiled-exchange-rs
+cd exilium
 cargo test --workspace           # expect 232 tests, 0 failures
-cargo build --release -p x2      # binary: target/release/x2  (~9 MB)
+cargo build --release -p exilium      # binary: target/release/exilium  (~9 MB)
 ```
 
 Notes:
 - First build downloads ~350 crates (egui/eframe, reqwest, serde, rand, rxml…). Budget
   ~5–10 minutes and ~2.5 GB of disk for `target/` (`cargo clean` reclaims it).
-- Build the crafting tab: it is on by default in the `x2` binary (`crafting` feature).
-  Crate-level: `cargo test -p x2-ui --features crafting`.
-- Optional global hotkeys: `cargo build -p x2 --features x2-game/rdev-hotkeys`
+- Build the crafting tab: it is on by default in the `exilium` binary (`crafting` feature).
+  Crate-level: `cargo test -p exilium-ui --features crafting`.
+- Optional global hotkeys: `cargo build -p exilium --features exilium-game/rdev-hotkeys`
   (needs `libx11-dev libxi-dev libxtst-dev` on Linux).
 
 ## 2. Smoke test (no game required)
 
 ```bash
 printf 'Item Class: Belts\nRarity: Rare\nDoom Clasp\nOrnate Belt\n--------\nItem Level: 80\n--------\n+35 to maximum Life\n+28%% to Fire Resistance\n--------\n' > /tmp/belt.txt
-./target/release/x2 inspect /tmp/belt.txt            # parses to JSON
-./target/release/x2 methods                          # lists crafting methods
-./target/release/x2 craft /tmp/belt.txt --method "Exalted Orb" --seed 3
-./target/release/x2 search /tmp/belt.txt --limit 5 --league Standard   # live trade API
+./target/release/exilium inspect /tmp/belt.txt            # parses to JSON
+./target/release/exilium methods                          # lists crafting methods
+./target/release/exilium craft /tmp/belt.txt --method "Exalted Orb" --seed 3
+./target/release/exilium search /tmp/belt.txt --limit 5 --league Standard   # live trade API
 ```
-`x2` with no arguments launches the egui overlay (needs a display).
+`exilium` with no arguments launches the egui overlay (needs a display).
 
 ## 3. State of the tree at handoff
 
@@ -55,7 +55,7 @@ Working:
 2. **Planner merge** — `git merge feat/pob-gear-planner` (expect a conflict in
    `crates/data/src/lib.rs`; take `main`'s version), add `crates/planner` to the workspace
    members, gate the app dependency behind a `planner` cargo feature.
-3. **Price history** — `x2-trade::history::PriceHistorySource` is a seam with no source.
+3. **Price history** — `exilium-trade::history::PriceHistorySource` is a seam with no source.
    Cheapest real implementation: record `(query key, timestamp, cheapest)` from every
    search into `history.json` and serve it through a local `PriceHistorySource`.
 4. **Hideout travel** — still returns `UiError::Unavailable`. The planned primitive is a
@@ -68,7 +68,7 @@ Working:
 
 ## 5. Conventions to keep
 
-- Contract crate `x2-data` owns every shared type; other crates code against it.
+- Contract crate `exilium-data` owns every shared type; other crates code against it.
 - One crate per concern; the UI never talks to the network directly (facade traits only).
 - Every result that can be approximate says so (`Confidence::Exact/Approximate`).
 - Anything that cannot be verified is reported as `Unavailable`/`Unsupported`, never faked.

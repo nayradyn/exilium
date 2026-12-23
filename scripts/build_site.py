@@ -189,15 +189,15 @@ def page(title: str, body: str, active: str) -> str:
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} — Exiled Exchange RS</title>
+<title>{html.escape(title)} — Exilium</title>
 <link rel="stylesheet" href="site.css">
 </head><body>
 <header><div class="inner">
-<a class="brand" href="index.html">Exiled <span>Exchange</span> RS</a>
-<nav>{nav}<a href="https://github.com/">GitHub</a></nav>
+<a class="brand" href="index.html">Exil<span>ium</span></a>
+<nav>{nav}<a href="https://github.com/nayradyn/exilium">GitHub</a></nav>
 </div></header>
 <main>{body}</main>
-<footer>Exiled Exchange RS — MIT. Generated from the repository markdown by
+<footer>Exilium — MIT. Generated from the repository markdown by
 <code>scripts/build_site.py</code>.</footer>
 </body></html>
 """

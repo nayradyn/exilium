@@ -18,7 +18,7 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
-use x2_data::{GameData, Item, ModDomain, Rarity};
+use exilium_data::{GameData, Item, ModDomain, Rarity};
 
 use crate::pool::{open_slots, DomainSelection, ModPool, PoolEntry, PoolOptions, PoolRules};
 use crate::CraftError;

@@ -21,14 +21,14 @@
 //! - **Divine** — rerolls existing mod *values* within their tier ranges.
 //! - **Harvest reforge/augment** — functional stubs restricted by `tag`.
 //! - **Fossils** — weight-rule modifiers (see [`fossil_preset`]); preset
-//!   weights are placeholders until real fossil tables land in `x2-data`.
+//!   weights are placeholders until real fossil tables land in `exilium-data`.
 //! - Advanced orbs (Architect's Orb, fluxes, tainted currencies, Allflames,
 //!   Bestiary, ...) are registered as *stub* entries that return
 //!   [`CraftError::Unsupported`] — new orbs are data, not code.
 //!
 //! Corrupted items reject every mod/quality/socket method here.
 
-use x2_data::{GameData, Item, ItemFlags, ModRoll, Rarity, Socket, SocketColor};
+use exilium_data::{GameData, Item, ItemFlags, ModRoll, Rarity, Socket, SocketColor};
 
 use crate::emulator::{CraftOutcome, ItemChange, MethodCategory, MethodDef, MethodRegistry, Params};
 use crate::pool::{open_slots, FossilRule, ModPool, PoolOptions, PoolRules};
@@ -36,7 +36,7 @@ use crate::rng::Pcg32;
 use crate::CraftError;
 
 /// Placeholder fossil weight presets. Real fossil behavior (tag blocking,
-/// implicit corruption, etc.) will come from `x2-data` tables; these entries
+/// implicit corruption, etc.) will come from `exilium-data` tables; these entries
 /// only multiply the weights of mods carrying the matching tag.
 pub fn fossil_preset(id: &str) -> Option<Vec<FossilRule>> {
     match id {
@@ -571,7 +571,7 @@ macro_rules! stub_fn {
     };
 }
 
-stub_fn!(architects_orb, "architects_orb", "requires map/sockets + Architect mod pools (pending x2-data tables)");
+stub_fn!(architects_orb, "architects_orb", "requires map/sockets + Architect mod pools (pending exilium-data tables)");
 stub_fn!(vaal_infuser, "vaal_infuser", "Vaal infusers target specific bases (pending base tables)");
 stub_fn!(blazing_flux, "blazing_flux", "elemental flux reroll rules pending data tables");
 stub_fn!(chilling_flux, "chilling_flux", "elemental flux reroll rules pending data tables");
@@ -822,7 +822,7 @@ pub fn builtin_registry() -> MethodRegistry {
     ];
     for (id, name, category) in stub_ids {
         let detail = match *id {
-            "architects_orb" => "requires map/sockets + Architect mod pools (pending x2-data tables)",
+            "architects_orb" => "requires map/sockets + Architect mod pools (pending exilium-data tables)",
             "vaal_infuser" => "Vaal infusers target specific bases (pending base tables)",
             "blazing_flux" | "chilling_flux" | "crackling_flux" | "void_flux" => {
                 "elemental flux reroll rules pending data tables"

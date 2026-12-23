@@ -16,7 +16,7 @@
 
 use std::path::Path;
 
-use x2_data::Item;
+use exilium_data::Item;
 
 use crate::error::{GameError, Result};
 use crate::reader::offsets::OffsetTable;

@@ -2,7 +2,7 @@
 //!
 //! The official PoE2 trade API identifies modifiers by hashed ids like
 //! `explicit.stat_3372524247` (see `GET {base}/data/stats` for the full list).
-//! Our shared `x2-data` model uses human-readable `StatId`s (e.g.
+//! Our shared `exilium-data` model uses human-readable `StatId`s (e.g.
 //! `"fire_resonance_%"`), so this module maps canonical stat keys and common
 //! spellings onto the trade-site ids, and passes through already-qualified
 //! GGG ids untouched.

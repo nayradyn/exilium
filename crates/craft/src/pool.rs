@@ -13,7 +13,7 @@
 //! [`DomainSelection::Weighted`].
 
 use serde::{Deserialize, Serialize};
-use x2_data::{GameData, Item, ModDomain, Rarity};
+use exilium_data::{GameData, Item, ModDomain, Rarity};
 
 use crate::rng::Pcg32;
 
@@ -497,7 +497,7 @@ impl ModPool {
     }
 
     /// Build the [`PoolEntry`] view of an existing roll (for matching / display).
-    pub fn entry_for_roll(&self, roll: &x2_data::ModRoll) -> Option<&PoolEntry> {
+    pub fn entry_for_roll(&self, roll: &exilium_data::ModRoll) -> Option<&PoolEntry> {
         self.entries
             .iter()
             .find(|e| e.stat == roll.stat && Some(e.tier) == roll.tier)

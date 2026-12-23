@@ -211,7 +211,7 @@ impl GameData {
         problems
     }
 
-    /// Human-readable one-line summary (used by tests / a future `x2 inspect`).
+    /// Human-readable one-line summary (used by tests / a future `exilium inspect`).
     pub fn summary(&self) -> String {
         format!(
             "{} bases, {} mods ({} tiers), {} currencies, {} locale entries",

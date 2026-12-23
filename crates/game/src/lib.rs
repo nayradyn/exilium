@@ -1,4 +1,4 @@
-//! x2-game — platform integration for Exiled Exchange RS.
+//! exilium-game — platform integration for Exilium.
 //!
 //! Responsibilities (see `PROJECT.md` F1/F2/F3/F8/F9):
 //! - **F1**: global hotkey registry (`hotkey`) with data-driven JSON rebinding and a

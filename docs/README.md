@@ -27,7 +27,7 @@ All images referenced by the root README live in [`screenshots/`](screenshots/):
 | `watchlist.png` | Watched items with price ceilings and the alerts they raised |
 | `cli.png` | Terminal output of the CLI subcommands |
 
-They are produced from `x2 demo` (sample item, mock listings) — no game client or network needed — so they stay reproducible when the UI changes.
+They are produced from `exilium demo` (sample item, mock listings) — no game client or network needed — so they stay reproducible when the UI changes.
 
 ## Conventions for new docs
 

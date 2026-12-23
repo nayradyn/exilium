@@ -65,7 +65,7 @@ impl OverlayWindowFlags {
     /// Stamp these flags onto the initial viewport builder.
     pub fn apply(self, builder: ViewportBuilder) -> ViewportBuilder {
         let builder = builder
-            .with_title("Exiled Exchange RS")
+            .with_title("Exilium")
             .with_inner_size([640.0, 480.0])
             .with_min_inner_size([380.0, 240.0])
             .with_transparent(self.transparent)

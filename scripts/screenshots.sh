@@ -7,20 +7,20 @@
 #
 # usage:
 #   scripts/screenshots.sh              # build + capture price-check, crafting, cli
-#   scripts/screenshots.sh --skip-build # reuse target/release/x2 as-is
+#   scripts/screenshots.sh --skip-build # reuse target/release/exilium as-is
 #   scripts/screenshots.sh --help
 #
 # outputs (docs/screenshots/):
-#   price-check.png   `x2 demo`
-#   crafting.png      `x2 demo --crafting`
-#   cli.png           `x2 --help` + `x2 methods`, rendered as text
+#   price-check.png   `exilium demo`
+#   crafting.png      `exilium demo --crafting`
+#   cli.png           `exilium --help` + `exilium methods`, rendered as text
 #
 # env:
-#   X2_DISPLAY      X display to use            (default :99)
-#   X2_SCREEN       Xvfb screen geometry        (default 1600x1000x24)
-#   X2_WAIT_SECS    seconds to wait for a window (default 30)
-#   X2_SETTLE_SECS  seconds to let the UI draw before capture (default 2)
-#   X2_FONT         font for cli.png            (default DejaVu-Sans-Mono)
+#   EXILIUM_DISPLAY      X display to use            (default :99)
+#   EXILIUM_SCREEN       Xvfb screen geometry        (default 1600x1000x24)
+#   EXILIUM_WAIT_SECS    seconds to wait for a window (default 30)
+#   EXILIUM_SETTLE_SECS  seconds to let the UI draw before capture (default 2)
+#   EXILIUM_FONT         font for cli.png            (default DejaVu-Sans-Mono)
 #
 # Requirements: Xvfb, xdotool, ImageMagick (import/convert), mesa llvmpipe
 # (Debian: libgl1-mesa-dri), DejaVu fonts. Safe to re-run: it overwrites the
@@ -31,17 +31,17 @@ set -euo pipefail
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=${REPO_ROOT:-$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)}
 OUT_DIR="$REPO_ROOT/docs/screenshots"
-BIN="$REPO_ROOT/target/release/x2"
+BIN="$REPO_ROOT/target/release/exilium"
 
-XDISPLAY=${X2_DISPLAY:-:99}
-SCREEN=${X2_SCREEN:-1600x1000x24}
-WAIT_SECS=${X2_WAIT_SECS:-30}
-SETTLE_SECS=${X2_SETTLE_SECS:-2}
-FONT=${X2_FONT:-DejaVu-Sans-Mono}
-WINDOW_NAME="Exiled Exchange RS"
+XDISPLAY=${EXILIUM_DISPLAY:-:99}
+SCREEN=${EXILIUM_SCREEN:-1600x1000x24}
+WAIT_SECS=${EXILIUM_WAIT_SECS:-30}
+SETTLE_SECS=${EXILIUM_SETTLE_SECS:-2}
+FONT=${EXILIUM_FONT:-DejaVu-Sans-Mono}
+WINDOW_NAME="Exilium"
 
 SKIP_BUILD=0
-LOG_DIR="${TMPDIR:-/tmp}/x2-screenshots.$$"
+LOG_DIR="${TMPDIR:-/tmp}/exilium-screenshots.$$"
 
 APP_PID=""
 XVFB_PID=""
@@ -61,15 +61,15 @@ die() {
 
 usage() {
   cat <<'EOF'
-screenshots — headless capture of the x2 demo overlay
+screenshots — headless capture of the exilium demo overlay
 
 usage:
   scripts/screenshots.sh              # build + capture price-check, crafting, cli
-  scripts/screenshots.sh --skip-build # reuse target/release/x2 as-is
+  scripts/screenshots.sh --skip-build # reuse target/release/exilium as-is
   scripts/screenshots.sh --help
 
 outputs: docs/screenshots/{price-check,crafting,cli}.png
-env    : X2_DISPLAY, X2_SCREEN, X2_WAIT_SECS, X2_SETTLE_SECS, X2_FONT
+env    : EXILIUM_DISPLAY, EXILIUM_SCREEN, EXILIUM_WAIT_SECS, EXILIUM_SETTLE_SECS, EXILIUM_FONT
 EOF
 }
 
@@ -202,14 +202,14 @@ capture_demo() {
   local log="$LOG_DIR/$(basename "$out" .png).log"
   local wid="" i tmp="${out}.tmp" pre="" attempt=0
 
-  say "→ $(basename "$out") (x2 demo $*)"
+  say "→ $(basename "$out") (exilium demo $*)"
   pre=$(window_ids)
   # A stale file must never masquerade as a fresh capture.
   rm -f -- "$out"
 
   # The app is launched through cargo exactly like a developer would; the
   # binary itself is already built, so this is a no-op rebuild.
-  cargo run --release -p x2 -- demo "$@" >"$log" 2>&1 &
+  cargo run --release -p exilium -- demo "$@" >"$log" 2>&1 &
   APP_PID=$!
 
   local app=""
@@ -372,7 +372,7 @@ render_text() {
 capture_cli() {
   local out="$OUT_DIR/cli.png"
   CLI_TXT="$LOG_DIR/cli.txt"
-  say "→ $(basename "$out") (x2 --help + x2 methods)"
+  say "→ $(basename "$out") (exilium --help + exilium methods)"
 
   {
     "$BIN" --help
@@ -398,9 +398,9 @@ build() {
     . "$HOME/.cargo/env"
   fi
   command -v cargo >/dev/null 2>&1 || die "cargo not on PATH"
-  say "building x2 (release)…"
-  if (cd "$REPO_ROOT" && cargo build --release -p x2); then
-    ok "target/release/x2"
+  say "building exilium (release)…"
+  if (cd "$REPO_ROOT" && cargo build --release -p exilium); then
+    ok "target/release/exilium"
   else
     die "cargo build failed"
   fi
@@ -420,7 +420,7 @@ main() {
   done
 
   mkdir -p -- "$OUT_DIR"
-  LOG_DIR=${LOG_DIR:-/tmp/x2-screenshots.$$}
+  LOG_DIR=${LOG_DIR:-/tmp/exilium-screenshots.$$}
   mkdir -p -- "$LOG_DIR"
 
   [ "$SKIP_BUILD" -eq 1 ] || build

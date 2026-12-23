@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Overview — Exiled Exchange RS</title>
+<title>Overview — Exilium</title>
 <link rel="stylesheet" href="site.css">
 </head><body>
 <header><div class="inner">
-<a class="brand" href="index.html">Exiled <span>Exchange</span> RS</a>
-<nav><a href="index.html" class=active>Overview</a><a href="guide.html">Guide</a><a href="disk.html">Disk policy</a><a href="https://github.com/">GitHub</a></nav>
+<a class="brand" href="index.html">Exil<span>ium</span></a>
+<nav><a href="index.html" class=active>Overview</a><a href="guide.html">Guide</a><a href="disk.html">Disk policy</a><a href="https://github.com/nayradyn/exilium">GitHub</a></nav>
 </div></header>
-<main><h1 id="exiled-exchange-rs">Exiled Exchange RS</h1>
+<main><h1 id="exilium">Exilium</h1>
 <p><strong>Path of Exile 2 price checks and a crafting engine in one native Rust binary.</strong> No Electron, no bundled runtime, no account.</p>
-<p><code>x2</code> reads the item you copy in Path of Exile 2, parses its text, queries the official PoE2 trade site and shows the cheapest listings in a transparent always-on-top overlay. Items worth crafting get a second tab: odds from a requirement list, an emulator that applies currency with undo, and a seeded simulator for multi-step routes.</p>
-<pre><code class="language-text">Item in game ──Ctrl+C──▶ x2-game parser ──▶ x2-trade query ──▶ cheapest listings
-                                            └──▶ x2-craft odds / emulator / simulator</code></pre>
+<p><code>exilium</code> reads the item you copy in Path of Exile 2, parses its text, queries the official PoE2 trade site and shows the cheapest listings in a transparent always-on-top overlay. Items worth crafting get a second tab: odds from a requirement list, an emulator that applies currency with undo, and a seeded simulator for multi-step routes.</p>
+<pre><code class="language-text">Item in game ──Ctrl+C──▶ exilium-game parser ──▶ exilium-trade query ──▶ cheapest listings
+                                            └──▶ exilium-craft odds / emulator / simulator</code></pre>
 <table><thead><tr>
 <th>Snapshot</th>
 <th>Value</th>
 </tr></thead><tbody>
 <tr><td>Status</td><td>232 tests passing, 0 warnings (<code>cargo test --workspace</code>)</td></tr>
-<tr><td>Release size</td><td><strong>9.1 MB</strong> <code>x2</code> (Linux x86_64) · <strong>6.4 MB</strong> <code>x2.exe</code> (Windows x86_64, cross-compiled)</td></tr>
+<tr><td>Release size</td><td><strong>9.1 MB</strong> <code>exilium</code> (Linux x86_64) · <strong>6.4 MB</strong> <code>exilium.exe</code> (Windows x86_64, cross-compiled)</td></tr>
 <tr><td>Ship set</td><td>one executable + a 148 KB <code>seeds/</code> folder of game data</td></tr>
 <tr><td>Platforms</td><td>Linux (built and tested) · Windows (builds; not yet run on Windows) · macOS untested</td></tr>
 <tr><td>License</td><td>MIT</td></tr>
@@ -31,7 +31,7 @@
 <p><strong>Watchlist</strong> — saved queries with a price ceiling, last observed price, and the alerts raised when a listing crossed the target.</p>
 <p><img alt="Watchlist window with watched items and one alert" src="screenshots/watchlist.png"></p>
 <p><strong>CLI</strong> — headless use of the same engine: <code>inspect</code>, <code>methods</code>, <code>craft</code>, <code>search</code>.</p>
-<p><img alt="Terminal showing x2 CLI commands and their output" src="screenshots/cli.png"></p>
+<p><img alt="Terminal showing exilium CLI commands and their output" src="screenshots/cli.png"></p>
 <h2 id="features">Features</h2>
 <table><thead><tr>
 <th>Feature</th>
@@ -39,29 +39,29 @@
 <th>Status</th>
 <th>Notes</th>
 </tr></thead><tbody>
-<tr><td>Global hotkeys</td><td><code>x2-game</code>, <code>x2-ui</code></td><td>partial</td><td>Ctrl+D price check, Ctrl+Alt+D sticky, Ctrl+O settings, Shift+Space widgets, Alt+W wiki, F5 hideout. In-window keys always work; the OS-level hook needs the <code>rdev-hotkeys</code> feature.</td></tr>
-<tr><td>Hotkey rebinding</td><td><code>x2-ui</code></td><td>done</td><td>Settings table with capture-on-keypress, duplicate rejection, reset to defaults; bindings are read from <code>config.json</code> (saving GUI edits is not wired yet).</td></tr>
-<tr><td>Clipboard item capture</td><td><code>x2-game</code></td><td>done</td><td>Structured <code>Ctrl+C</code> item text (<code>Item Class:</code> / <code>Rarity:</code> / <code>--------</code>) → <code>Item</code>.</td></tr>
-<tr><td>Tooltip parsing</td><td><code>x2-game</code></td><td>done</td><td>Legacy human tooltip text and advanced <code>{ Prefix Modifier &quot;Name&quot; (Tier: N) }</code> headers, plus trade-URL / chat-link classification.</td></tr>
-<tr><td>Memory hover capture</td><td><code>x2-game</code></td><td><strong>stub</strong></td><td><code>GameReader</code> trait, data-driven offset table and pointer-chain resolver are implemented and mock-tested; the Windows process reader needs per-patch offsets. Clipboard is the working path.</td></tr>
-<tr><td>Official trade search</td><td><code>x2-trade</code></td><td>done</td><td><code>api/trade2</code> client, live-verified: 1 req/s throttle, retry with backoff, <code>Retry-After</code> honoured.</td></tr>
-<tr><td>Stat groups</td><td><code>x2-trade</code></td><td>partial</td><td><code>and</code> and <code>count</code> are sent as-is; the API has no <code>weighted</code>/<code>or</code> group type, so <code>WeightedSum</code> folds into pseudo-stats and leftovers degrade to <code>and</code>.</td></tr>
-<tr><td>Pseudo-stats</td><td><code>x2-trade</code></td><td>done</td><td>Related stats folded into one filter (e.g. fire+cold+lightning res → <code>pseudo_total_elemental_resistance</code>).</td></tr>
-<tr><td>Stat-id normalisation</td><td><code>x2-trade</code></td><td>done</td><td>Parsed slug → seed id → trade id via a candidate ladder; unmatched stats are dropped <strong>and reported</strong>, never silently ignored.</td></tr>
-<tr><td>Price conversion</td><td><code>x2-trade</code></td><td>done</td><td>chaos ↔ exalted ↔ divine from user-supplied rates; unset rates mean no conversion (listed currency is still shown).</td></tr>
-<tr><td>Overlay windows</td><td><code>x2-ui</code></td><td>done</td><td>Transparent, always-on-top, borderless in sticky mode; window state machine <code>Hidden / PriceCheck / Sticky / Settings / Crafting / Watchlist</code>.</td></tr>
-<tr><td>Crafting calculator</td><td><code>x2-craft</code></td><td>done</td><td>Requirement groups (all / any / at-least-n / not), exact slam-odds DP, expected attempts and cost.</td></tr>
-<tr><td>Crafting emulator</td><td><code>x2-craft</code></td><td>done</td><td>Applies a method to an item, records each change, keeps an undo stack; corrupted items are rejected.</td></tr>
-<tr><td>Crafting simulator</td><td><code>x2-craft</code></td><td>done</td><td>Seeded mass trials over a route graph, success rate, average cost, median/p90, cost distribution.</td></tr>
-<tr><td>Crafting method list</td><td><code>x2-craft</code></td><td>partial</td><td>33 registered methods: 15 functional, 2 fossil-weight rolls, 2 harvest stubs, 14 placeholders awaiting data tables.</td></tr>
-<tr><td>Async trade worker</td><td><code>x2-ui</code></td><td>done</td><td>Searches, watch polls and history requests run on a worker thread; sequence numbers drop stale responses.</td></tr>
-<tr><td>Watchlist + alerts</td><td><code>x2-ui</code></td><td>partial</td><td>Model, background polling and alert rules work; the binary does not yet install the <code>watchlist.json</code> persistence hook.</td></tr>
-<tr><td>Price history</td><td><code>x2-trade</code></td><td><strong>stub</strong></td><td><code>PriceHistorySource</code> trait and a mock source; no live data source. The UI surfaces "unavailable".</td></tr>
-<tr><td>Config</td><td><code>x2</code> (app)</td><td>partial</td><td>Load, validate and <code>x2 config init</code> work; GUI settings changes are not written back on exit.</td></tr>
-<tr><td>CLI</td><td><code>x2</code> (app)</td><td>done</td><td>Nine subcommands over the same engine as the GUI.</td></tr>
-<tr><td>Widgets overlay</td><td><code>x2-ui</code></td><td>done</td><td>Shift+Space quick-action strip: Wiki, Sticky, Settings, Price check.</td></tr>
-<tr><td>Wiki lookup</td><td><code>x2-ui</code></td><td>partial</td><td>Wiki buttons build a poe2db URL and open it; the Alt+W hotkey only shows the URL in the status line.</td></tr>
-<tr><td>Hideout travel</td><td><code>x2</code> (app)</td><td><strong>stub</strong></td><td>Returns <code>Unavailable</code> — there is no chat-send backend yet.</td></tr>
+<tr><td>Global hotkeys</td><td><code>exilium-game</code>, <code>exilium-ui</code></td><td>partial</td><td>Ctrl+D price check, Ctrl+Alt+D sticky, Ctrl+O settings, Shift+Space widgets, Alt+W wiki, F5 hideout. In-window keys always work; the OS-level hook needs the <code>rdev-hotkeys</code> feature.</td></tr>
+<tr><td>Hotkey rebinding</td><td><code>exilium-ui</code></td><td>done</td><td>Settings table with capture-on-keypress, duplicate rejection, reset to defaults; bindings are read from <code>config.json</code> (saving GUI edits is not wired yet).</td></tr>
+<tr><td>Clipboard item capture</td><td><code>exilium-game</code></td><td>done</td><td>Structured <code>Ctrl+C</code> item text (<code>Item Class:</code> / <code>Rarity:</code> / <code>--------</code>) → <code>Item</code>.</td></tr>
+<tr><td>Tooltip parsing</td><td><code>exilium-game</code></td><td>done</td><td>Legacy human tooltip text and advanced <code>{ Prefix Modifier &quot;Name&quot; (Tier: N) }</code> headers, plus trade-URL / chat-link classification.</td></tr>
+<tr><td>Memory hover capture</td><td><code>exilium-game</code></td><td><strong>stub</strong></td><td><code>GameReader</code> trait, data-driven offset table and pointer-chain resolver are implemented and mock-tested; the Windows process reader needs per-patch offsets. Clipboard is the working path.</td></tr>
+<tr><td>Official trade search</td><td><code>exilium-trade</code></td><td>done</td><td><code>api/trade2</code> client, live-verified: 1 req/s throttle, retry with backoff, <code>Retry-After</code> honoured.</td></tr>
+<tr><td>Stat groups</td><td><code>exilium-trade</code></td><td>partial</td><td><code>and</code> and <code>count</code> are sent as-is; the API has no <code>weighted</code>/<code>or</code> group type, so <code>WeightedSum</code> folds into pseudo-stats and leftovers degrade to <code>and</code>.</td></tr>
+<tr><td>Pseudo-stats</td><td><code>exilium-trade</code></td><td>done</td><td>Related stats folded into one filter (e.g. fire+cold+lightning res → <code>pseudo_total_elemental_resistance</code>).</td></tr>
+<tr><td>Stat-id normalisation</td><td><code>exilium-trade</code></td><td>done</td><td>Parsed slug → seed id → trade id via a candidate ladder; unmatched stats are dropped <strong>and reported</strong>, never silently ignored.</td></tr>
+<tr><td>Price conversion</td><td><code>exilium-trade</code></td><td>done</td><td>chaos ↔ exalted ↔ divine from user-supplied rates; unset rates mean no conversion (listed currency is still shown).</td></tr>
+<tr><td>Overlay windows</td><td><code>exilium-ui</code></td><td>done</td><td>Transparent, always-on-top, borderless in sticky mode; window state machine <code>Hidden / PriceCheck / Sticky / Settings / Crafting / Watchlist</code>.</td></tr>
+<tr><td>Crafting calculator</td><td><code>exilium-craft</code></td><td>done</td><td>Requirement groups (all / any / at-least-n / not), exact slam-odds DP, expected attempts and cost.</td></tr>
+<tr><td>Crafting emulator</td><td><code>exilium-craft</code></td><td>done</td><td>Applies a method to an item, records each change, keeps an undo stack; corrupted items are rejected.</td></tr>
+<tr><td>Crafting simulator</td><td><code>exilium-craft</code></td><td>done</td><td>Seeded mass trials over a route graph, success rate, average cost, median/p90, cost distribution.</td></tr>
+<tr><td>Crafting method list</td><td><code>exilium-craft</code></td><td>partial</td><td>33 registered methods: 15 functional, 2 fossil-weight rolls, 2 harvest stubs, 14 placeholders awaiting data tables.</td></tr>
+<tr><td>Async trade worker</td><td><code>exilium-ui</code></td><td>done</td><td>Searches, watch polls and history requests run on a worker thread; sequence numbers drop stale responses.</td></tr>
+<tr><td>Watchlist + alerts</td><td><code>exilium-ui</code></td><td>partial</td><td>Model, background polling and alert rules work; the binary does not yet install the <code>watchlist.json</code> persistence hook.</td></tr>
+<tr><td>Price history</td><td><code>exilium-trade</code></td><td><strong>stub</strong></td><td><code>PriceHistorySource</code> trait and a mock source; no live data source. The UI surfaces "unavailable".</td></tr>
+<tr><td>Config</td><td><code>exilium</code> (app)</td><td>partial</td><td>Load, validate and <code>exilium config init</code> work; GUI settings changes are not written back on exit.</td></tr>
+<tr><td>CLI</td><td><code>exilium</code> (app)</td><td>done</td><td>Nine subcommands over the same engine as the GUI.</td></tr>
+<tr><td>Widgets overlay</td><td><code>exilium-ui</code></td><td>done</td><td>Shift+Space quick-action strip: Wiki, Sticky, Settings, Price check.</td></tr>
+<tr><td>Wiki lookup</td><td><code>exilium-ui</code></td><td>partial</td><td>Wiki buttons build a poe2db URL and open it; the Alt+W hotkey only shows the URL in the status line.</td></tr>
+<tr><td>Hideout travel</td><td><code>exilium</code> (app)</td><td><strong>stub</strong></td><td>Returns <code>Unavailable</code> — there is no chat-send backend yet.</td></tr>
 </tbody></table>
 <h2 id="install">Install</h2>
 <h3 id="prebuilt-binaries">Prebuilt binaries</h3>
@@ -72,19 +72,19 @@
 <th>Size</th>
 <th>Note</th>
 </tr></thead><tbody>
-<tr><td><code>x2</code></td><td>Linux x86_64</td><td>9.1 MB</td><td>built and smoke-tested on Linux</td></tr>
-<tr><td><code>x2.exe</code></td><td>Windows x86_64</td><td>6.4 MB</td><td><strong>cross-compiled with mingw, never launched on Windows</strong> — treat it as an untested artifact</td></tr>
+<tr><td><code>exilium</code></td><td>Linux x86_64</td><td>9.1 MB</td><td>built and smoke-tested on Linux</td></tr>
+<tr><td><code>exilium.exe</code></td><td>Windows x86_64</td><td>6.4 MB</td><td><strong>cross-compiled with mingw, never launched on Windows</strong> — treat it as an untested artifact</td></tr>
 </tbody></table>
-<p>The executable is not self-contained: it loads game data from a <code>seeds/</code> folder. Deploy them side by side (or point <code>X2_SEEDS_DIR</code> at the folder):</p>
-<pre><code class="language-text">exiled-exchange-rs/
-  x2                 # or x2.exe
+<p>The executable is not self-contained: it loads game data from a <code>seeds/</code> folder. Deploy them side by side (or point <code>EXILIUM_SEEDS_DIR</code> at the folder):</p>
+<pre><code class="language-text">exilium/
+  exilium                 # or exilium.exe
   seeds/
     bases.json
     mods.json
     currencies.json
     locales.json</code></pre>
-<pre><code class="language-bash">./x2                 # launch the overlay (needs a display)
-./x2 stats           # sanity check that the seeds were found</code></pre>
+<pre><code class="language-bash">./exilium                 # launch the overlay (needs a display)
+./exilium stats           # sanity check that the seeds were found</code></pre>
 <p>Runtime requirements: a working OpenGL/X11 (or Wayland) session for the overlay — the binary links only <code>libc</code>/<code>libm</code>/<code>libgcc_s</code>, GL and windowing libraries are loaded at runtime — and network access to <code>pathofexile.com</code> for searches. HTTP uses rustls, so no OpenSSL is needed. The CLI subcommands (<code>inspect</code>, <code>stats</code>, <code>methods</code>, <code>craft</code>) work headless.</p>
 <h3 id="build-from-source">Build from source</h3>
 <p>Rust stable, from a checkout of this repository:</p>
@@ -92,30 +92,30 @@
 curl --proto &#x27;=https&#x27; --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 . &quot;$HOME/.cargo/env&quot;
 
-cargo build --release -p x2       # -&gt; target/release/x2 (~9 MB)
+cargo build --release -p exilium       # -&gt; target/release/exilium (~9 MB)
 cargo test --workspace            # 232 tests</code></pre>
 <p>The first build downloads ~350 crates and needs ~2.5 GB of <code>target/</code> space; <code>cargo clean</code> reclaims it.</p>
 <p>Optional knobs:</p>
 <pre><code class="language-bash"># OS-level global hotkeys (needs libx11-dev libxi-dev libxtst-dev on Debian/Ubuntu)
-cargo build --release -p x2 --features x2-game/rdev-hotkeys
+cargo build --release -p exilium --features exilium-game/rdev-hotkeys
 
-# smaller build without the crafting tab and the x2-craft backend
-cargo build --release -p x2 --no-default-features</code></pre>
+# smaller build without the crafting tab and the exilium-craft backend
+cargo build --release -p exilium --no-default-features</code></pre>
 <h3 id="cross-compile-for-windows-mingw">Cross-compile for Windows (mingw)</h3>
 <pre><code class="language-bash">rustup target add x86_64-pc-windows-gnu
 sudo apt install mingw-w64
 
-cargo build --release -p x2 --target x86_64-pc-windows-gnu
-# -&gt; target/x86_64-pc-windows-gnu/release/x2.exe (~6.4 MB)</code></pre>
-<p>Copy <code>x2.exe</code> next to a <code>seeds/</code> folder as above. This build has not been run on Windows: window behaviour, hotkey hooks and the memory reader are all unverified there.</p>
+cargo build --release -p exilium --target x86_64-pc-windows-gnu
+# -&gt; target/x86_64-pc-windows-gnu/release/exilium.exe (~6.4 MB)</code></pre>
+<p>Copy <code>exilium.exe</code> next to a <code>seeds/</code> folder as above. This build has not been run on Windows: window behaviour, hotkey hooks and the memory reader are all unverified there.</p>
 <h2 id="quick-start">Quick start</h2>
 <ul>
 <li><strong>Copy the item in game.</strong> Hover it and press <code>Ctrl+C</code>; PoE2 puts the item's text on the clipboard.</li>
-<li><strong>Start the overlay</strong> — <code>./x2</code> for the real thing, or <code>./x2 demo</code> to see the UI with a sample rare belt and mock listings (no game, no network).</li>
+<li><strong>Start the overlay</strong> — <code>./exilium</code> for the real thing, or <code>./exilium demo</code> to see the UI with a sample rare belt and mock listings (no game, no network).</li>
 <li><strong>Press the hotkey</strong> (<code>Ctrl+D</code>, or the in-window fallback) and read the listings: cheapest first, <code>Whisper</code> copies the seller message, <code>Wiki</code> opens the item page, <code>☆</code> pins the window.</li>
 </ul>
 <p>The same pipeline from a terminal:</p>
-<pre><code class="language-bash">$ x2 search belt.txt --limit 3 --league Standard
+<pre><code class="language-bash">$ exilium search belt.txt --limit 3 --league Standard
 2 listing(s) for ornate_belt in Standard (cheapest first, limit 3)
 price      currency   seller               status   item
 25         exalted    Ainquasar#6184       offline  Skull Claw
@@ -124,30 +124,30 @@ price      currency   seller               status   item
 whisper (first listing): @Ainstellar Hi, I would like to buy your Skull Claw Massive Mitts listed for 25 exalted in Standard (stash tab &quot;13&quot;; position: left 3, top 2)
 note: set chaos_per_exalted / chaos_per_divine in config.json to get chaos-equivalent prices</code></pre>
 <p>Parsing and crafting are equally scriptable:</p>
-<pre><code class="language-bash">$ x2 craft belt.txt --method &quot;Exalted Orb&quot; --seed 3
+<pre><code class="language-bash">$ exilium craft belt.txt --method &quot;Exalted Orb&quot; --seed 3
 method: Exalted Orb, revision: 1
   mod      — -&gt; local_accuracy_rating 74  (mod added: local_accuracy_rating +74 (tier 8))
 { &quot;base&quot;: &quot;ornate_belt&quot;, &quot;ilvl&quot;: 80, &quot;rarity&quot;: &quot;rare&quot;, ... }</code></pre>
 <h2 id="cli-reference">CLI reference</h2>
-<p><code>x2</code> with no arguments launches the overlay. <code>&lt;file|-&gt;</code> accepts a path or <code>-</code> for stdin.</p>
+<p><code>exilium</code> with no arguments launches the overlay. <code>&lt;file|-&gt;</code> accepts a path or <code>-</code> for stdin.</p>
 <table><thead><tr>
 <th>Command</th>
 <th>Purpose</th>
 <th>Example</th>
 </tr></thead><tbody>
-<tr><td><code>x2</code> · <code>x2 gui</code></td><td>Launch the overlay</td><td><code>x2</code></td></tr>
-<tr><td>`x2 inspect &lt;file\</td><td>-&gt;`</td><td>Parse item text to JSON</td><td><code>x2 inspect belt.txt</code></td></tr>
-<tr><td><code>x2 stats</code></td><td>Game-data summary</td><td><code>x2 stats</code> → <code>bases: 82  mods: 70  currencies: 42  locales: 70</code></td></tr>
-<tr><td><code>x2 methods</code></td><td>List the crafting-method registry</td><td><code>x2 methods</code> → <code>exalted  Exalted Orb  currency=exalted  AddMod</code></td></tr>
-<tr><td>`x2 craft &lt;file\</td><td>-&gt; --method &lt;name\</td><td>id&gt; [--seed N]`</td><td>Apply one method in the emulator</td><td><code>x2 craft belt.txt --method &quot;Exalted Orb&quot; --seed 3</code></td></tr>
-<tr><td>`x2 search &lt;file\</td><td>-&gt; [--limit N] [--league L] [--currency C] [--status any\</td><td>online\</td><td>buyout]`</td><td>Live trade search, cheapest first</td><td><code>x2 search belt.txt --limit 5 --league Standard --status online</code></td></tr>
-<tr><td>`x2 config [path\</td><td>show\</td><td>init]`</td><td>Config location, contents, write defaults</td><td><code>x2 config path</code> → <code>/home/&lt;you&gt;/.config/exiled-exchange-rs/config.json</code></td></tr>
-<tr><td><code>x2 demo [--crafting] [--watchlist]</code></td><td>Overlay with sample data (screenshots)</td><td><code>x2 demo --crafting</code></td></tr>
-<tr><td><code>x2 version</code></td><td>Print version</td><td><code>x2 version</code> → <code>x2 0.1.0</code></td></tr>
+<tr><td><code>exilium</code> · <code>exilium gui</code></td><td>Launch the overlay</td><td><code>exilium</code></td></tr>
+<tr><td>`exilium inspect &lt;file\</td><td>-&gt;`</td><td>Parse item text to JSON</td><td><code>exilium inspect belt.txt</code></td></tr>
+<tr><td><code>exilium stats</code></td><td>Game-data summary</td><td><code>exilium stats</code> → <code>bases: 82  mods: 70  currencies: 42  locales: 70</code></td></tr>
+<tr><td><code>exilium methods</code></td><td>List the crafting-method registry</td><td><code>exilium methods</code> → <code>exalted  Exalted Orb  currency=exalted  AddMod</code></td></tr>
+<tr><td>`exilium craft &lt;file\</td><td>-&gt; --method &lt;name\</td><td>id&gt; [--seed N]`</td><td>Apply one method in the emulator</td><td><code>exilium craft belt.txt --method &quot;Exalted Orb&quot; --seed 3</code></td></tr>
+<tr><td>`exilium search &lt;file\</td><td>-&gt; [--limit N] [--league L] [--currency C] [--status any\</td><td>online\</td><td>buyout]`</td><td>Live trade search, cheapest first</td><td><code>exilium search belt.txt --limit 5 --league Standard --status online</code></td></tr>
+<tr><td>`exilium config [path\</td><td>show\</td><td>init]`</td><td>Config location, contents, write defaults</td><td><code>exilium config path</code> → <code>/home/&lt;you&gt;/.config/exilium/config.json</code></td></tr>
+<tr><td><code>exilium demo [--crafting] [--watchlist]</code></td><td>Overlay with sample data (screenshots)</td><td><code>exilium demo --crafting</code></td></tr>
+<tr><td><code>exilium version</code></td><td>Print version</td><td><code>exilium version</code> → <code>exilium 0.1.0</code></td></tr>
 </tbody></table>
 <p><code>search</code> defaults come from <code>config.json</code> (league, price currency, seller status, listing count) and can be overridden per call. <code>craft</code> accepts a method id (<code>exalted</code>) or a display name (<code>Exalted Orb</code>); <code>--seed</code> makes emulator rolls reproducible.</p>
 <h2 id="configuration">Configuration</h2>
-<p><code>config.json</code> lives at <code>$X2_CONFIG_DIR</code> if set, else <code>%APPDATA%/exiled-exchange-rs</code> on Windows, else <code>$XDG_CONFIG_HOME/exiled-exchange-rs</code> or <code>~/.config/exiled-exchange-rs</code>. A missing file means defaults; unknown fields are ignored.</p>
+<p><code>config.json</code> lives at <code>$EXILIUM_CONFIG_DIR</code> if set, else <code>%APPDATA%/exilium</code> on Windows, else <code>$XDG_CONFIG_HOME/exilium</code> or <code>~/.config/exilium</code>. A missing file means defaults; unknown fields are ignored.</p>
 <table><thead><tr>
 <th>Field</th>
 <th>Type</th>
@@ -177,26 +177,26 @@ method: Exalted Orb, revision: 1
 <tr><td><code>simulate_trials</code></td><td>integer</td><td><code>1000</code></td><td>Default trial count for the crafting simulator.</td></tr>
 <tr><td><code>simulate_seed</code></td><td>integer</td><td><code>1</code></td><td>Default RNG seed (same seed → same report).</td></tr>
 </tbody></table>
-<pre><code class="language-bash">x2 config path     # where the file is (or would be)
-x2 config show     # current effective config as JSON
-x2 config init     # write defaults</code></pre>
+<pre><code class="language-bash">exilium config path     # where the file is (or would be)
+exilium config show     # current effective config as JSON
+exilium config init     # write defaults</code></pre>
 <h2 id="how-it-works">How it works</h2>
-<p><code>x2-data</code> is the only crate that defines shared types; everything else codes against it. The dependency graph is acyclic:</p>
-<pre><code class="language-text">x2-data ──▶ x2-craft ──┐
-        ──▶ x2-trade ──┼──▶ x2-ui ──▶ x2 (binary)
-        ──▶ x2-game  ──┘</code></pre>
+<p><code>exilium-data</code> is the only crate that defines shared types; everything else codes against it. The dependency graph is acyclic:</p>
+<pre><code class="language-text">exilium-data ──▶ exilium-craft ──┐
+        ──▶ exilium-trade ──┼──▶ exilium-ui ──▶ exilium (binary)
+        ──▶ exilium-game  ──┘</code></pre>
 <ul>
-<li>**<code>x2-data</code>** — the contract: <code>Item</code>, <code>ModRoll</code>, <code>ItemFlags</code>, <code>BaseDef</code>, <code>ModDef</code>/<code>ModTier</code>, <code>CurrencyDef</code>, <code>TradeQuery</code>/<code>StatGroup</code>/<code>StatFilter</code>/<code>SellerStatus</code>, and a JSON seed loader with validation. Ships 82 bases, 70 mods (458 tiers), 42 currencies and 70 English locale templates, generated by <code>data-pipeline/convert.py</code> from a documented PoE2 dump (see <code>crates/data/seeds/README.md</code>).</li>
-<li>**<code>x2-craft</code>** — mod-pool resolution (weights, tier gates, slot caps, tags, fossil rules), the calculator's slam DP, an emulator state machine with undo and a seeded simulator. Crafting methods are registry entries, so a new orb is a registration rather than a change to the engine. All randomness goes through <code>Pcg32</code>, so runs reproduce.</li>
-<li>**<code>x2-trade</code>** — the official trade-site client: search body builder, <code>POST /api/trade2/search/poe2/{league}</code> + batched <code>fetch</code> (10 ids per request), stat-id table, pseudo-stat folding, price conversion and deeplinks. Request/response shapes captured from the live API live in <code>crates/trade/docs/API.md</code>.</li>
-<li>**<code>x2-game</code>** — PoE2 text parsers (structured clipboard, legacy tooltip, advanced tier headers), the hotkey registry with JSON rebinding and a pluggable backend (<code>rdev</code> behind a feature, stub otherwise), the <code>GameReader</code> trait and the clipboard reader.</li>
-<li>**<code>x2-ui</code>** — every window (price check, crafting tab, watchlist, settings, widgets strip) plus the app state machine. It never touches the network or the game: it talks to the <code>TradeBackend</code>, <code>CraftBackend</code> and <code>GameBackend</code> facade traits, which is also why the whole UI is testable headlessly with null backends.</li>
-<li>**<code>x2</code> (binary)** — config, backend wiring (<code>LiveTrade</code>, <code>CraftEngine</code>, <code>PlatformGame</code>), the CLI and window launch.</li>
+<li>**<code>exilium-data</code>** — the contract: <code>Item</code>, <code>ModRoll</code>, <code>ItemFlags</code>, <code>BaseDef</code>, <code>ModDef</code>/<code>ModTier</code>, <code>CurrencyDef</code>, <code>TradeQuery</code>/<code>StatGroup</code>/<code>StatFilter</code>/<code>SellerStatus</code>, and a JSON seed loader with validation. Ships 82 bases, 70 mods (458 tiers), 42 currencies and 70 English locale templates, generated by <code>data-pipeline/convert.py</code> from a documented PoE2 dump (see <code>crates/data/seeds/README.md</code>).</li>
+<li>**<code>exilium-craft</code>** — mod-pool resolution (weights, tier gates, slot caps, tags, fossil rules), the calculator's slam DP, an emulator state machine with undo and a seeded simulator. Crafting methods are registry entries, so a new orb is a registration rather than a change to the engine. All randomness goes through <code>Pcg32</code>, so runs reproduce.</li>
+<li>**<code>exilium-trade</code>** — the official trade-site client: search body builder, <code>POST /api/trade2/search/poe2/{league}</code> + batched <code>fetch</code> (10 ids per request), stat-id table, pseudo-stat folding, price conversion and deeplinks. Request/response shapes captured from the live API live in <code>crates/trade/docs/API.md</code>.</li>
+<li>**<code>exilium-game</code>** — PoE2 text parsers (structured clipboard, legacy tooltip, advanced tier headers), the hotkey registry with JSON rebinding and a pluggable backend (<code>rdev</code> behind a feature, stub otherwise), the <code>GameReader</code> trait and the clipboard reader.</li>
+<li>**<code>exilium-ui</code>** — every window (price check, crafting tab, watchlist, settings, widgets strip) plus the app state machine. It never touches the network or the game: it talks to the <code>TradeBackend</code>, <code>CraftBackend</code> and <code>GameBackend</code> facade traits, which is also why the whole UI is testable headlessly with null backends.</li>
+<li>**<code>exilium</code> (binary)** — config, backend wiring (<code>LiveTrade</code>, <code>CraftEngine</code>, <code>PlatformGame</code>), the CLI and window launch.</li>
 </ul>
-<p><strong>Threading.</strong> The UI thread only draws. A background thread named <code>x2-trade</code> (<code>TradeWorker</code>) performs searches, watchlist polls and history requests, returning results over a channel; every search carries a sequence number, so a slow response can never overwrite a newer one. Hotkey callbacks do one thing — push into an unbounded channel that the UI drains each frame — so a global hook never blocks on rendering.</p>
+<p><strong>Threading.</strong> The UI thread only draws. A background thread named <code>exilium-trade</code> (<code>TradeWorker</code>) performs searches, watchlist polls and history requests, returning results over a channel; every search carries a sequence number, so a slow response can never overwrite a newer one. Hotkey callbacks do one thing — push into an unbounded channel that the UI drains each frame — so a global hook never blocks on rendering.</p>
 <p><strong>Data flow of one price check:</strong></p>
 <ul>
-<li>A hotkey (or <code>x2 search</code>) triggers <code>open_price_check</code>.</li>
+<li>A hotkey (or <code>exilium search</code>) triggers <code>open_price_check</code>.</li>
 <li><code>game.hovered_item()</code> reads through the configured <code>GameReader</code>; with no memory reader this is the clipboard reader parsing whatever text is on the clipboard.</li>
 <li>The parsed <code>Item</code> is prefilled into the price-check model: <code>TradeQuery::from_item</code> (rarity, ilvl ±2, quality, one AND group of the item's mods) plus the league / currency / seller preferences from settings.</li>
 <li>The query goes to the worker, which normalises stat ids (parsed slug → seed id → trade id, unmatched stats dropped and reported), folds pseudo-stats and posts the search body; the response ids are fetched 10 at a time.</li>
@@ -214,19 +214,19 @@ x2 config init     # write defaults</code></pre>
 <p><strong>Cost caveat.</strong> Costs are summed from each currency's <code>chaos_equivalent</code>. The shipped seeds carry <code>null</code> for every currency — prices move per league and belong to a runtime refresh, not a static seed — so <code>CostTable::cost</code> falls back to <code>0.0</code> and totals read 0 until you supply rates (<code>chaos_per_exalted</code> / <code>chaos_per_divine</code>) or per-currency overrides. Odds never depend on prices.</p>
 <h2 id="testing">Testing</h2>
 <pre><code class="language-bash">cargo test --workspace                     # 232 tests
-cargo test -p x2-ui --features crafting    # crafting-tab paths only
-cargo test -p x2-craft                     # odds golden values</code></pre>
+cargo test -p exilium-ui --features crafting    # crafting-tab paths only
+cargo test -p exilium-craft                     # odds golden values</code></pre>
 <table><thead><tr>
 <th>Crate</th>
 <th>Tests</th>
 <th>What they cover</th>
 </tr></thead><tbody>
-<tr><td><code>x2-data</code></td><td>12</td><td>seed loading and validation, serde defaults, rarity/socket models</td></tr>
-<tr><td><code>x2-craft</code></td><td>30</td><td>2 unit + 28 golden: hand-computed odds, DP vs closed form, emulator undo, simulator determinism, pool gating</td></tr>
-<tr><td><code>x2-trade</code></td><td>44</td><td>43 unit + 1 doctest: request-body serialization against captured fixtures, 429 retry/backoff, pseudo folding, stat-id ladder, price math, deeplink round-trip</td></tr>
-<tr><td><code>x2-game</code></td><td>32</td><td>15 unit + 17 integration: parser fixtures (rare/magic/uniques/gems/currency, advanced tiers, corrupted), hotkey parsing and rebinding, pointer-chain resolution on a mock memory source</td></tr>
-<tr><td><code>x2-ui</code></td><td>97</td><td>price-check model and async sequencing, watchlist alert rules, crafting tab, settings rebinding, headless egui draws</td></tr>
-<tr><td><code>x2</code> (binary)</td><td>17</td><td>CLI paths end to end (<code>inspect</code> → craft), config round-trips, game/trade adapter mapping</td></tr>
+<tr><td><code>exilium-data</code></td><td>12</td><td>seed loading and validation, serde defaults, rarity/socket models</td></tr>
+<tr><td><code>exilium-craft</code></td><td>30</td><td>2 unit + 28 golden: hand-computed odds, DP vs closed form, emulator undo, simulator determinism, pool gating</td></tr>
+<tr><td><code>exilium-trade</code></td><td>44</td><td>43 unit + 1 doctest: request-body serialization against captured fixtures, 429 retry/backoff, pseudo folding, stat-id ladder, price math, deeplink round-trip</td></tr>
+<tr><td><code>exilium-game</code></td><td>32</td><td>15 unit + 17 integration: parser fixtures (rare/magic/uniques/gems/currency, advanced tiers, corrupted), hotkey parsing and rebinding, pointer-chain resolution on a mock memory source</td></tr>
+<tr><td><code>exilium-ui</code></td><td>97</td><td>price-check model and async sequencing, watchlist alert rules, crafting tab, settings rebinding, headless egui draws</td></tr>
+<tr><td><code>exilium</code> (binary)</td><td>17</td><td>CLI paths end to end (<code>inspect</code> → craft), config round-trips, game/trade adapter mapping</td></tr>
 </tbody></table>
 <p>The trade client is also exercised live (but not in CI): <code>cargo run --example live_search</code> in <code>crates/trade</code> performs one real search and respects the rate limit.</p>
 <h2 id="limitations-roadmap">Limitations &amp; roadmap</h2>
@@ -237,46 +237,46 @@ cargo test -p x2-craft                     # odds golden values</code></pre>
 <li><strong>Hideout travel.</strong> Returns <code>Unavailable</code>; there is no chat-send backend (<code>/hideout</code>) yet.</li>
 <li><strong>Global hotkey hook.</strong> Requires the <code>rdev-hotkeys</code> feature; otherwise only in-window keys are bound and the listener reports "unsupported".</li>
 <li><strong>Watchlist persistence.</strong> The model serialises to <code>watchlist.json</code> and the app exposes the hook, but the binary does not install it yet, so watches and alerts live for the session.</li>
-<li><strong>Config write-back.</strong> GUI settings changes are not saved on exit; <code>x2 config init</code> / editing the file is the way to persist them.</li>
+<li><strong>Config write-back.</strong> GUI settings changes are not saved on exit; <code>exilium config init</code> / editing the file is the way to persist them.</li>
 <li><strong>Crafting methods.</strong> 15 of 33 registered methods are functional; 2 apply fossil weight rules. Harvest reforge/augment are stubs, and 14 special currencies (Architect's Orb, Vaal Infuser, the four fluxes, Distilled Emotion, Altered Collarbone, Ancient Infuser, Sacred Orb, Bestiary conversion, Tainted Exalted/Chaos, Allflame) are registered placeholders waiting on data tables.</li>
 <li><strong>Trade group types.</strong> The official API rejects <code>weighted</code>/<code>or</code> stat groups; weighted intent is expressed through pseudo-stats and leftovers fall back to <code>and</code>.</li>
 <li><strong>Seed coverage.</strong> 70 curated normal-pool mods; essence, desecrated, rune and tablet pools are out of scope for now. <code>BaseDef::ilvl_range</code> and <code>BaseDef::sockets</code> are empty because the source dump does not carry them.</li>
-<li><strong>Build planner.</strong> The PoB-lite planner (<code>x2-planner</code>: build model, stat calc, upgrade verdict, weighted upgrade search) is <strong>not merged</strong>: it lives on the <code>feat/pob-gear-planner</code> branch, is not a workspace member, and none of it is reachable from this binary.</li>
+<li><strong>Build planner.</strong> The PoB-lite planner (<code>exilium-planner</code>: build model, stat calc, upgrade verdict, weighted upgrade search) is <strong>not merged</strong>: it lives on the <code>feat/pob-gear-planner</code> branch, is not a workspace member, and none of it is reachable from this binary.</li>
 <li><strong>Windows and macOS.</strong> The Windows binary is cross-compiled and has never been run there; macOS is untested.</li>
 <li><strong>Packaging.</strong> No installer, updater or code signing — copy the binary and the <code>seeds/</code> folder.</li>
 </ul>
 <p>Planned, in rough order:</p>
 <ul>
 <li><strong>Docs set</strong> — an <code>ARCHITECTURE.md</code> (facade boundary, worker protocol, DP derivation) and a worked <code>CRAFTING.md</code>, both linked from <code>docs/README.md</code>.</li>
-<li><strong>Planner merge</strong> — bring <code>x2-planner</code> (PoB-lite build model, upgrade verdict, weighted upgrade search) off the experimental branch behind a <code>planner</code> cargo feature.</li>
+<li><strong>Planner merge</strong> — bring <code>exilium-planner</code> (PoB-lite build model, upgrade verdict, weighted upgrade search) off the experimental branch behind a <code>planner</code> cargo feature.</li>
 <li><strong>Local price history</strong> — record <code>(query, timestamp, cheapest)</code> from every search into <code>history.json</code> and serve it through a local <code>PriceHistorySource</code>, drawing the chart that already exists.</li>
 <li><strong>Hideout travel</strong> — a <code>ChatSender</code> trait (<code>send_command(&quot;/hideout&quot;)</code>) with a Windows <code>SendInput</code> backend behind a feature flag.</li>
 <li><strong>Windows memory reader</strong> — <code>OpenProcess</code>/<code>ReadProcessMemory</code> with a versioned offset table, validated against a live client, documented per patch.</li>
 <li><strong>Packaging</strong> — embedded seeds, an installer and, if it ever ships, an updater.</li>
 </ul>
 <h2 id="project-layout">Project layout</h2>
-<pre><code class="language-text">exiled-exchange-rs/
+<pre><code class="language-text">exilium/
 ├── Cargo.toml                  # workspace (6 crates), thin-LTO stripped release profile
 ├── README.md
 ├── PROJECT.md                  # feature-parity matrix and build phases
 ├── NEXT_AGENT.md               # handoff: rebuild, smoke test, known gaps
 ├── crates/
-│   ├── data/     x2-data       # shared types + seed loader
+│   ├── data/     exilium-data       # shared types + seed loader
 │   │   └── seeds/              # bases, mods, currencies, locales (JSON)
-│   ├── craft/    x2-craft      # calculator, emulator, simulator, method registry
-│   ├── trade/    x2-trade      # trade2 client, query builder, pseudo-stats, price math
+│   ├── craft/    exilium-craft      # calculator, emulator, simulator, method registry
+│   ├── trade/    exilium-trade      # trade2 client, query builder, pseudo-stats, price math
 │   │   └── docs/API.md         # captured live request/response shapes
-│   ├── game/     x2-game       # parsers, hotkeys, GameReader, memory seam
+│   ├── game/     exilium-game       # parsers, hotkeys, GameReader, memory seam
 │   │   └── docs/               # memory.md (offset design), links.md (item formats)
-│   ├── ui/       x2-ui         # egui windows, app state machine, facade traits
-│   └── app/      x2            # binary: config, backends, CLI, GUI launch
+│   ├── ui/       exilium-ui         # egui windows, app state machine, facade traits
+│   └── app/      exilium            # binary: config, backends, CLI, GUI launch
 ├── data-pipeline/              # convert.py: community dump → seed JSON
 └── docs/
     ├── GUIDE.md                # long-form usage guide
     ├── README.md               # documentation index
     └── screenshots/            # images used above</code></pre>
 <h2 id="license">License</h2>
-<p>MIT. There is no <code>LICENSE</code> file in the tree yet — the statement above is the license, and the file is pending. The design references <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled-Exchange-2</a> (MIT) and Craft of Exile 2; no code from either project is vendored here (the workspace is Rust, the seed data is generated by <code>data-pipeline/convert.py</code> and documented in <code>crates/data/seeds/README.md</code>).</p></main>
-<footer>Exiled Exchange RS — MIT. Generated from the repository markdown by
+<p>MIT — see [<code>LICENSE</code>](LICENSE). The design references <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled-Exchange-2</a> (MIT) and Craft of Exile 2; no code from either project is vendored here (the workspace is Rust, the seed data is generated by <code>data-pipeline/convert.py</code> and documented in <code>crates/data/seeds/README.md</code>).</p></main>
+<footer>Exilium — MIT. Generated from the repository markdown by
 <code>scripts/build_site.py</code>.</footer>
 </body></html>

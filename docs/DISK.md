@@ -110,4 +110,25 @@ sudo apt-get install -y xvfb xdotool imagemagick libgl1-mesa-dri fonts-dejavu-co
 
 The screenshots are written atomically (`*.png.tmp` then renamed) and the script
 is idempotent: re-running overwrites the three PNGs and prints their sizes and
-SHA-256 prefixes so a diff between runs is visible.
+SHA-256 prefixes so a diff between runs is visible. Captures are reproducible:
+each run gets a throwaway `$XDG_CONFIG_HOME`/`$XDG_CACHE_HOME` (so saved UI
+prefs cannot change the frame), waits for a window that belongs to the app it
+just launched, and retries until the frame is no longer blank. Back-to-back runs
+produce byte-identical `price-check.png` and `crafting.png`.
+
+Note that ImageMagick 7 refuses `label:@file` (`@*` path policy) and silently
+truncates long text, so `cli.png` is rendered in 25-line chunks with `label:` and
+`-append`ed — the fallback chain in `render_text` handles both cases.
+
+## Verifying the tooling
+
+```bash
+bash -n scripts/disk_guard.sh scripts/screenshots.sh
+scripts/disk_guard.sh --check                    # real numbers + PASS/FAIL banner
+DISK_BUDGET_GB=1 scripts/disk_guard.sh --check   # exercises the FAIL path (exit 1)
+python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))"
+```
+
+`--clean` only removes `target/`, `crates/*/target/` and stale worktrees under
+`$SCRATCH_DIR`; nothing under `src/` is ever touched.
+

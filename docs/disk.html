@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disk policy — Exiled Exchange RS</title>
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header><div class="inner">
+<a class="brand" href="index.html">Exiled <span>Exchange</span> RS</a>
+<nav><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="disk.html" class=active>Disk policy</a><a href="https://github.com/">GitHub</a></nav>
+</div></header>
+<main><h1 id="disk-budget">Disk budget</h1>
+<p>The server that builds and runs this repo has a <strong>hard 14 GB budget</strong> for build</p>
+<p>artifacts. Exceeding it does not just fail a build — it takes the machine (and</p>
+<p>anything else running on it) down with a full filesystem. Every agent and human</p>
+<p>that runs <code>cargo</code> here is responsible for staying inside the budget.</p>
+<p><code>DISK_BUDGET_GB</code> (default <code>14</code>) is the single number. <code>scripts/disk_guard.sh</code></p>
+<p>measures against it; CI passes the same value so a green build locally means a</p>
+<p>build that fits on the server.</p>
+<h2 id="what-counts">What counts</h2>
+<table><thead><tr>
+<th>store</th>
+<th>what it is</th>
+<th>rough size</th>
+</tr></thead><tbody>
+<tr><td><code>target/</code> (workspace)</td><td>shared build dir for all six crates</td><td>~2.5 GB when built cold, ~1 GB for a release-only build</td></tr>
+<tr><td><code>crates/*/target/</code></td><td>build dir left behind when someone runs <code>cargo</code> <strong>inside</strong> a crate</td><td>~600 MB each</td></tr>
+<tr><td><code>$CARGO_HOME</code> (<code>~/.cargo</code>)</td><td>downloaded crate sources + registry index</td><td>250–500 MB</td></tr>
+<tr><td><code>$RUSTUP_HOME</code> (<code>~/.rustup</code>)</td><td>toolchains (stable + docs + any extra targets)</td><td>0.9–3 GB</td></tr>
+</tbody></table>
+<p><code>crates/*/target/</code> is the expensive mistake: it duplicates the entire workspace</p>
+<p>build one crate at a time, roughly 600 MB per crate, and nothing ever cleans it</p>
+<p>up. Build from the workspace root and it never appears.</p>
+<h2 id="check">Check</h2>
+<pre><code class="language-bash">scripts/disk_guard.sh            # same as --check
+scripts/disk_guard.sh --check    # exit 0 within budget, 1 when over</code></pre>
+<p>It prints <code>df -h</code> for the repo mount, a per-store table, the total, and a</p>
+<p><code>PASS</code> / <code>WARN</code> / <code>FAIL</code> banner:</p>
+<pre><code> component                                        size of budget
+ target/ (workspace)                          964.9 MB       6.7%
+ crates/*/target (0 dirs)                          0 B       0.0%
+ $CARGO_HOME (/root/.cargo)                   244.6 MB       1.7%
+ $RUSTUP_HOME (/root/.rustup)                 856.2 MB       6.0%
+ TOTAL ARTIFACTS                               2.02 GB      14.4%
+ VERDICT: PASS — 11.98 GB of artifact headroom left</code></pre>
+<ul>
+<li><code>WARN</code> at 80 % of the budget — finish what you are doing, then clean.</li>
+<li><code>FAIL</code> above 100 % — the guard exits non-zero; clean before anything else.</li>
+</ul>
+<p>The filesystem itself is also checked against the budget, but only on mounts</p>
+<p>that are small enough for 14 GB to mean something (capacity ≤ 4 × budget). On a</p>
+<p>big shared volume the filesystem line is informational and the artifact total</p>
+<p>governs; <code>DISK_FS_BUDGET_GB</code> and <code>DISK_FS_CAPACITY_FACTOR</code> override that.</p>
+<p>Useful overrides: <code>DISK_BUDGET_GB=8 scripts/disk_guard.sh</code> for a tighter run,</p>
+<p><code>REPO_ROOT=/path/to/checkout</code> to guard another checkout.</p>
+<h2 id="clean">Clean</h2>
+<pre><code class="language-bash">scripts/disk_guard.sh --clean</code></pre>
+<ul>
+<li><code>cargo clean</code> in the workspace (removes <code>target/</code>),</li>
+<li>removes every <code>crates/*/target/</code>,</li>
+<li>prunes stale git worktrees under <code>${XDG_CACHE_HOME:-~/.cache}/x2-scratch</code></li>
+</ul>
+<p>(older than <code>STALE_WORKTREE_HOURS</code>, default 24) and runs <code>git worktree prune</code>,</p>
+<ul>
+<li>re-measures and prints what was freed.</li>
+</ul>
+<p>It never touches sources, <code>Cargo.toml</code>/<code>Cargo.lock</code>, or <code>$CARGO_HOME</code> — the</p>
+<p>crate cache is what makes the next build fast, and it is small compared to</p>
+<p><code>target/</code>.</p>
+<p><code>--enforce</code> is the one-shot version: check, clean if over, then exit non-zero</p>
+<p><strong>only</strong> if the machine is still over budget afterwards. Use it at the end of a</p>
+<p>long autonomous run:</p>
+<pre><code class="language-bash">scripts/disk_guard.sh --enforce</code></pre>
+<h2 id="rules-for-agents">Rules for agents</h2>
+<ul>
+<li>Run <code>scripts/disk_guard.sh --check</code> <strong>before</strong> starting a build. If it is</li>
+</ul>
+<p>already <code>WARN</code> or <code>FAIL</code>, run <code>--clean</code> first.</p>
+<ul>
+<li>Build from the workspace root (<code>cargo test --workspace</code>, <code>cargo build -p x2</code>).</li>
+</ul>
+<p>Never <code>cd crates/&lt;x&gt; &amp;&amp; cargo build</code> — that creates <code>crates/&lt;x&gt;/target/</code>.</p>
+<ul>
+<li>Run <code>scripts/disk_guard.sh --check</code> after the build and <code>--clean</code> when you</li>
+</ul>
+<p>are done with the artifacts. A long-lived <code>target/</code> is dead weight between</p>
+<p>tasks; rebuilding is faster than a full disk.</p>
+<ul>
+<li>Never leave <code>crates/*/target/</code> behind. If you see one, delete it or let</li>
+</ul>
+<p><code>--clean</code> do it.</p>
+<ul>
+<li>Report the numbers. "built and tested, 2.1 GB of artifacts, cleaned" is the</li>
+</ul>
+<p>expected shape of a handoff, not "should be fine".</p>
+<h2 id="ci">CI</h2>
+<p><code>.github/workflows/ci.yml</code> runs <code>scripts/disk_guard.sh --check</code> with</p>
+<p><code>DISK_BUDGET_GB=14</code> before the test suite and again after it (<code>if: always()</code>),</p>
+<p>so a build that quietly doubles <code>target/</code> shows up as a failing step with the</p>
+<p>per-store table attached.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p><code>scripts/screenshots.sh</code> captures <code>docs/screenshots/{price-check,crafting,cli}.png</code></p>
+<p>headlessly under <code>Xvfb :99</code> (1600x1000x24) with llvmpipe — no GPU, no game</p>
+<p>client. Requirements (Debian/Ubuntu):</p>
+<pre><code class="language-bash">sudo apt-get install -y xvfb xdotool imagemagick libgl1-mesa-dri fonts-dejavu-core</code></pre>
+<p>The screenshots are written atomically (<code>*.png.tmp</code> then renamed) and the script</p>
+<p>is idempotent: re-running overwrites the three PNGs and prints their sizes and</p>
+<p>SHA-256 prefixes so a diff between runs is visible. Captures are reproducible:</p>
+<p>each run gets a throwaway <code>$XDG_CONFIG_HOME</code>/<code>$XDG_CACHE_HOME</code> (so saved UI</p>
+<p>prefs cannot change the frame), waits for a window that belongs to the app it</p>
+<p>just launched, and retries until the frame is no longer blank. Back-to-back runs</p>
+<p>produce byte-identical <code>price-check.png</code> and <code>crafting.png</code>.</p>
+<p>Note that ImageMagick 7 refuses <code>label:@file</code> (<code>@*</code> path policy) and silently</p>
+<p>truncates long text, so <code>cli.png</code> is rendered in 25-line chunks with <code>label:</code> and</p>
+<p><code>-append</code>ed — the fallback chain in <code>render_text</code> handles both cases.</p>
+<h2 id="verifying-the-tooling">Verifying the tooling</h2>
+<pre><code class="language-bash">bash -n scripts/disk_guard.sh scripts/screenshots.sh
+scripts/disk_guard.sh --check                    # real numbers + PASS/FAIL banner
+DISK_BUDGET_GB=1 scripts/disk_guard.sh --check   # exercises the FAIL path (exit 1)
+python3 -c &quot;import yaml; yaml.safe_load(open(&#x27;.github/workflows/ci.yml&#x27;))&quot;</code></pre>
+<p><code>--clean</code> only removes <code>target/</code>, <code>crates/*/target/</code> and stale worktrees under</p>
+<p><code>$SCRATCH_DIR</code>; nothing under <code>src/</code> is ever touched.</p></main>
+<footer>Exiled Exchange RS — MIT. Generated from the repository markdown by
+<code>scripts/build_site.py</code>.</footer>
+</body></html>

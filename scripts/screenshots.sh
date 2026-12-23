@@ -204,14 +204,26 @@ capture_demo() {
 
   say "→ $(basename "$out") (x2 demo $*)"
   pre=$(window_ids)
+  # A stale file must never masquerade as a fresh capture.
+  rm -f -- "$out"
 
   # The app is launched through cargo exactly like a developer would; the
   # binary itself is already built, so this is a no-op rebuild.
   cargo run --release -p x2 -- demo "$@" >"$log" 2>&1 &
   APP_PID=$!
 
+  local app=""
   for i in $(seq 1 $((WAIT_SECS * 4))); do
-    wid=$(new_window_id "$pre" || true)
+    # Match by the app's own pid first (cargo is the parent); X recycles window
+    # ids, so "an id I have not seen" is only a fallback.
+    app=$(pgrep -P "$APP_PID" 2>/dev/null | head -n 1 || true)
+    wid=""
+    if [ -n "$app" ]; then
+      wid=$(xdotool search --name "$WINDOW_NAME" --pid "$app" 2>/dev/null | head -n 1 || true)
+    fi
+    if [ -z "$wid" ]; then
+      wid=$(new_window_id "$pre" || true)
+    fi
     if [ -n "$wid" ]; then
       break
     fi

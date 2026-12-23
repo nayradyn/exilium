@@ -184,6 +184,8 @@ pub struct PriceCheckModel {
     /// Local mirror of the app's sticky flag (set by `set_sticky`).
     pub sticky: bool,
     pub wiki_url: Option<String>,
+    /// Sequence number of the newest search request (async stale-result guard).
+    pub search_seq: u64,
 }
 
 impl PriceCheckModel {
@@ -218,19 +220,47 @@ impl PriceCheckModel {
         self.search(backend)
     }
 
-    /// Re-run the current query.
+    /// Re-run the current query (synchronous; used by the CLI and tests).
     pub fn search(&mut self, backend: &dyn TradeBackend) -> Result<usize, UiError> {
-        let Some(query) = self.query.clone() else {
+        let Some((seq, query)) = self.begin_search() else {
             let err = UiError::invalid("no query: check an item first");
             self.error = Some(err.to_string());
             self.status = "No item selected".to_owned();
             return Err(err);
         };
+        let result = backend.search(&query);
+        match self.apply_search(seq, result) {
+            Ok(count) => Ok(count),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Mark the model busy and hand the query to an asynchronous worker.
+    /// Returns `None` when there is nothing to search. The caller runs the
+    /// search elsewhere and feeds the result back through [`Self::apply_search`].
+    pub fn begin_search(&mut self) -> Option<(u64, TradeQuery)> {
+        let query = self.query.clone()?;
         self.busy = true;
         self.error = None;
-        match backend.search(&query) {
+        self.search_seq = self.search_seq.wrapping_add(1);
+        Some((self.search_seq, query))
+    }
+
+    /// Apply a search result produced for sequence number `seq`. Stale results
+    /// (an older request finishing after a newer one) are ignored.
+    pub fn apply_search(
+        &mut self,
+        seq: u64,
+        result: Result<Vec<ListingView>, UiError>,
+    ) -> Result<usize, UiError> {
+        if seq != self.search_seq {
+            // Outdated response: keep whatever the current request produced.
+            return Ok(self.listings.len());
+        }
+        let sort_by_price = self.query.as_ref().map_or(true, |q| q.sort_by_price);
+        match result {
             Ok(mut listings) => {
-                if query.sort_by_price {
+                if sort_by_price {
                     listings.sort_by(|a, b| a.price.total_cmp(&b.price));
                 }
                 let count = listings.len();
@@ -283,6 +313,21 @@ impl PriceCheckModel {
 
     pub fn selected_listing(&self) -> Option<&ListingView> {
         self.selected.and_then(|idx| self.listings.get(idx))
+    }
+
+    /// Apply a price-history result that arrived from the background worker.
+    pub fn apply_history(&mut self, result: Result<Vec<HistoryPoint>, UiError>) -> Result<usize, UiError> {
+        match result {
+            Ok(points) => {
+                let count = points.len();
+                self.history = points;
+                Ok(count)
+            }
+            Err(err) => {
+                self.error = Some(err.to_string());
+                Err(err)
+            }
+        }
     }
 
     pub fn select(&mut self, index: usize) -> bool {
@@ -375,6 +420,13 @@ impl PriceCheckWindow {
                             && ui.button("⟳").on_hover_text("Refresh search").clicked()
                         {
                             actions.push(UiAction::Refresh);
+                        }
+                        if ui
+                            .button("☰")
+                            .on_hover_text("Watchlist / price alerts")
+                            .clicked()
+                        {
+                            actions.push(UiAction::ShowWatchlist);
                         }
                     });
                 });

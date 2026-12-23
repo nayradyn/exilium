@@ -334,7 +334,7 @@ fn run_gui() -> Result<(), String> {
     let trade = LiveTrade::new(cfg.trade_top_listings, rates);
 
     let app = x2_ui::ExchangeApp::new(
-        Box::new(trade),
+        Arc::new(trade),
         Box::new(craft),
         Box::new(game),
         cfg.ui.clone(),

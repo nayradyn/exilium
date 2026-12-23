@@ -199,14 +199,14 @@ pub enum GroupKind {
     WeightedSum,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct StatFilter {
     pub stat: StatId,
     pub min: Option<f64>,
     pub max: Option<f64>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct StatGroup {
     pub kind: GroupKind,
     #[serde(default)]
@@ -223,7 +223,7 @@ pub enum SellerStatus {
     OnlineInLeague,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TradeQuery {
     pub name: Option<String>,
     pub category: Option<String>,

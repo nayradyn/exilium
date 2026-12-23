@@ -5,10 +5,13 @@
 //!   source for text and parses it (F3). Clipboard access itself is injected
 //!   (`Fn() -> Option<String>`) so the crate stays dependency-light and testable
 //!   on headless machines; the app wires the real clipboard getter here.
-//! - `memory::MemoryGameReader` — Windows-only stub for reading the hovered item
-//!   from client memory (F2). Pointer offsets are data-driven (`offsets` module,
-//!   JSON file) and documented in `docs/memory.md`.
+//! - [`memory_source::MemoryItemReader`] — real memory capture: resolves the
+//!   data-driven pointer chain (`offsets` module, JSON file) through a
+//!   [`memory_source::MemorySource`], decodes the text buffer and parses it.
+//!   Platform-independent (tested with [`memory_source::MockMemorySource`]); on
+//!   Windows `memory::WinProcessMemory` supplies the actual process reads.
 
+pub mod memory_source;
 pub mod offsets;
 #[cfg(windows)]
 pub mod memory;

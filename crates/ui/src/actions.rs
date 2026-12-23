@@ -16,6 +16,8 @@ pub enum UiAction {
     ToggleSticky,
     /// Re-run the current trade search.
     Refresh,
+    /// Open the watchlist / alerts window (state -> `Watchlist`).
+    ShowWatchlist,
 }
 
 impl UiAction {
@@ -27,6 +29,7 @@ impl UiAction {
             UiAction::ShowSettings => "Settings",
             UiAction::ToggleSticky => "Sticky",
             UiAction::Refresh => "Refresh",
+            UiAction::ShowWatchlist => "Watchlist",
         }
     }
 }

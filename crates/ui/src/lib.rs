@@ -20,6 +20,8 @@ pub mod price_check;
 pub mod settings;
 #[cfg(test)]
 pub mod test_support;
+pub mod trade_worker;
+pub mod watchlist;
 pub mod widgets;
 
 pub use actions::UiAction;
@@ -34,6 +36,8 @@ pub use hotkeys::{HotkeyAction, HotkeyBinding, HotkeyCombo};
 pub use overlay::OverlayWindowFlags;
 pub use price_check::{PriceCheckModel, PriceCheckWindow};
 pub use settings::{QueryPrefs, SettingsModel, SettingsWindow, ThemePref};
+pub use trade_worker::{TradeEvent, TradeWorker};
+pub use watchlist::{Alert, WatchItem, WatchlistModel, WatchlistWindow};
 pub use widgets::WidgetsOverlay;
 
 /// Should the price-check overlay offer the **Crafting** tab for this item?

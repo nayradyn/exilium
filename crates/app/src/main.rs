@@ -49,6 +49,12 @@ USAGE:
 
 fn main() -> std::process::ExitCode {
     use std::process::ExitCode;
+    // Piping into `head`/`less` closes stdout early; the default SIGPIPE
+    // handling keeps the CLI quiet instead of panicking on a broken pipe.
+    #[cfg(unix)]
+    unsafe {
+        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cmd = args.first().map(String::as_str).unwrap_or("gui");
 
@@ -319,6 +325,28 @@ fn cmd_config(sub: Option<&str>) -> Result<(), String> {
     }
 }
 
+fn watchlist_path() -> std::path::PathBuf {
+    AppConfig::config_dir().join("watchlist.json")
+}
+
+fn load_watchlist() -> x2_ui::WatchlistModel {
+    let path = watchlist_path();
+    match std::fs::read_to_string(&path) {
+        Ok(text) => serde_json::from_str(&text).unwrap_or_default(),
+        Err(_) => x2_ui::WatchlistModel::new(),
+    }
+}
+
+fn save_watchlist(model: &x2_ui::WatchlistModel) {
+    let path = watchlist_path();
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    if let Ok(json) = serde_json::to_string_pretty(model) {
+        let _ = std::fs::write(&path, json);
+    }
+}
+
 fn run_gui() -> Result<(), String> {
     let cfg = AppConfig::load().unwrap_or_default();
     let data = data::load()?;
@@ -344,7 +372,9 @@ fn run_gui() -> Result<(), String> {
         Box::new(craft),
         Box::new(game),
         cfg.ui.clone(),
-    );
+    )
+    .with_watchlist(load_watchlist())
+    .with_watchlist_persist(Box::new(save_watchlist));
     x2_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
 }
 

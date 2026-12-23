@@ -10,6 +10,7 @@
 //! x2 search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
 //!                             live trade-site search for an item (cheapest first)
 //! x2 config [path|show|init]  show / create the config file
+//! x2 demo [--crafting]        open the overlay with sample data (screenshots/UI demo)
 //! x2 version                  print version
 //! ```
 
@@ -42,6 +43,7 @@ USAGE:
   x2 search <file|-> [--limit N] [--league L] [--currency C] [--status any|online|buyout]
                                       live trade-site search (cheapest first)
   x2 config [path|show|init]          config file location / contents / create default
+  x2 demo [--crafting]                open the overlay with sample data (no game needed)
   x2 version
 ";
 
@@ -58,6 +60,10 @@ fn main() -> std::process::ExitCode {
         "craft" => cmd_craft(&args[1..]),
         "search" => cmd_search(&args[1..]),
         "config" => cmd_config(args.get(1).map(String::as_str)),
+        "demo" => run_demo(
+            args.iter().any(|a| a == "--crafting"),
+            args.iter().any(|a| a == "--watchlist"),
+        ),
         "version" | "--version" | "-V" => {
             println!("x2 {VERSION}");
             Ok(())
@@ -339,6 +345,127 @@ fn run_gui() -> Result<(), String> {
         Box::new(game),
         cfg.ui.clone(),
     );
+    x2_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
+}
+
+/// Demo mode: open the overlay with a sample item and mock listings, no game or
+/// network required. Used for screenshots and manual UI checks.
+fn run_demo(open_crafting: bool, open_watchlist: bool) -> Result<(), String> {
+    let data = data::load()?;
+    let settings = AppConfig::load().unwrap_or_default().ui;
+
+    let demo_item = x2_data::Item {
+        base: "ornate_belt".into(),
+        ilvl: 80,
+        rarity: x2_data::Rarity::Rare,
+        quality: 20,
+        sockets: vec![],
+        mods: vec![
+            x2_data::ModRoll {
+                stat: "to_maximum_life".into(),
+                value: 92.0,
+                tier: Some(2),
+                name: Some("of the Whale".into()),
+                crafted: false,
+            },
+            x2_data::ModRoll {
+                stat: "to_fire_resistance".into(),
+                value: 38.0,
+                tier: Some(2),
+                name: Some("of the Furnace".into()),
+                crafted: false,
+            },
+            x2_data::ModRoll {
+                stat: "to_cold_resistance".into(),
+                value: 31.0,
+                tier: Some(3),
+                name: Some("of the Tundra".into()),
+                crafted: false,
+            },
+            x2_data::ModRoll {
+                stat: "to_lightning_resistance".into(),
+                value: 27.0,
+                tier: Some(4),
+                name: None,
+                crafted: false,
+            },
+        ],
+        flags: Default::default(),
+        raw_text: None,
+    };
+
+    let mk = |id: &str, price: f64, cur: &str, seller: &str, status| {
+        x2_ui::facade::ListingView::new(id, price, cur, seller, status)
+            .with_item_name("Ornate Belt")
+            .with_ilvl(80)
+            .with_whisper(format!(
+                "@{seller} Hi, I would like to buy your Ornate Belt listed for {price} {cur} in Standard"
+            ))
+            .with_wiki("https://poe2db.tw/us/Ornate_Belt")
+    };
+
+    let listings = vec![
+        mk("l1", 12.0, "exalted", "Nerissa", x2_ui::facade::ListingStatus::Online),
+        mk("l2", 15.0, "exalted", "Kalandra", x2_ui::facade::ListingStatus::Afk),
+        mk("l3", 2.0, "divine", "Weylin", x2_ui::facade::ListingStatus::Online),
+        mk("l4", 2.5, "divine", "Alchmist", x2_ui::facade::ListingStatus::Online),
+    ];
+
+    let trade = x2_ui::facade::NullTradeBackend::with_listings(listings);
+    let game = x2_ui::facade::NullGameBackend::new();
+    let craft = CraftEngine::new(Arc::clone(&data));
+
+    let mut app = x2_ui::ExchangeApp::new(
+        Arc::new(trade.clone()),
+        Box::new(craft),
+        Box::new(game),
+        settings,
+    );
+
+    let prefs = app.settings.prefs();
+    app.price.model.set_item(demo_item, &prefs);
+    let _ = app.price.model.search(&trade);
+    app.set_state(x2_ui::WindowState::PriceCheck);
+
+    if open_crafting {
+        app.apply_actions(vec![x2_ui::UiAction::ShowCrafting]);
+        #[cfg(feature = "crafting")]
+        if let Some(tab) = app.crafting.as_mut() {
+            if let Some(idx) = tab.methods.iter().position(|m| m == "Exalted Orb") {
+                tab.set_method(idx);
+            }
+            // Target a life roll above what the item has, so the demo shows a
+            // real probability instead of "already satisfied".
+            tab.set_filter_min(0, 0, Some(120.0));
+            let _ = tab.recalculate(app.craft.as_ref());
+        }
+    }
+
+    if open_watchlist {
+        let prefs = app.settings.prefs();
+        let item = app.price.model.item.clone().expect("demo item");
+        app.watchlist.add_from_item(&item, &prefs, Some(3.0));
+        app.watchlist.add_query(
+            "Chaos Orb",
+            x2_data::TradeQuery::from_item(&x2_data::Item {
+                base: "chaos".into(),
+                ilvl: 1,
+                rarity: x2_data::Rarity::Currency,
+                quality: 0,
+                sockets: vec![],
+                mods: vec![],
+                flags: Default::default(),
+                raw_text: None,
+            }),
+            None,
+        );
+        let listings = app.price.model.listings.clone();
+        if let Some(first_id) = app.watchlist.items.first().map(|w| w.id.clone()) {
+            let _ = app.watchlist.apply_results(&first_id, &listings, "12:42 UTC");
+        }
+        app.set_state(x2_ui::WindowState::Watchlist);
+    }
+
     x2_ui::app::run_native(app).map_err(|e| format!("gui error: {e}"))
 }
 

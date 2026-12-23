@@ -1,3 +1,11 @@
 target/
 **/*.rs.bk
 .DS_Store
+
+# per-crate build dirs (never build from inside crates/*; see docs/DISK.md)
+crates/*/target/
+# release artifacts and tarballs
+*.exe
+*.tar.gz
+# screenshot harness scratch files
+docs/screenshots/*.tmp

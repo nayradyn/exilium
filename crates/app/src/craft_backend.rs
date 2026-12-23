@@ -60,15 +60,54 @@ impl CraftEngine {
     }
 }
 
+/// Free helper used by the requirement/target builders below; falls back to the
+/// raw id when the data set does not know a mapping.
+fn data_stat(data: &GameData, stat: &str) -> String {
+    let raw = stat.trim();
+    if data.find_mod(raw).is_some() {
+        return raw.to_owned();
+    }
+    let lower = raw.to_lowercase();
+    let stripped = lower
+        .strip_prefix("to_")
+        .or_else(|| lower.strip_prefix("base_"))
+        .unwrap_or(&lower);
+    let candidates: Vec<String> = match stripped {
+        "maximum_life" | "life" => vec!["base_maximum_life".into()],
+        "maximum_mana" | "mana" => vec!["base_maximum_mana".into()],
+        "maximum_energy_shield" | "energy_shield" => vec!["base_maximum_energy_shield".into()],
+        "fire_resistance" | "fire_res" => vec!["base_fire_damage_resistance_%".into()],
+        "cold_resistance" | "cold_res" => vec!["base_cold_damage_resistance_%".into()],
+        "lightning_resistance" | "lightning_res" => {
+            vec!["base_lightning_damage_resistance_%".into()]
+        }
+        "chaos_resistance" | "chaos_res" => vec!["base_chaos_damage_resistance_%".into()],
+        "all_elemental_resistances" | "elemental_resistances" => {
+            vec!["base_resist_all_elements_%".into()]
+        }
+        "strength" => vec!["additional_strength".into()],
+        "all_attributes" => vec!["additional_all_attributes".into()],
+        other => vec![
+            format!("base_{other}"),
+            format!("base_{}_%", other.trim_end_matches("_%")),
+            format!("{other}_%"),
+        ],
+    };
+    candidates
+        .into_iter()
+        .find(|c| data.find_mod(c).is_some())
+        .unwrap_or_else(|| raw.to_owned())
+}
+
 // ---------------------------------------------------------------------------
 // Requirement mapping (UI views <-> x2-craft conditions)
 // ---------------------------------------------------------------------------
 
-fn view_group_conditions(group: &ReqGroupView) -> Vec<Condition> {
+fn view_group_conditions(data: &GameData, group: &ReqGroupView) -> Vec<Condition> {
     group
         .active_filters()
         .map(|f| Condition::Mod {
-            stat: f.stat.trim().to_owned(),
+            stat: data_stat(data, &f.stat),
             max_tier: None,
             min_value: f.min,
             max_value: f.max,
@@ -76,10 +115,10 @@ fn view_group_conditions(group: &ReqGroupView) -> Vec<Condition> {
         .collect()
 }
 
-pub fn to_requirement_set(groups: &[ReqGroupView]) -> RequirementSet {
+pub fn to_requirement_set(data: &GameData, groups: &[ReqGroupView]) -> RequirementSet {
     let mut out = Vec::new();
     for group in groups {
-        let conditions = view_group_conditions(group);
+        let conditions = view_group_conditions(data, group);
         if conditions.is_empty() {
             continue;
         }
@@ -97,11 +136,11 @@ pub fn to_requirement_set(groups: &[ReqGroupView]) -> RequirementSet {
     RequirementSet::new(out)
 }
 
-fn slam_targets(group: &ReqGroupView) -> Vec<ModTarget> {
+fn slam_targets(data: &GameData, group: &ReqGroupView) -> Vec<ModTarget> {
     group
         .active_filters()
         .map(|f| ModTarget {
-            stat: Some(f.stat.trim().to_owned()),
+            stat: Some(data_stat(data, &f.stat)),
             max_tier: None,
             min_value: f.min,
             max_value: f.max,
@@ -248,7 +287,7 @@ impl CraftBackend for CraftEngine {
             });
         }
 
-        let requirement = to_requirement_set(&request.groups);
+        let requirement = to_requirement_set(&self.data, &request.groups);
         if requirement.check(item, &self.data) {
             return Ok(CalcResultView {
                 odds: Some(1.0),
@@ -275,7 +314,7 @@ impl CraftBackend for CraftEngine {
         let calc = Calculator::new(&self.data);
         let open = open_slots(&self.data, item).total() as u32;
         let max_slams = open.max(1);
-        let targets = slam_targets(group);
+        let targets = slam_targets(&self.data, group);
         let odds = calc
             .slam_strategy(item, &targets, max_slams, method_cost, &PoolOptions::default())
             .map_err(|e| UiError::Backend(e.to_string()))?;
@@ -350,7 +389,7 @@ impl CraftBackend for CraftEngine {
 
         let has_target = spec.target.iter().any(|g| has_active(g));
         let target = if has_target {
-            Some(to_requirement_set(&spec.target))
+            Some(to_requirement_set(&self.data, &spec.target))
         } else {
             None
         };

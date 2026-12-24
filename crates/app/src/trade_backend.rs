@@ -45,7 +45,7 @@ impl LiveTrade {
     }
 
     pub fn rates(&self) -> Rates {
-        self.rates.clone()
+        self.rates
     }
 
     /// Run `f` with a client for `league` (created on first use).

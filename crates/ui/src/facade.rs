@@ -274,8 +274,8 @@ impl StatReqView {
         if !self.enabled || self.stat.is_empty() {
             return false;
         }
-        let above = self.min.map_or(true, |m| value >= m);
-        let below = self.max.map_or(true, |m| value <= m);
+        let above = self.min.is_none_or(|m| value >= m);
+        let below = self.max.is_none_or(|m| value <= m);
         above && below
     }
 }

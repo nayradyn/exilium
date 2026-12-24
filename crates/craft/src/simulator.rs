@@ -26,17 +26,14 @@ use crate::CraftError;
 /// Where a route goes next.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[derive(Default)]
 pub enum SimEdge {
     Node(String),
     Success,
+    #[default]
     Failure,
 }
 
-impl Default for SimEdge {
-    fn default() -> Self {
-        SimEdge::Failure
-    }
-}
 
 /// One crafting action available at a node ("currency + params").
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -278,7 +275,7 @@ impl<'a> Simulator<'a> {
             }
             for edge in [&n.on_success, &n.on_failure] {
                 if let SimEdge::Node(target) = edge {
-                    if self.spec.node(&target).is_err() {
+                    if self.spec.node(target).is_err() {
                         return Err(CraftError::Simulation(format!(
                             "node '{}' references unknown node '{target}'",
                             n.id

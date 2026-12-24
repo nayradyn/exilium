@@ -265,13 +265,12 @@ fn quality_from_properties(properties: &Option<Vec<Value>>) -> u8 {
                     Value::String(s) => s.clone(),
                     _ => continue,
                 };
-                if let Some(n) = text
+                if let Ok(n) = text
                     .chars()
                     .skip_while(|c| !c.is_ascii_digit())
                     .take_while(|c| c.is_ascii_digit())
                     .collect::<String>()
                     .parse::<u8>()
-                    .ok()
                 {
                     return n;
                 }
@@ -488,7 +487,11 @@ impl TradeClient {
     /// to inject a custom one (tests, caches, proxies).
     pub fn new(league: impl Into<String>) -> Result<Self, TradeError> {
         let league = league.into();
-        let user_agent = format!("exilium/0.1 (exilium-trade; league={league})");
+        // GGG's API guidelines ask for a User-Agent with a way to contact the
+        // author; the repo URL doubles as that contact.
+        let user_agent = format!(
+            "exilium/0.1 (exilium-trade; +https://github.com/nayradyn/exilium; league={league})"
+        );
         let transport = ReqwestTransport::new(&user_agent)?;
         Ok(Self::with_transport(
             league,
@@ -511,7 +514,7 @@ impl TradeClient {
             throttle: DEFAULT_THROTTLE,
             max_retries: DEFAULT_MAX_RETRIES,
             transport,
-            sleeper: Box::new(|d| std::thread::sleep(d)),
+            sleeper: Box::new(std::thread::sleep),
             last_request: RefCell::new(None),
         }
     }
@@ -590,10 +593,7 @@ impl TradeClient {
         let mut attempt = 0u32;
         loop {
             self.throttle_wait();
-            let resp = match self.transport.send(req.clone()) {
-                Ok(resp) => resp,
-                Err(e) => return Err(e),
-            };
+            let resp = self.transport.send(req.clone())?;
             if resp.status == 429 && attempt < self.max_retries {
                 let delay = self.retry_delay(&resp, attempt);
                 self.sleep(delay);

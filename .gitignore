@@ -2,8 +2,9 @@ target/
 **/*.rs.bk
 .DS_Store
 
-# per-crate build dirs (never build from inside crates/*; see docs/DISK.md)
+# per-crate build dirs and lockfiles (never build from inside crates/*; see docs/DISK.md)
 crates/*/target/
+crates/*/Cargo.lock
 # release artifacts and tarballs
 *.exe
 *.tar.gz

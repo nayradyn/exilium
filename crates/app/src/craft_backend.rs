@@ -387,7 +387,7 @@ impl CraftBackend for CraftEngine {
         let method_id = def.id.clone();
         let method_name = def.name.clone();
 
-        let has_target = spec.target.iter().any(|g| has_active(g));
+        let has_target = spec.target.iter().any(has_active);
         let target = if has_target {
             Some(to_requirement_set(&self.data, &spec.target))
         } else {

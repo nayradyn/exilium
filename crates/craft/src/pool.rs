@@ -90,18 +90,15 @@ pub fn open_slots(data: &GameData, item: &Item) -> SlotCounts {
 /// How the game picks prefix vs suffix when both sides have open slots.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[derive(Default)]
 pub enum DomainSelection {
     /// 50/50, matching PoE / Craft of Exile behavior.
+    #[default]
     EqualSplit,
     /// Probability proportional to each side's total remaining weight.
     Weighted,
 }
 
-impl Default for DomainSelection {
-    fn default() -> Self {
-        DomainSelection::EqualSplit
-    }
-}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -235,7 +232,7 @@ impl ModPool {
             if m.domain == ModDomain::Meta {
                 continue;
             }
-            if existing.iter().any(|s| *s == m.stat.as_str()) {
+            if existing.contains(&m.stat.as_str()) {
                 continue;
             }
             if let Some(req) = &opts.required_tag {

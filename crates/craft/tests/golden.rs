@@ -600,7 +600,7 @@ fn pool_ilvl_and_base_tag_gating() {
     let has = |entries: &[exilium_craft::pool::PoolEntry], stat: &str, tier: Option<u8>| {
         entries
             .iter()
-            .any(|e| e.stat == stat && tier.map_or(true, |tt| e.tier == tt))
+            .any(|e| e.stat == stat && tier.is_none_or(|tt| e.tier == tt))
     };
     // ilvl:60 mod unavailable at ilvl 50, available at 80.
     assert!(!has(&low_entries, "gated_mod", None));

@@ -842,7 +842,7 @@ pub fn builtin_registry() -> MethodRegistry {
             id,
             *category,
             detail,
-            make_stub(*id),
+            make_stub(id),
         ));
     }
     reg

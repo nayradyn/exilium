@@ -257,7 +257,7 @@ impl PriceCheckModel {
             // Outdated response: keep whatever the current request produced.
             return Ok(self.listings.len());
         }
-        let sort_by_price = self.query.as_ref().map_or(true, |q| q.sort_by_price);
+        let sort_by_price = self.query.as_ref().is_none_or(|q| q.sort_by_price);
         match result {
             Ok(mut listings) => {
                 if sort_by_price {
@@ -606,6 +606,14 @@ impl PriceCheckWindow {
 }
 
 #[cfg(test)]
+impl PriceCheckModel {
+    /// Test-only convenience to read how many searches reached the backend.
+    fn search_calls_for_test(&self, backend: &crate::facade::NullTradeBackend) -> usize {
+        backend.search_calls()
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::facade::{HistoryPoint, ListingStatus, NullTradeBackend, TradeBackend};
@@ -935,13 +943,5 @@ mod tests {
         let _ = ctx.run(input(), |ctx| {
             let _ = window.draw(ctx, &settings, false);
         });
-    }
-}
-
-#[cfg(test)]
-impl PriceCheckModel {
-    /// Test-only convenience to read how many searches reached the backend.
-    fn search_calls_for_test(&self, backend: &crate::facade::NullTradeBackend) -> usize {
-        backend.search_calls()
     }
 }

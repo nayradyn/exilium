@@ -68,7 +68,7 @@ fn default_bindings_match_ee2_parity() {
     let reg = HotkeyRegistry::with_defaults();
     assert_eq!(reg.len(), 5);
     assert_eq!(
-        reg.action_for(&combo("Ctrl+D")).as_deref(),
+        reg.action_for(&combo("Ctrl+D")),
         Some(ACTION_PRICE_CHECK)
     );
     assert_eq!(

@@ -194,8 +194,8 @@ impl WatchlistModel {
         watch.last_checked = Some(now.clone());
         self.dirty = true;
 
-        let under_ceiling = watch.max_price.map_or(true, |max| cheapest.price <= max);
-        let cheaper_than_before = previous.map_or(true, |prev| cheapest.price < prev);
+        let under_ceiling = watch.max_price.is_none_or(|max| cheapest.price <= max);
+        let cheaper_than_before = previous.is_none_or(|prev| cheapest.price < prev);
         if !(under_ceiling && cheaper_than_before) {
             return None;
         }

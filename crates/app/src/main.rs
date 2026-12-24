@@ -262,8 +262,8 @@ fn cmd_search(args: &[String]) -> Result<(), String> {
         query.league
     );
     println!(
-        "{:<10} {:<10} {:<20} {:<8} {}",
-        "price", "currency", "seller", "status", "item"
+        "{:<10} {:<10} {:<20} {:<8} item",
+        "price", "currency", "seller", "status"
     );
     for listing in &listings {
         let view = trade_backend::listing_to_view(listing);

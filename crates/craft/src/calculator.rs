@@ -139,9 +139,9 @@ impl Condition {
                 max_value,
             } => item.mods.iter().any(|m| {
                 m.stat == *stat
-                    && max_tier.map_or(true, |mt| m.tier.map_or(false, |t| t <= mt))
-                    && min_value.map_or(true, |v| m.value >= v)
-                    && max_value.map_or(true, |v| m.value <= v)
+                    && max_tier.is_none_or(|mt| m.tier.is_some_and(|t| t <= mt))
+                    && min_value.is_none_or(|v| m.value >= v)
+                    && max_value.is_none_or(|v| m.value <= v)
             }),
             Condition::OpenPrefix { at_least } => {
                 open_slots(data, item).prefix >= *at_least
@@ -153,7 +153,7 @@ impl Condition {
             Condition::MinQuality(q) => item.quality >= *q,
             Condition::ModCount { min, max } => {
                 let n = item.mods.len();
-                min.map_or(true, |v| n >= v) && max.map_or(true, |v| n <= v)
+                min.is_none_or(|v| n >= v) && max.is_none_or(|v| n <= v)
             }
             Condition::Not(inner) => !inner.check(item, data),
             Condition::Group(g) => g.check(item, data),
@@ -238,14 +238,14 @@ impl ModTarget {
     pub fn matches(&self, e: &PoolEntry) -> bool {
         self.stat
             .as_ref()
-            .map_or(true, |s| e.stat == *s)
-            && self.max_tier.map_or(true, |t| e.tier <= t)
-            && self.min_value.map_or(true, |v| e.max >= v)
-            && self.max_value.map_or(true, |v| e.min <= v)
+            .is_none_or(|s| e.stat == *s)
+            && self.max_tier.is_none_or(|t| e.tier <= t)
+            && self.min_value.is_none_or(|v| e.max >= v)
+            && self.max_value.is_none_or(|v| e.min <= v)
             && self
                 .required_tag
                 .as_ref()
-                .map_or(true, |t| e.tags.iter().any(|x| x == t))
+                .is_none_or(|t| e.tags.iter().any(|x| x == t))
     }
 }
 

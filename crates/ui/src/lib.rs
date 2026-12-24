@@ -13,6 +13,7 @@ pub mod app;
 pub mod charts;
 #[cfg(feature = "crafting")]
 pub mod crafting;
+pub mod design;
 pub mod facade;
 pub mod hotkeys;
 pub mod overlay;
@@ -26,6 +27,10 @@ pub mod widgets;
 
 pub use actions::UiAction;
 pub use app::{ExchangeApp, WindowState};
+pub use design::{
+    apply as apply_theme, caps, format_price, muted, price_text, role_text, strong, title, TextRole,
+    Tokens,
+};
 pub use facade::{
     BucketView, CalcRequest, CalcResultView, CalcView, ChangeView, CraftBackend, GameBackend,
     HistoryPoint, ItemState, ListingStatus, ListingView, MethodParams, NullCraftBackend,

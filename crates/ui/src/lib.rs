@@ -28,6 +28,7 @@ pub mod test_support;
 pub mod trade_worker;
 #[cfg(feature = "crafting")]
 pub mod views_craft;
+pub mod views_price;
 pub mod views_watch;
 pub mod watchlist;
 pub mod widgets;
@@ -56,6 +57,10 @@ pub use shell::{
     TitleSpec, View,
 };
 pub use trade_worker::{TradeEvent, TradeWorker};
+pub use views_price::{
+    draw_item, draw_price, friendly_stat, group_mods, item_card, item_detail, listing_table,
+    prefers_reduced_motion, row_index, set_reduced_motion, socket_letters, sorted, PriceViewState,
+};
 pub use views_watch::{
     apply_combo_change, commands, draw_settings, draw_watch, move_highlight, palette_draw, pick,
     scroll_target, set_field, PaletteCommand, PaletteState, SettingField, SettingsViewState,

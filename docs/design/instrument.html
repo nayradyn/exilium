@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Exilium — “Instrument” minimal direction</title>
+<style>
+  :root{
+    --ink:#e9e6df; --paper:#f7f5f0; --muted:#8b8880; --hair:#26282c; --hair-l:#e2dfd8;
+    --surface:#101113; --surface-2:#0c0d0f; --oxide:#c9553d; --gold:#c9a35a; --green:#6fa36b;
+    --mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#07080a;color:var(--ink);font:14px/1.55 var(--sans)}
+  .page{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+  h1 small{display:block;font:400 12px/1.6 var(--sans);color:var(--muted);margin-top:8px;max-width:70ch}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .cap{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+
+  /* ---------- shared overlay shell ---------- */
+  .win{display:grid;grid-template-columns:52px 1fr;border:1px solid var(--hair);
+       border-radius:8px;overflow:hidden;background:var(--surface);min-height:430px}
+  .win.light{background:var(--paper);border-color:var(--hair-l)}
+  .rail{border-right:1px solid var(--hair);padding:10px 0;display:flex;flex-direction:column;gap:2px}
+  .light .rail{border-color:var(--hair-l)}
+  .rail a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;
+          font:500 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+          color:var(--muted);text-decoration:none;position:relative}
+  .rail a.on{color:var(--ink)}
+  .light .rail a.on{color:#14161a}
+  .rail a.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--oxide)}
+  .rail svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4}
+  .main{display:flex;flex-direction:column}
+  .title{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--hair)}
+  .light .title{border-color:var(--hair-l)}
+  .title .name{font-size:17px;font-weight:600;color:var(--gold);letter-spacing:-.01em}
+  .light .title .name{color:#9a6b18}
+  .title .meta{font-size:11.5px;color:var(--muted)}
+  .title .sp{flex:1}
+  .ico{width:22px;height:22px;border:1px solid var(--hair);border-radius:4px;background:transparent;
+       display:grid;place-items:center;color:var(--muted);cursor:pointer}
+  .light .ico{border-color:var(--hair-l)}
+  .ico:hover{color:var(--ink);border-color:#3a3d43}
+  .ico svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5}
+  .body{padding:14px 16px;flex:1}
+  .foot{border-top:1px solid var(--hair);padding:7px 16px;display:flex;gap:14px;
+        font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .light .foot{border-color:var(--hair-l)}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}
+
+  /* ---------- ledger table ---------- */
+  .lab{font:500 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+       display:flex;justify-content:space-between;padding-bottom:7px;border-bottom:1px solid var(--hair)}
+  .light .lab{border-color:var(--hair-l)}
+  table{width:100%;border-collapse:collapse;margin-top:2px}
+  td{padding:8px 0;border-bottom:1px solid var(--hair);font-size:12.5px;vertical-align:baseline}
+  .light td{border-color:var(--hair-l)}
+  tr:last-child td{border-bottom:0}
+  td.price{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--gold);text-align:right;
+           width:92px;letter-spacing:-.02em}
+  .light td.price{color:#9a6b18}
+  td.seller{width:34%}
+  td.pres{color:var(--muted);width:78px;font-size:11.5px}
+  td.act{width:64px;text-align:right;color:var(--muted)}
+  .best td{border-top:1px solid var(--oxide)}
+  .caret{color:var(--oxide);font-size:9px;margin-right:5px;vertical-align:middle}
+  .chip{font:500 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+        border:1px solid var(--hair);border-radius:3px;padding:2px 5px}
+  .light .chip{border-color:var(--hair-l)}
+  .mods{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:12px}
+  .mods b{font-weight:500}
+  .mods span{font-family:var(--mono);color:var(--ink);text-align:right}
+  .light .mods span{color:#14161a}
+  .group{margin:10px 0 4px;font:500 9px/1 var(--sans);letter-spacing:.16em;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+  .num{font-family:var(--mono);font-size:21px;letter-spacing:-.02em}
+  .num.big{color:var(--gold)}
+  .light .num.big{color:#9a6b18}
+  .note{font-size:11px;color:var(--muted);margin-top:4px}
+  .bars{display:grid;gap:4px;margin-top:8px}
+  .bar{display:grid;grid-template-columns:38px 1fr 28px;align-items:center;gap:8px;font:500 10px/1 var(--mono);color:var(--muted)}
+  .bar i{display:block;height:5px;background:#1b1d21;border-radius:1px;overflow:hidden}
+  .light .bar i{background:#e7e4dd}
+  .bar i b{display:block;height:100%;background:var(--oxide)}
+  .swatches{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+  .swatches span{display:inline-flex;align-items:center;gap:6px}
+  .swatches em{width:11px;height:11px;border-radius:2px;display:inline-block;border:1px solid #2a2c31}
+</style></head><body><div class="page">
+<h1>“Instrument” — a quiet ledger, not a dashboard
+  <small>Minimal like your reference: hairlines instead of cards, small caps labels, one accent, numbers in mono.
+  But stripped of SaaS vocabulary — no hero, no pills-for-everything, no blue. It reads like a precision instrument:
+  a specimen label for the item, a ledger for listings, a bar strip for odds. Warm ink on graphite; the light
+  variant is paper, for settings and docs.</small></h1>
+
+<div class="cols">
+  <!-- DARK / OVERLAY -->
+  <div>
+    <p class="cap">Overlay · graphite</p>
+    <div class="win">
+      <nav class="rail">
+        <a class="on" href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>Price</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-7-4-7 4z"/></svg>Item</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Craft</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M6 16V9a6 6 0 1 1 12 0v7l-6-2z"/></svg>Watch</a>
+        <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Set</a>
+      </nav>
+      <div class="main">
+        <div class="title">
+          <span class="name">Ornate Belt</span>
+          <span class="meta">Rare · ilvl 80 · 20% · 4 mods</span>
+          <span class="sp"></span>
+          <span class="ico" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 5v6h-6"/></svg></span>
+          <span class="ico" title="Pin"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 4H6l4-4z"/><path d="M12 14v6"/></svg></span>
+          <span class="ico" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+        </div>
+        <div class="body">
+          <div class="lab"><span>listing</span><span>4 found · cheapest 2 divine</span></div>
+          <table>
+            <tr class="best"><td class="price"><span class="caret">▸</span>2</td><td class="seller">Weylin</td><td class="pres"><span class="dot"></span>online</td><td class="act">whisper</td></tr>
+            <tr><td class="price">2.50</td><td class="seller">Alchmist</td><td class="pres"><span class="dot"></span>online</td><td class="act">whisper</td></tr>
+            <tr><td class="price">12</td><td class="seller">Nerissa</td><td class="pres">afk</td><td class="act">whisper</td></tr>
+            <tr><td class="price">15</td><td class="seller">Kalandra</td><td class="pres">afk</td><td class="act">whisper</td></tr>
+          </table>
+        </div>
+        <div class="foot"><span><span class="dot"></span>standard</span><span>chaos</span><span>ctrl+d price · ctrl+k commands · esc close</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT / PAPER -->
+  <div>
+    <p class="cap">Same frame · paper (settings, docs, watch)</p>
+    <div class="win light">
+      <nav class="rail">
+        <a href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>Price</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-7-4-7 4z"/></svg>Item</a>
+        <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Craft</a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M6 16V9a6 6 0 1 1 12 0v7l-6-2z"/></svg>Watch</a>
+        <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Set</a>
+      </nav>
+      <div class="main">
+        <div class="title">
+          <span class="name" style="color:#14161a">Ornate Belt</span>
+          <span class="meta">crafting</span><span class="sp"></span>
+          <span class="ico" title="Undo"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6"/><path d="M4 5v6h6"/></svg></span>
+          <span class="ico" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="body">
+          <div class="group">requirement</div>
+          <div class="mods">
+            <b>life</b><span>≥ 92</span>
+            <b>fire resistance</b><span>≥ 38</span>
+          </div>
+          <div class="group">odds · exalted orb, 3 slots open</div>
+          <div class="two">
+            <div><div class="num big">4.82%</div><div class="note">per attempt</div></div>
+            <div><div class="num">—</div><div class="note">no price for this currency</div></div>
+          </div>
+          <div class="group">300 trials · seed 1</div>
+          <div class="bars">
+            <div class="bar"><span>≤10</span><i><b style="width:38%"></b></i><span>38</span></div>
+            <div class="bar"><span>≤25</span><i><b style="width:64%"></b></i><span>64</span></div>
+            <div class="bar"><span>≤50</span><i><b style="width:22%"></b></i><span>22</span></div>
+          </div>
+        </div>
+        <div class="foot"><span><span class="dot" style="background:#6fa36b"></span>recalculated</span><span>rev 0</span><span>ctrl+z undo</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="cap" style="margin-top:28px">Palette</p>
+<div class="swatches">
+  <span><em style="background:#101113"></em>graphite surface</span>
+  <span><em style="background:#e9e6df"></em>warm ink</span>
+  <span><em style="background:#8b8880"></em>muted</span>
+  <span><em style="background:#26282c"></em>hairline</span>
+  <span><em style="background:#c9553d"></em>oxide (state/selection)</span>
+  <span><em style="background:#c9a35a"></em>gold (numbers, item)</span>
+  <span><em style="background:#6fa36b"></em>online</span>
+  <span><em style="background:#f7f5f0"></em>paper</span>
+</div>
+</div></body></html>

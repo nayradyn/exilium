@@ -26,6 +26,8 @@ pub mod shell;
 #[cfg(test)]
 pub mod test_support;
 pub mod trade_worker;
+#[cfg(feature = "crafting")]
+pub mod views_craft;
 pub mod views_watch;
 pub mod watchlist;
 pub mod widgets;

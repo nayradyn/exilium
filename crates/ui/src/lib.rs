@@ -19,6 +19,7 @@ pub mod facade;
 pub mod hotkeys;
 pub mod icons;
 pub mod overlay;
+pub mod poe_icons;
 pub mod price_check;
 pub mod settings;
 pub mod shell;
@@ -29,6 +30,7 @@ pub mod watchlist;
 pub mod widgets;
 
 pub use actions::UiAction;
+pub use poe_icons::{price_with_orb, orb, AtlasSource, Currency};
 pub use app::{ExchangeApp, WindowState};
 pub use chrome::{ChromeAction, StatusKind};
 pub use design::{

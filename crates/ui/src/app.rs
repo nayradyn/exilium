@@ -16,6 +16,7 @@ use crate::hotkeys::{HotkeyAction, HotkeyCombo};
 use crate::overlay::{native_options, OverlayWindowFlags};
 use crate::price_check::PriceCheckWindow;
 use crate::settings::{SettingsModel, SettingsWindow, ThemePref};
+use crate::design::{self, Tokens};
 use crate::trade_worker::{TradeEvent, TradeWorker};
 use crate::watchlist::{WatchlistModel, WatchlistWindow};
 use crate::widgets::WidgetsOverlay;
@@ -71,6 +72,8 @@ pub struct ExchangeApp {
     applied_flags: OverlayWindowFlags,
     viewport_visible: bool,
     theme_applied: Option<ThemePref>,
+    /// Design tokens applied to every frame (§4 of docs/UI_REWORK.md).
+    tokens: Tokens,
     watch_poll_due: Instant,
     persist_watchlist: Option<WatchlistPersist>,
 }
@@ -120,6 +123,7 @@ impl ExchangeApp {
             applied_flags: flags,
             viewport_visible: true,
             theme_applied: None,
+            tokens: Tokens::dark(),
             watch_poll_due: Instant::now() + Duration::from_secs(5),
             persist_watchlist: None,
         }
@@ -400,7 +404,9 @@ impl ExchangeApp {
     /// Draw the active window(s) and apply the intents they return.
     fn draw(&mut self, ctx: &egui::Context) {
         if self.theme_applied != Some(self.settings.theme) {
-            self.settings.theme.apply(ctx);
+            let dark = self.settings.theme != ThemePref::Light;
+            self.tokens = if dark { Tokens::dark() } else { Tokens::light() };
+            design::apply(ctx, &self.tokens, dark);
             self.theme_applied = Some(self.settings.theme);
         }
 

@@ -11,14 +11,17 @@
 pub mod actions;
 pub mod app;
 pub mod charts;
+pub mod chrome;
 #[cfg(feature = "crafting")]
 pub mod crafting;
 pub mod design;
 pub mod facade;
 pub mod hotkeys;
+pub mod icons;
 pub mod overlay;
 pub mod price_check;
 pub mod settings;
+pub mod shell;
 #[cfg(test)]
 pub mod test_support;
 pub mod trade_worker;
@@ -27,6 +30,7 @@ pub mod widgets;
 
 pub use actions::UiAction;
 pub use app::{ExchangeApp, WindowState};
+pub use chrome::{ChromeAction, StatusKind};
 pub use design::{
     apply as apply_theme, caps, format_price, muted, price_text, role_text, strong, title, TextRole,
     Tokens,
@@ -38,9 +42,14 @@ pub use facade::{
     TradeBackend, UiError,
 };
 pub use hotkeys::{HotkeyAction, HotkeyBinding, HotkeyCombo};
+pub use icons::{icon_button, icon_label, Icon};
 pub use overlay::OverlayWindowFlags;
 pub use price_check::{PriceCheckModel, PriceCheckWindow};
 pub use settings::{QueryPrefs, SettingsModel, SettingsWindow, ThemePref};
+pub use shell::{
+    render_shell, render_status, render_title_slot, ContentLayout, ShellState, StatusSpec,
+    TitleSpec, View,
+};
 pub use trade_worker::{TradeEvent, TradeWorker};
 pub use watchlist::{Alert, WatchItem, WatchlistModel, WatchlistWindow};
 pub use widgets::WidgetsOverlay;

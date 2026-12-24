@@ -26,6 +26,7 @@ pub mod shell;
 #[cfg(test)]
 pub mod test_support;
 pub mod trade_worker;
+pub mod views_watch;
 pub mod watchlist;
 pub mod widgets;
 
@@ -53,6 +54,11 @@ pub use shell::{
     TitleSpec, View,
 };
 pub use trade_worker::{TradeEvent, TradeWorker};
+pub use views_watch::{
+    apply_combo_change, commands, draw_settings, draw_watch, move_highlight, palette_draw, pick,
+    scroll_target, set_field, PaletteCommand, PaletteState, SettingField, SettingsViewState,
+    TwoStep, WatchIntent, WatchViewState,
+};
 pub use watchlist::{Alert, WatchItem, WatchlistModel, WatchlistWindow};
 pub use widgets::WidgetsOverlay;
 

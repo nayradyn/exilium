@@ -289,7 +289,7 @@ fn chip(ui: &mut egui::Ui, t: &Tokens, label: &str, color: egui::Color32) {
     painter.rect_stroke(
         rect,
         t.radius_control,
-        egui::Stroke::new(1.0, color.gamma_multiply(0.55)),
+        egui::Stroke::new(1.0_f32, color.gamma_multiply(0.55)),
         egui::StrokeKind::Inside,
     );
     painter.galley(
@@ -498,7 +498,7 @@ fn alerts_feed(
 
                 let accessible = format!("{}: {time}, {price}, {}", alert.label, alert.seller);
                 response.widget_info(|| {
-                    egui::WidgetInfo::labeled(egui::WidgetType::Button, true, accessible)
+                    egui::WidgetInfo::labeled(egui::WidgetType::Button, true, accessible.clone())
                 });
                 if response.clicked() {
                     if let Some(item_index) = watch_index_for_alert(&model.items, alert) {
@@ -869,7 +869,7 @@ fn segmented(ui: &mut egui::Ui, t: &Tokens, options: &[&str], selected: usize) -
             )
             .fill(if is_selected { t.accent } else { t.panel_alt })
             .stroke(egui::Stroke::new(
-                1.0,
+                1.0_f32,
                 if is_selected { t.accent } else { t.line },
             ))
             .corner_radius(t.radius_control)
@@ -956,7 +956,7 @@ pub fn draw_settings(
                 .iter()
                 .map(|league| (*league).to_owned())
                 .collect();
-            if !leagues.iter().any(|league| *league == model.league) {
+            if !leagues.contains(&model.league) {
                 leagues.push(model.league.clone());
             }
             let options: Vec<&str> = leagues.iter().map(String::as_str).collect();
@@ -1072,7 +1072,7 @@ pub fn draw_settings(
                                     .color(t.text),
                             )
                             .fill(t.panel_alt)
-                            .stroke(egui::Stroke::new(1.0, t.line))
+                            .stroke(egui::Stroke::new(1.0_f32, t.line))
                             .corner_radius(t.radius_control);
                             if ui
                                 .add(button)
@@ -1145,7 +1145,7 @@ pub fn draw_settings(
         )
         .fill(t.panel)
         .stroke(egui::Stroke::new(
-            1.0,
+            1.0_f32,
             if armed { t.danger } else { t.line },
         ))
         .corner_radius(t.radius_control);
@@ -1454,7 +1454,10 @@ pub fn palette_draw(
         .show(&ctx, |ui| {
             egui::Frame::new()
                 .fill(t.panel.gamma_multiply(fade))
-                .stroke(egui::Stroke::new(1.0, t.line.gamma_multiply(fade.max(0.35))))
+                .stroke(egui::Stroke::new(
+                    1.0_f32,
+                    t.line.gamma_multiply(fade.max(0.35)),
+                ))
                 .corner_radius(t.radius_panel)
                 .inner_margin(egui::Margin::same(t.space_md as i8))
                 .show(ui, |ui| {

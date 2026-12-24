@@ -78,16 +78,16 @@ impl Tokens {
     /// Dark palette: the default overlay look.
     pub fn dark() -> Self {
         Self {
-            surface: Color32::from_rgb(0x0F, 0x12, 0x18),
-            panel: Color32::from_rgb(0x16, 0x1A, 0x23),
-            panel_alt: Color32::from_rgb(0x14, 0x19, 0x22),
-            line: Color32::from_rgb(0x24, 0x2A, 0x35),
-            text: Color32::from_rgb(0xDF, 0xE4, 0xEE),
-            muted: Color32::from_rgb(0x8A, 0x93, 0xA4),
-            accent: Color32::from_rgb(0xE3, 0xA9, 0x4F),
-            success: Color32::from_rgb(0x7B, 0xD8, 0x8F),
-            danger: Color32::from_rgb(0xE0, 0x6C, 0x75),
-            info: Color32::from_rgb(0x6E, 0xA8, 0xFE),
+            surface: Color32::from_rgb(0x10, 0x11, 0x13),
+            panel: Color32::from_rgb(0x13, 0x14, 0x17),
+            panel_alt: Color32::from_rgb(0x17, 0x19, 0x1C),
+            line: Color32::from_rgb(0x26, 0x28, 0x2C),
+            text: Color32::from_rgb(0xE9, 0xE6, 0xDF),
+            muted: Color32::from_rgb(0x8B, 0x88, 0x80),
+            accent: Color32::from_rgb(0xC9, 0xA3, 0x5A),
+            success: Color32::from_rgb(0x6F, 0xA3, 0x6B),
+            danger: Color32::from_rgb(0xC9, 0x55, 0x3D),
+            info: Color32::from_rgb(0x8B, 0x88, 0x80),
             radius_panel: 6.0,
             radius_control: 4.0,
             space_xs: 4.0,
@@ -105,12 +105,12 @@ impl Tokens {
     /// Light palette: same scale, mirrored for a light background.
     pub fn light() -> Self {
         Self {
-            surface: Color32::from_rgb(0xF4, 0xF6, 0xFA),
-            panel: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-            panel_alt: Color32::from_rgb(0xED, 0xF0, 0xF6),
-            line: Color32::from_rgb(0xD5, 0xDB, 0xE6),
-            text: Color32::from_rgb(0x1B, 0x20, 0x29),
-            muted: Color32::from_rgb(0x5F, 0x6A, 0x7D),
+            surface: Color32::from_rgb(0xF7, 0xF5, 0xF0),
+            panel: Color32::from_rgb(0xFB, 0xFA, 0xF7),
+            panel_alt: Color32::from_rgb(0xEF, 0xEC, 0xE5),
+            line: Color32::from_rgb(0xE2, 0xDF, 0xD8),
+            text: Color32::from_rgb(0x14, 0x16, 0x1A),
+            muted: Color32::from_rgb(0x6E, 0x6B, 0x64),
             accent: Color32::from_rgb(0xB4, 0x76, 0x1A),
             success: Color32::from_rgb(0x2E, 0x9E, 0x4F),
             danger: Color32::from_rgb(0xC4, 0x3B, 0x45),
@@ -393,16 +393,16 @@ mod tests {
     #[test]
     fn dark_palette_matches_the_design_language() {
         let t = Tokens::dark();
-        assert_eq!(t.surface, Color32::from_rgb(0x0F, 0x12, 0x18));
-        assert_eq!(t.panel, Color32::from_rgb(0x16, 0x1A, 0x23));
-        assert_eq!(t.panel_alt, Color32::from_rgb(0x14, 0x19, 0x22));
-        assert_eq!(t.line, Color32::from_rgb(0x24, 0x2A, 0x35));
-        assert_eq!(t.text, Color32::from_rgb(0xDF, 0xE4, 0xEE));
-        assert_eq!(t.muted, Color32::from_rgb(0x8A, 0x93, 0xA4));
-        assert_eq!(t.accent, Color32::from_rgb(0xE3, 0xA9, 0x4F));
-        assert_eq!(t.success, Color32::from_rgb(0x7B, 0xD8, 0x8F));
-        assert_eq!(t.danger, Color32::from_rgb(0xE0, 0x6C, 0x75));
-        assert_eq!(t.info, Color32::from_rgb(0x6E, 0xA8, 0xFE));
+        assert_eq!(t.surface, Color32::from_rgb(0x10, 0x11, 0x13));
+        assert_eq!(t.panel, Color32::from_rgb(0x13, 0x14, 0x17));
+        assert_eq!(t.panel_alt, Color32::from_rgb(0x17, 0x19, 0x1C));
+        assert_eq!(t.line, Color32::from_rgb(0x26, 0x28, 0x2C));
+        assert_eq!(t.text, Color32::from_rgb(0xE9, 0xE6, 0xDF));
+        assert_eq!(t.muted, Color32::from_rgb(0x8B, 0x88, 0x80));
+        assert_eq!(t.accent, Color32::from_rgb(0xC9, 0xA3, 0x5A));
+        assert_eq!(t.success, Color32::from_rgb(0x6F, 0xA3, 0x6B));
+        assert_eq!(t.danger, Color32::from_rgb(0xC9, 0x55, 0x3D));
+        assert_eq!(t.info, Color32::from_rgb(0x8B, 0x88, 0x80));
     }
 
     #[test]

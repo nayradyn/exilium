@@ -17,6 +17,9 @@ use crate::overlay::{native_options, OverlayWindowFlags};
 use crate::price_check::PriceCheckWindow;
 use crate::settings::{SettingsModel, SettingsWindow, ThemePref};
 use crate::design::{self, Tokens};
+use crate::shell::{self, ShellState, StatusSpec, TitleSpec};
+use crate::views_price::{self, PriceViewState};
+use crate::chrome::StatusKind;
 use crate::trade_worker::{TradeEvent, TradeWorker};
 use crate::watchlist::{WatchlistModel, WatchlistWindow};
 use crate::widgets::WidgetsOverlay;
@@ -74,6 +77,9 @@ pub struct ExchangeApp {
     theme_applied: Option<ThemePref>,
     /// Design tokens applied to every frame (§4 of docs/UI_REWORK.md).
     tokens: Tokens,
+    /// Redesign shell state (rail selection, divider) + price view state.
+    shell: ShellState,
+    price_view: PriceViewState,
     watch_poll_due: Instant,
     persist_watchlist: Option<WatchlistPersist>,
 }
@@ -124,6 +130,8 @@ impl ExchangeApp {
             viewport_visible: true,
             theme_applied: None,
             tokens: Tokens::dark(),
+            shell: ShellState::default(),
+            price_view: PriceViewState::new(),
             watch_poll_due: Instant::now() + Duration::from_secs(5),
             persist_watchlist: None,
         }
@@ -414,8 +422,35 @@ impl ExchangeApp {
         match self.state {
             WindowState::Hidden => {}
             WindowState::PriceCheck | WindowState::Sticky => {
-                let sticky = self.state == WindowState::Sticky;
-                actions.extend(self.price.draw(ctx, &self.settings, sticky));
+                let t = self.tokens;
+                let header = self.price.model.header.clone();
+                let title = header.as_ref().map(|h| h.name.clone()).unwrap_or_else(|| "Exilium".to_owned());
+                let subtitle = header.as_ref().map(|h| h.summary());
+                let name_color = header.as_ref().map(|h| crate::price_check::rarity_color(h.rarity)).unwrap_or(t.text);
+                let status = if let Some(err) = &self.price.model.error { err.clone() } else { self.price.model.status.clone() };
+                let kind = if self.price.model.error.is_some() { StatusKind::Error } else if self.price.model.busy { StatusKind::Info } else { StatusKind::Success };
+                let actions_spec: &[(&'static str, crate::icons::Icon, &'static str, bool)] = &[
+                    ("refresh", crate::icons::Icon::Refresh, "Refresh", false),
+                    ("pin", crate::icons::Icon::Pin, "Pin", self.state == WindowState::Sticky),
+                ];
+                egui::CentralPanel::default().frame(egui::Frame::NONE).show(ctx, |ui| {
+                    let t2 = t;
+                    let shell = &mut self.shell;
+                    let pv = &mut self.price_view;
+                    let item = self.price.model.item.as_ref();
+                    let listings = &self.price.model.listings;
+                    let error = self.price.model.error.clone();
+                    let shell_actions = shell::render_shell(
+                        ui, &t2, shell,
+                        TitleSpec { title: &title, name_color, subtitle: subtitle.as_deref(), actions: actions_spec },
+                        StatusSpec { message: &status, kind, shortcuts: &["ctrl+d price", "ctrl+k commands", "esc close"] },
+                        |ui, _layout| {
+                            let a = views_price::draw_price(ui, &t2, pv, item, listings, error.as_deref());
+                            if let Some(a) = a { actions.push(a); }
+                        },
+                    );
+                    actions.extend(shell_actions);
+                });
             }
             WindowState::Settings => actions.extend(self.settings_window.draw(ctx, &mut self.settings)),
             WindowState::Watchlist => {

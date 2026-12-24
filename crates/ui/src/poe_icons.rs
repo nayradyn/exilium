@@ -132,7 +132,7 @@ pub fn price_with_orb(
     let h = galley.size().y.max(size);
     let (rect, _) = ui.allocate_exact_size(egui::vec2(w, h), egui::Sense::hover());
     let orb_center = Pos2::new(rect.left() + size * 0.5, rect.center().y);
-    orb(ui.painter(), orb_center, size, c);
+    coin(ui, orb_center, size, c);
     let text_pos = Pos2::new(rect.left() + size + pad, rect.center().y - galley.size().y * 0.5);
     ui.painter().galley(text_pos, galley, t.accent);
     rect
@@ -274,5 +274,58 @@ mod tests {
         let b = AtlasSource::from_dir("/nonexistent/poe-art");
         assert!(!b.available());
         assert!(b.use_procedural());
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Real Path of Exile currency art (downloaded from the official poecdn mirror)
+// ---------------------------------------------------------------------------
+
+/// Raw 32×32 RGBA bytes for a currency icon, embedded at compile time.
+///
+/// The PNGs were fetched from GGG's CDN (`web.poecdn.com`) via the poe.ninja
+/// currency index and converted to raw RGBA so the overlay needs no image
+/// decoder at runtime and ships ~52 KB of assets in total.
+pub fn icon_bytes(currency: Currency) -> Option<(&'static [u8], u32, u32)> {
+    let (bytes, w, h) = match currency {
+        Currency::Chaos => (include_bytes!("../assets/currency/chaos.rgba").as_slice(), 32, 32),
+        Currency::Exalted => (include_bytes!("../assets/currency/exalted.rgba").as_slice(), 32, 32),
+        Currency::Divine => (include_bytes!("../assets/currency/divine.rgba").as_slice(), 32, 32),
+        Currency::Regal => (include_bytes!("../assets/currency/regal.rgba").as_slice(), 32, 32),
+        Currency::Alchemy => (include_bytes!("../assets/currency/alch.rgba").as_slice(), 32, 32),
+        Currency::Transmutation => return None,
+        Currency::Augmentation => (include_bytes!("../assets/currency/aug.rgba").as_slice(), 32, 32),
+        Currency::Vaal => (include_bytes!("../assets/currency/vaal.rgba").as_slice(), 32, 32),
+        Currency::Unknown => return None,
+    };
+    Some((bytes, w, h))
+}
+
+/// Lazily upload (and cache) the game art for `currency`.
+pub fn texture(ctx: &egui::Context, currency: Currency) -> Option<egui::TextureHandle> {
+    let (bytes, w, h) = icon_bytes(currency)?;
+    let key = format!("poe-icon-{:?}", currency);
+    if let Some(handle) = ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(egui::Id::new(&key))) {
+        return Some(handle);
+    }
+    let image = egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], bytes);
+    let handle = ctx.load_texture(key.clone(), image, egui::TextureOptions::LINEAR);
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new(&key), handle.clone()));
+    Some(handle)
+}
+
+/// Draw the real icon when it exists, otherwise fall back to the painted orb.
+pub fn coin(ui: &mut egui::Ui, center: Pos2, size: f32, currency: Currency) {
+    match texture(ui.ctx(), currency) {
+        Some(tex) => {
+            let rect = Rect::from_center_size(center, egui::vec2(size, size));
+            ui.painter().image(
+                tex.id(),
+                rect,
+                Rect::from_min_max(Pos2::ZERO, egui::pos2(1.0, 1.0)),
+                Color32::WHITE,
+            );
+        }
+        None => orb(ui.painter(), center, size, currency),
     }
 }

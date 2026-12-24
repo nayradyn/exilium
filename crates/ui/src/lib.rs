@@ -34,7 +34,7 @@ pub mod watchlist;
 pub mod widgets;
 
 pub use actions::UiAction;
-pub use poe_icons::{price_with_orb, orb, AtlasSource, Currency};
+pub use poe_icons::{coin, orb, price_with_orb, texture as currency_texture, AtlasSource, Currency};
 pub use app::{ExchangeApp, WindowState};
 pub use chrome::{ChromeAction, StatusKind};
 pub use design::{
